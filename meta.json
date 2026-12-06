@@ -2,7 +2,7 @@
   "title": "Real Life 101: the College Playbook",
   "author": "Dr. Dan (ItsDrDan)",
   "course": "CHEM 1A, CHEM 3A, CHEM 3B (Week 1, any course)",
-  "description": "First-week 'how to be a college student and how to study' page for non-traditional students. Real-Life Stories (5 branching stories: a parent working night shifts, a first-gen student with a 30-hour job, a returning veteran, a phone-only caregiver who speaks English as a second language, a recent high school grad with ADHD) with Grades/Energy/Support meters and Playbook cards; Myth or Fact (16 study-habit statements); What Would You Do? (14 four-choice situations with per-choice reasons, sendable to the Final Boss Class Game); Memory Lab (forgetting-curve and spacing simulation with 5 challenges); My Real Week (168-hour budget and study-time grid); My Game Plan (Week 1 checklist and printable plan).",
+  "description": "First-week 'how to be a college student and how to study' page for non-traditional students. Start Here (anonymous 1-minute check-in: work hours, caregiving, commute, first-gen, device, home language, last math class, goal, feelings; suggests stories and tips; class totals in report.html); Real-Life Stories (5 branching stories with Grades/Energy/Support meters and Playbook cards); Syllabus Hunt (CHEM 3A and 1A policy quizzes from Dr. Dan's syllabi with 'where to look' hints and a Canvas completion code; fill-in version for any class) + My Dates (students enter syllabus dates and download one .ics calendar file with reminders); Quick Rounds (16 myth-or-fact + 14 what-would-you-do, sendable to the Final Boss Class Game); Memory Lab (forgetting-curve simulation with 5 challenges); Message Builder (strong vs weak email, guided message to the instructor with a live checklist, copy or open in email); My Real Week (168-hour budget + study grid); My Game Plan (Week 1 checklist + printable plan).",
   "status": "working",
   "display": false,
   "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
@@ -21,6 +21,21 @@
       "what": "168-hour weekly time budget with study-time grid",
       "where": "index.html (WEEK_IN, weekRender, gridRender)",
       "use": "Orientation and study-planning pages"
+    },
+    {
+      "what": "Calendar file (.ics) builder: students type dates (one-time or weekly) and download them with reminders",
+      "where": "index.html (datesRender, makeICS, TERM_DATES)",
+      "use": "Any page that should put due dates into students' phone calendars"
+    },
+    {
+      "what": "Anonymous class check-in through track.js + a class snapshot report",
+      "where": "index.html (CHECKIN, startRender) + report.html",
+      "use": "Survey-style class totals without names; copy for start-of-term or mid-term check-ins"
+    },
+    {
+      "what": "Message-to-instructor builder with live checklist",
+      "where": "index.html (MSG_SIT, msgRender)",
+      "use": "Teaching students to email professors"
     }
   ]
 }

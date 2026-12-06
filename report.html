@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Real Life 101: Class Snapshot • ItsDrDan</title>
+<!-- Anonymous class report for Real Life 101 (collegeplaybook). Reads the same Game Stats summary as the other
+     class reports (?days=N, optional &inst=drdan). Counts only: no names, IDs or typed text are ever collected. -->
+<style>
+:root{--ink:#22313b;--muted:#5c6a75}*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(120deg,#f3faff,#fffaf2 50%,#fff3f1);min-height:100vh;line-height:1.45}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{margin:4px 0;font-size:clamp(26px,4vw,38px);font-weight:900}h1 .a{color:#e0675a}h1 .b{color:#2f8fd0}
+.card{background:#fffefa;border:1px solid #dfe8ef;border-radius:20px;box-shadow:0 8px 22px #2a5a7a10;padding:16px;margin-top:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar button{min-height:42px;padding:6px 14px;border-radius:999px;border:2px solid #cfdbe6;background:#fff;font:inherit;font-weight:800;cursor:pointer}
+.bar button[aria-pressed=true]{background:#263840;color:#fff;border-color:#263840}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{background:#fff;border:2px solid #e3e8ee;border-radius:16px;padding:10px;text-align:center}.tile b{display:block;font-size:30px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.q h3{margin:0 0 8px;font-size:17px}.row{display:grid;grid-template-columns:minmax(110px,40%) 1fr 70px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.track{height:16px;background:#eee8dc;border-radius:99px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,#8fc3ea,#2f8fd0);border-radius:99px}
+.num{text-align:right;font-weight:800}.tip{color:var(--muted);font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;border-bottom:1px solid #eee;text-align:left}th{font-size:12px;text-transform:uppercase;color:var(--muted)}
+.low{color:#b8463c;font-weight:800}
+</style></head><body><div class="app">
+<span class="tip">🎒 ItsDrDan • Real Life 101</span>
+<h1><span class="a">Class</span> <span class="b">Snapshot</span></h1>
+<p class="tip" style="margin:0">Anonymous totals from the 👋 Start Here check-in and the activities. No names, IDs or typed answers are collected. Each device sends the check-in once.</p>
+<div class="card"><div class="bar" id="days"><b>Time:</b><button data-d="7">7 days</button><button data-d="14">14 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button></div>
+<div class="bar" id="course" style="margin-top:8px"><b>Class:</b><button data-c="">All</button><button data-c="1A">CHEM 1A</button><button data-c="3A">CHEM 3A</button><button data-c="3B">CHEM 3B</button></div>
+<div class="bar" style="margin-top:8px"><label><input type="checkbox" id="mine"> Only my classes (links with <code>?class=drdan</code>)</label></div>
+<p class="tip" id="status">Loading…</p></div>
+<div id="out"></div></div>
+<script>
+const STATS_URL='https://script.google.com/macros/s/AKfycbylSKoW9GE6AkN4HiC1uts3Y5Z4oUPHY7OQ88vXrjpcanooloYRTIGW9cS5n0dulp4vQg/exec',GAME='collegeplaybook';
+/* question order and answer order, matching CHECKIN in index.html */
+const QS=[['Class',['CHEM 1A','CHEM 3A','CHEM 3B']],['Work hours',['0','1–10','11–20','21–30','31+']],['Caregiving',['No','Kids','Other family','Both']],
+ ['Commute',['Under 15 min','15–30 min','30–60 min','Over 1 hour']],['Transportation',['Drive','Bus','Get a ride','Walk or bike']],['First-gen',['Yes','No','Not sure']],
+ ['Device',['Laptop or desktop','Tablet','Phone only','Shared computer']],['Home language',['English','Spanish','Hmong','Punjabi','Another language','More than one']],
+ ['Last math/science',['This past year','1–3 years ago','4–10 years ago','Over 10 years ago']],['Goal',['Nursing or health career','Transfer in science','Engineering','Not sure yet','Something else']],
+ ['Feeling',['😬 Nervous','😐 Unsure','🙂 Okay','😄 Excited']]];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=new URLSearchParams(location.search);let days=+P.get('days')||14,course=P.get('course')||'',mine=P.get('inst')==='drdan',sum=null;
+$('mine').checked=mine;
+function btns(){document.querySelectorAll('#days [data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===days));document.querySelectorAll('#course [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===course))}
+document.querySelectorAll('#days [data-d]').forEach(b=>b.onclick=()=>{days=+b.dataset.d;load()});
+document.querySelectorAll('#course [data-c]').forEach(b=>b.onclick=()=>{course=b.dataset.c;btns();render()});
+$('mine').onchange=()=>{mine=$('mine').checked;load()};
+async function load(){btns();$('status').textContent='Loading the last '+days+' days…';
+ try{const r=await fetch(STATS_URL+'?days='+days+(mine?'&inst=drdan':''),{cache:'no-store'});if(!r.ok)throw 0;sum=await r.json();$('status').textContent='';render()}
+ catch(e){$('status').textContent='Could not reach the stats service. Try again in a minute.'}}
+function rows(mode){return (sum.topics||[]).filter(t=>t.game===GAME&&(!mode||t.mode===mode)&&(!course||t.course===course))}
+function render(){if(!sum)return;const ci=rows('Class Check-in'),C={};ci.forEach(t=>C[t.topic]=(C[t.topic]||0)+t.answers);
+ const n=C['Check-in: submitted']||0;let h=`<div class="card"><div class="big"><div class="tile"><b>${n}</b>check-ins</div>`;
+ const pct=(k)=>n?Math.round(100*(C[k]||0)/n):0;
+ h+=`<div class="tile"><b>${pct('Work hours: 21–30')+pct('Work hours: 31+')}%</b>work 21+ hrs/week</div><div class="tile"><b>${pct('Caregiving: Kids')+pct('Caregiving: Other family')+pct('Caregiving: Both')}%</b>care for kids or family</div>
+ <div class="tile"><b>${pct('First-gen: Yes')}%</b>first in family</div><div class="tile"><b>${pct('Device: Phone only')}%</b>phone only</div><div class="tile"><b>${pct('Feeling: 😬 Nervous')}%</b>nervous</div></div>
+ <p class="tip">Percent of students who checked in. Skipped questions aren’t counted, so a question’s bars can add up to less than 100%.</p></div>`;
+ if(!n)h+=`<div class="card">No check-ins yet${course?' for CHEM '+course:''} in this time range. Share the page link (add <code>?class=drdan</code> to your Canvas link so “Only my classes” works).</div>`;
+ else h+=`<div class="card"><div class="qs">${QS.map(([q,opts])=>{const tot=opts.reduce((a,o)=>a+(C[q+': '+o]||0),0);return `<div class="q"><h3>${q} <span class="tip">(${tot} answered)</span></h3>${opts.map(o=>{const c=C[q+': '+o]||0,p=n?Math.round(100*c/n):0;return `<div class="row"><span>${esc(o)}</span><span class="track"><i style="width:${p}%"></i></span><span class="num">${c} · ${p}%</span></div>`}).join('')}</div>`}).join('')}</div></div>`;
+ /* activity: which strong moves / syllabus rules / quick calls students missed most */
+ const act=(mode,title,note)=>{const R=rows(mode).filter(t=>t.answers>0).map(t=>({t:t.topic,n:t.answers,ok:t.answers-t.wrong})).sort((a,b)=>a.ok/a.n-b.ok/b.n).slice(0,12);
+  if(!R.length)return '';return `<div class="card"><h3 style="margin:0">${title}</h3><p class="tip" style="margin:2px 0 8px">${note}</p><table><tr><th>Item</th><th>Tries</th><th>Right first time</th></tr>${R.map(r=>{const p=Math.round(100*r.ok/r.n);return `<tr><td>${esc(r.t)}</td><td>${r.n}</td><td class="${p<60?'low':''}">${p}%</td></tr>`}).join('')}</table></div>`};
+ h+=act('Syllabus Hunt','🔎 Syllabus Hunt: rules students got wrong first','Lowest first. These are the policies to repeat in class.');
+ h+=act('Real-Life Stories','📖 Stories: scenes where students skipped the strong move','“Right” = picked the strongest choice first.');
+ h+=act('Quick Rounds','⚡ Quick Rounds: myths and calls students missed','Lowest first.');
+ h+=act('Memory Lab','🧪 Memory Lab challenges','');
+ $('out').innerHTML=h}
+load();
+</script></body></html>
