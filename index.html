@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- ============================================================================
+ REAL LIFE 101: the College Playbook (Week 1)  ·  ItsDrDan
+ Built from game-template.html (2026-12-06). Shared pieces: tour.v2.js, track.js,
+ present.js, icons.js, embed.js (chemparse is not needed: no number entry).
+ Modes: Real-Life Stories (branching) · Myth or Fact · What Would You Do? (4-choice,
+ also sent to the Class Game with ?present / Shift+P) · Memory Lab (forgetting-curve sim
+ with challenges) · My Real Week (168-hour budget + study-time grid) · My Game Plan
+ (Week 1 checklist + printable plan).
+ ✏️ CHECK EACH TERM: COURSE_FACTS and RESOURCES below (policy wording, campus office names).
+============================================================================ -->
+<title>Real Life 101: the College Playbook • ItsDrDan</title>
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script>
+<script src="https://itsdrdan.github.io/games/track.js" defer></script>
+<script src="../finalexam/assets/present.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
+<style>
+:root{--ink:#22313b;--muted:#5c6a75;--line:#e4dfd3;--card:#fffefa;--blue:#4a9fd6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.45;min-height:100vh;
+ background:radial-gradient(circle at 8% -5%,#dff0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#ffe6df 0,transparent 34%),linear-gradient(120deg,#f3faff,#fffaf2 50%,#fff3f1);background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}.hidden{display:none!important}
+.app{max-width:1280px;margin:0 auto;padding:14px 14px 40px}
+.card{background:var(--card);border:1px solid #dfe8ef;border-radius:22px;box-shadow:0 8px 22px #2a5a7a10;padding:18px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 26px;border-radius:24px;border:1px solid #d9e6f1;background:linear-gradient(115deg,#fff,#f0f8ff 55%,#fff1ee);box-shadow:0 12px 30px #2a5a7a14}
+.badge{display:inline-block;background:#fff;border:1px solid #e3dccd;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
+.hero h1{margin:6px 0 4px;font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:900;letter-spacing:-.02em}
+.hero h1 .a{color:#e0675a}.hero h1 .b{background:linear-gradient(90deg,#2f8fd0,#43b6a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{margin:0;color:var(--muted);font-size:15.5px}
+.logo{width:96px;flex:0 0 96px}.logo svg{display:block;width:100%;height:auto}
+.course{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.course button{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid #cfdbe6;background:#fff;font-weight:900;cursor:pointer}
+.course button.on{background:#263840;color:#fff;border-color:#263840}
+details.howto{margin:10px 0;border:2px solid #9fb6e8;border-bottom-width:5px;border-radius:18px;background:linear-gradient(120deg,#f7f3ff,#eef7ff)}
+details.howto>summary{list-style:none;cursor:pointer;padding:12px 18px;font-weight:900;font-size:18px;min-height:48px;display:flex;justify-content:space-between;align-items:center}
+details.howto>summary::-webkit-details-marker{display:none}
+details.howto>summary:after{content:"Tap to open ▾";font-size:13px;color:#fff;background:#4a6fc4;padding:5px 12px;border-radius:999px}
+details.howto[open]>summary:after{content:"Hide ▴";background:none;color:#4a6fc4}
+details.howto ul{margin:0 18px 14px;padding-left:22px;line-height:1.6}
+.howto-row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.howto-row>details.howto{flex:1;min-width:0;margin:0}.howto-row #tourSlot .ddtour-btn{min-height:56px;margin-top:0}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+.mode{cursor:pointer;text-align:left;border:2px solid var(--ma);border-bottom-width:5px;border-radius:16px;background:linear-gradient(145deg,#ffffffa6,var(--mb));padding:10px 12px;display:grid;grid-template-columns:44px 1fr;column-gap:10px;align-items:center;min-height:64px;box-shadow:0 4px 12px #2634400d;transition:transform .15s,box-shadow .15s}
+.mode:hover{transform:translateY(-3px);box-shadow:0 10px 20px #26344018}
+.mode.on{outline:3px solid var(--ma);outline-offset:3px}
+.mode .ic{grid-row:span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ma);color:#fff;font-size:22px}
+.mode b{font-size:17px;line-height:1.2}.mode small{font-size:12px;color:#4c5a65;font-weight:600}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ref" "card jour" "card vid";gap:14px;align-items:start;margin-top:10px}
+#practice{grid-area:card;position:relative;overflow:hidden;min-width:0}#refPanel{grid-area:ref}#journey{grid-area:jour}#videoPanel{grid-area:vid}
+#practice:before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#e0675a,#f7c968,#43b6a8,#2f8fd0,#ad8cce)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toprow h2{margin:0;font-size:27px;font-weight:900}
+.stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:inline-flex;flex-direction:column;align-items:center;min-width:76px;padding:5px 10px;border-radius:14px;line-height:1.05}
+.stat b{font-size:22px;font-weight:900}.stat small{font-size:11.5px;font-weight:800;color:#4c5a65}
+.s1{background:#e5f6ea}.s2{background:#fff1d1}.s3{background:#efe8fb}.pop b{animation:pop .45s}@keyframes pop{40%{transform:scale(1.35)}}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:900;font-size:17px;cursor:pointer;min-height:48px;transition:transform .08s}
+.btn:active:not(:disabled){transform:translateY(2px)}.btn:disabled{opacity:.55;cursor:default}
+.dark{background:linear-gradient(180deg,#2f4650,#22343c);color:#fff;box-shadow:0 4px 0 #142128}
+.check{background:linear-gradient(180deg,#5cb2e6,#3b8ccb);color:#fff;box-shadow:0 4px 0 #2d73a8}
+.hint{background:#fff3c9;border:2px solid #efd27a;box-shadow:0 3px 0 #e0bd55}
+.show{background:#efe8fb;border:2px solid #cdbbec;box-shadow:0 3px 0 #b49ddc}
+.ghost{background:#fff;border:2px solid #d5dce2;box-shadow:0 3px 0 #c9d1d8}
+.prompt{font-size:21px;font-weight:800;margin:14px 0 8px}
+.qbox{background:radial-gradient(circle at 50% 0,#f7fbff,#fff 70%);border:2px solid #e1ebf3;border-radius:18px;padding:14px;margin:8px 0;font-size:18px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid #dcd6c8;border-bottom-width:4px;border-radius:16px;padding:10px 14px;min-height:56px;font-size:17px;font-weight:700;cursor:pointer}
+.opt .L{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e6f2ff;color:#3b82b4;font-size:14px;font-weight:900}
+.opt.right{border-color:#4fa36a;background:#e8f7ec}.opt.right .L{background:#4fa36a;color:#fff}
+.opt.wrong{border-color:#d9776f;background:#fdeeed}.opt.wrong .L{background:#d9776f;color:#fff}
+.opt.okay{border-color:#e0b64a;background:#fff8e1}.opt.okay .L{background:#e0b64a;color:#fff}
+.opt:disabled{cursor:default}
+.tip{font-size:13px;color:var(--muted);margin:4px 2px}
+.btnrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.btnrow .btn{flex:1 1 160px}
+.hintbox{display:none;margin-top:10px;border-radius:14px;padding:10px 14px;border-left:7px solid #efc94c;background:linear-gradient(90deg,#fff5d2,#fffbec);font-weight:600}.hintbox.on{display:block}
+.fb{margin-top:10px;border-radius:14px;line-height:1.5}
+.fb.good{border-left:7px solid #4fa36a;background:linear-gradient(90deg,#e6f6ea,#f4fbf6);padding:12px 14px}
+.fb.bad{border-left:7px solid #d9776f;background:linear-gradient(90deg,#fdecea,#fff7f6);padding:12px 14px}
+.fb.mid{border-left:7px solid #e0b64a;background:linear-gradient(90deg,#fff5d6,#fffbef);padding:12px 14px}
+.take{margin-top:10px;border-radius:14px;padding:12px 14px;background:linear-gradient(120deg,#eef6ff,#f6f0ff);border:2px solid #cfdcf3}
+.take b.t{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#4a6fc4}
+.linkbtn{border:0;background:none;padding:0;color:#2f7fbf;font-weight:800;cursor:pointer;text-decoration:underline}
+/* side panels */
+.side{padding:0}.side>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:900;font-size:17px;min-height:48px;display:flex;align-items:center;gap:8px;border-radius:22px}
+.side>summary::-webkit-details-marker{display:none}.side>summary:after{content:'▸';margin-left:auto;transition:transform .15s}.side[open]>summary:after{transform:rotate(90deg)}
+.side>.body{padding:6px 16px 14px}
+#refPanel>summary{background:linear-gradient(120deg,#f2ecff,#eaf5ff)}#videoPanel>summary{background:linear-gradient(120deg,#fff1e6,#fdeef2)}#journey>summary{background:linear-gradient(120deg,#fff8e6,#eef6ff)}
+.refcard{background:#fff;border:1px solid #e6e0d2;border-left:5px solid #82afd2;border-radius:12px;padding:7px 10px;font-size:13.5px;margin-bottom:7px}
+.xprow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}
+.track{height:12px;background:#ece5d6;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#8fd8c8,#f7c968);transition:width .3s}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.bdg{border:2px dashed #d5dce2;border-radius:12px;padding:7px 9px;font-size:12.5px;opacity:.55;background:#fff}.bdg.got{opacity:1;border:2px solid #f0cf86;background:#fff8e6}.bdg b{display:block;font-size:13.5px}
+.vidlist{display:grid;gap:8px;margin-bottom:10px}
+.vidpick{text-align:left;background:linear-gradient(120deg,#fff7ef,#fdf0f4);border:1px solid #f1d9cf;border-radius:14px;padding:9px 12px;cursor:pointer;min-height:48px}
+.vidpick.on{border:2px solid #e0675a}.vidpick small{display:block;font-size:11.5px;font-weight:900;text-transform:uppercase;color:#c0645a}
+.vwrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50;max-width:92vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+/* stories */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+.person{text-align:left;cursor:pointer;background:#fff;border:2px solid var(--pc);border-bottom-width:5px;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:150px;position:relative}
+.person:hover{transform:translateY(-2px)}
+.person .top{display:flex;gap:10px;align-items:center}
+.av{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:var(--pb);border:3px solid var(--pc)}
+.person b{font-size:19px}.person .age{font-size:13px;color:var(--muted);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:#f3f1ea;border:1px solid #e4dfd3}
+.done-tag{position:absolute;top:10px;right:12px;font-size:12px;font-weight:900;background:#e5f6ea;border:1px solid #9fd3ad;border-radius:999px;padding:2px 8px}
+.storyhead{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.storyhead .who{flex:1;min-width:200px}.storyhead .who b{font-size:20px}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.meter{background:#fff;border:1px solid #e3e8ee;border-radius:14px;padding:7px 10px}
+.meter .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:900}
+.meter .bar{height:10px;border-radius:99px;background:#eee8dc;overflow:hidden;margin-top:4px}.meter .bar i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.delta{font-size:12px;font-weight:900;margin-left:4px}.delta.up{color:#2e8a4c}.delta.dn{color:#c2463c}
+.dots{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:800;color:var(--muted)}.dots i{width:12px;height:12px;border-radius:50%;background:#e1e6eb;display:inline-block}.dots i.on{background:#4a9fd6}.dots i.past{background:#9fd3ad}
+.scene{background:linear-gradient(160deg,#fff,#f7fbff);border:2px solid #e1ebf3;border-radius:18px;padding:14px 16px;margin-top:8px}
+.scene h3{margin:0 0 6px;font-size:21px}.scene p{margin:0;font-size:17px}
+.choices{display:grid;gap:10px;margin-top:12px}
+.choices .opt{font-weight:650}
+.card-earned{margin-top:10px;display:flex;gap:10px;align-items:center;background:#fffdf3;border:2px dashed #e7c25b;border-radius:14px;padding:10px 12px;font-weight:800;animation:pop .5s}
+.pcards{display:grid;gap:8px;margin-top:8px}.pcard{background:#fffdf3;border:1px solid #ecd58f;border-left:6px solid #e7c25b;border-radius:12px;padding:8px 10px;font-weight:700}
+.talk{margin-top:12px;background:linear-gradient(120deg,#fff1ee,#fff8e6);border:2px solid #f3c9bd;border-radius:16px;padding:12px 14px}
+.ending{font-size:24px;font-weight:900;margin:12px 0 4px}
+/* myth */
+.statement{font-size:23px;font-weight:800;text-align:center;padding:26px 18px;border-radius:20px;border:2px solid #e1ebf3;background:radial-gradient(circle at 50% 0,#f7fbff,#fff 70%);margin-top:12px;min-height:130px;display:grid;place-items:center}
+.mf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.mf .btn{min-height:70px;font-size:22px}
+.mythb{background:#fde9e6;border:2px solid #eeb2a8;box-shadow:0 4px 0 #dc9488}.factb{background:#e4f5e8;border:2px solid #a6d6b3;box-shadow:0 4px 0 #86c096}
+/* memory lab */
+.memtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.seg{display:inline-flex;border:2px solid #cfdbe6;border-radius:999px;overflow:hidden}.seg button{border:0;background:#fff;padding:8px 14px;font-weight:900;min-height:44px;cursor:pointer}.seg button.on{background:#263840;color:#fff}
+.chart{width:100%;height:auto;display:block;background:#fff;border:1px solid #e3e8ee;border-radius:16px;margin-top:10px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.cal .wk{grid-column:1/-1;font-size:12px;font-weight:900;color:var(--muted);margin-top:4px}
+.day{min-height:48px;border:2px solid #dfe5ea;border-radius:12px;background:#fff;cursor:pointer;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:2px}
+.day small{font-size:10.5px;color:var(--muted);font-weight:800}
+.day.rev{background:#e7f4ff;border-color:#4a9fd6}.day.rev.rr{background:#fff3d9;border-color:#e0b64a}
+.day.test{background:#fdeeed;border-color:#e0675a;cursor:default}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.ro{border-radius:14px;padding:8px;text-align:center;background:#fff;border:2px solid #e3e8ee}.ro b{display:block;font-size:24px}.ro small{font-weight:800;color:var(--muted)}
+.ro.hi{border-color:#7cc392;background:#eef9f1}.ro.mid{border-color:#e7c25b;background:#fffaea}.ro.lo{border-color:#e99a90;background:#fdf1ef}
+.chal{margin-top:12px;border:2px solid #c9b8ec;border-radius:18px;padding:12px 14px;background:linear-gradient(120deg,#f7f3ff,#fff)}
+.chal h3{margin:0 0 4px;font-size:18px}
+/* week */
+.slider{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px dashed #e4dfd3}
+.slider label{font-weight:800;font-size:15px}.slider output{font-weight:900;text-align:right;font-size:16px}
+.slider input{grid-column:1/-1;width:100%;height:32px;accent-color:#3b8ccb}
+.weekbar{display:flex;height:34px;border-radius:12px;overflow:hidden;margin-top:12px;border:1px solid #d9e0e6}.weekbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;font-weight:800;margin-top:6px}.legend span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;background:var(--c);vertical-align:-1px}
+.grid{display:grid;grid-template-columns:54px repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.grid .h{font-size:12px;font-weight:900;text-align:center;color:var(--muted);align-self:end}
+.grid .t{font-size:11px;font-weight:800;color:var(--muted);display:flex;align-items:center}
+.slot{min-height:40px;border:2px solid #e2e7ec;border-radius:10px;background:#fff;cursor:pointer;font-size:12px;font-weight:900;padding:0}
+.slot.s30{background:#e9f5ff;border-color:#9fcbec}.slot.s60{background:#cfe8fb;border-color:#5fa8dc}.slot.s120{background:#a9d3f5;border-color:#2f8fd0}
+/* plan */
+.checks{display:grid;gap:8px;margin-top:10px}
+.ck{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid #e2e7ec;border-radius:14px;padding:10px 12px;min-height:52px;cursor:pointer;font-weight:700;font-size:16px}
+.ck .box{flex:0 0 28px;height:28px;border-radius:8px;border:2px solid #b8c4ce;display:grid;place-items:center;font-size:18px}
+.ck.on{background:#eef9f1;border-color:#9fd3ad}.ck.on .box{background:#4fa36a;border-color:#4fa36a;color:#fff}
+.field{margin-top:12px}.field label{display:block;font-weight:900;margin-bottom:4px}
+.field input,.field textarea{width:100%;border:2px solid #cfd9e2;border-radius:12px;padding:10px 12px;font-size:16px;min-height:48px;background:#fff}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px}.pk{border:2px solid #cfdbe6;background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;min-height:44px;cursor:pointer}.pk.on{background:#263840;color:#fff;border-color:#263840}
+#planCard{margin-top:14px;border:3px solid #263840;border-radius:20px;padding:16px 18px;background:#fff}
+#planCard h3{margin:0;font-size:22px}#planCard .sec{margin-top:10px}#planCard .sec b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#4a6fc4}
+@media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "jour" "vid"}}
+@media(max-width:700px){.app{padding:10px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.options{grid-template-columns:1fr}
+ .toprow h2{font-size:23px}.prompt{font-size:18px}.statement{font-size:20px}.scene p{font-size:16px}.meters{gap:5px}.meter{padding:6px 7px}.meter .lab{font-size:12px}
+ .readout .ro b{font-size:20px}.day{min-height:44px;font-size:12px}.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}body *{visibility:hidden}#planCard,#planCard *{visibility:visible}#planCard{position:absolute;left:0;top:0;width:100%;border:0}}
+</style></head><body>
+<div class="toast" id="toast" role="status"></div>
+<div class="app">
+<section class="hero"><div>
+ <span class="badge" id="heroBadge">🎒 Week 1 • ItsDrDan • CHEM 1A • 3A • 3B</span>
+ <h1><span class="a">Real Life</span> <span class="b">101</span></h1>
+ <p class="subtitle">How to do college (and chemistry) when life is already full: real stories, real strategies.</p>
+ <div class="course" id="coursePick"></div>
+</div>
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#eaf5fd" stroke="#b8d4ea" stroke-width="3"/>
+ <path d="M30 34c0-9 8-15 18-15s18 6 18 15v36a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z" fill="#ffb3a7" stroke="#e0675a" stroke-width="3"/>
+ <path d="M40 19c0-5 4-8 8-8s8 3 8 8" fill="none" stroke="#e0675a" stroke-width="3"/>
+ <rect x="36" y="46" width="24" height="18" rx="4" fill="#fff" stroke="#e0675a" stroke-width="2.5"/>
+ <path d="M44 50h8M45 50v4l-4 7h14l-4-7v-4" fill="#8fd8c8" stroke="#2f8fd0" stroke-width="2" stroke-linejoin="round"/>
+ <circle cx="72" cy="26" r="10" fill="#fff6d8" stroke="#f0b93a" stroke-width="2.5"/><path d="M72 20v6l4 3" fill="none" stroke="#c98a10" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+</section>
+<div class="howto-row"><details class="howto"><summary>📘 How to use this</summary><ul>
+ <li><b>Start with a Real-Life Story.</b> Pick a student and make their choices.</li>
+ <li>Try the <b>Memory Lab</b> to see why cramming fails.</li>
+ <li>Finish with <b>My Real Week</b> and <b>My Game Plan</b>. Print or screenshot your plan.</li></ul></details><span id="tourSlot"></span></div>
+<nav class="modes" id="modes" aria-label="Choose a mode"></nav>
+<div class="main">
+<section class="card" id="practice">
+ <div class="toprow"><h2 id="modeTitle">Mode</h2><div class="stats" id="statRow">
+  <span class="stat s1"><b id="nCorrect">0</b><small>✅ Correct</small></span><span class="stat s2"><b id="nStreak">0</b><small>🔥 Streak</small></span></div></div>
+ <div id="stage"></div>
+</section>
+<details class="card side" id="refPanel"><summary>🧰 Campus Toolkit</summary><div class="body" id="refBody"></div></details>
+<details class="card side" id="journey"><summary>🧭 College Journey <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Level 1</span></summary><div class="body">
+ <div class="xprow"><span id="lvl">Level 1</span><div class="track"><div class="fill" id="xpFill"></div></div><span id="xpTxt">0 / 100 XP</span></div>
+ <div class="badges" id="badges"></div><button class="btn ghost" id="resetBtn" style="margin-top:10px;font-size:14px;min-height:40px">Reset progress</button></div></details>
+<details class="card side" id="videoPanel"><summary>🎥 Learn with Dr. Dan</summary><div class="body"><div class="vidlist" id="vidList"></div><div class="vwrap"><iframe id="player" title="Dr. Dan video" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></details>
+</div></div>
+<script>
+/* =============================== SETTINGS =============================== */
+const GAME_ID='collegeplaybook';
+const GAME_NAME='Real Life 101';
+const GAME_ICON='🎒';
+const GAME_KEY='itsdrdan-collegeplaybook';
+const COURSES=['1A','3A','3B'];
+const PLAYLIST='PLEaxsqCAZKoCKsxdsJLMbZTqSuBQF2z2f';
+const MODES=[
+ {id:'story',title:'Real-Life Stories',short:'Make their choices',icon:'📖',mb:'#ffeee9',ma:'#e0897c'},
+ {id:'myth',title:'Myth or Fact?',short:'Study habits that work',icon:'🧢',mb:'#e7f6e9',ma:'#7caf86'},
+ {id:'wwyd',title:'What Would You Do?',short:'Quick real-life calls',icon:'🛟',mb:'#e6f2ff',ma:'#82afd2'},
+ {id:'mem',title:'Memory Lab',short:'Beat the forgetting curve',icon:'🧪',mb:'#f1ebfb',ma:'#a68fd2'},
+ {id:'week',title:'My Real Week',short:'Does it all fit in 168 hours?',icon:'🗓️',mb:'#fff5dc',ma:'#d9b14e'},
+ {id:'plan',title:'My Game Plan',short:'Week 1 checklist + my plan',icon:'🎯',mb:'#e5f6f3',ma:'#5fb3a5'}];
+/* ✏️ CHECK EACH TERM: campus help. Names are kept general on purpose; add room numbers/links if you like. */
+const RESOURCES=[
+ ['🚪 Office hours','Free one-on-one help from the person who writes your tests. Times are in the syllabus.'],
+ ['📚 Tutoring Center','Free tutoring, in person or online. Bring one specific problem.'],
+ ['🧭 Counseling','Build a schedule that fits your life; education plans; add/drop questions.'],
+ ['💵 Financial Aid','Grants, emergency grants, help with forms. Ask before you drop anything.'],
+ ['🍎 Basic needs / food pantry','Food, transportation help, housing resources. No shame: it exists for students.'],
+ ['🧠 Disability services (DSPS)','Had an IEP or 504 plan, or think you need support? Register early. Confidential.'],
+ ['🌱 EOPS and other programs','Extra support for first-generation and low-income students.'],
+ ['🎖️ Veterans Resource Center','GI Bill certification and other student veterans.'],
+ ['💬 Health and mental health services','Stress, anxiety, feeling overwhelmed: free and confidential.'],
+ ['💻 Library','Quiet study space, computers, and laptop or hotspot loans (ask!).']];
+const VIDEOS=[
+ ['NYbTp0OEHCM',0,'What practice looks like: a Kahoot review for Exam 1','Study by doing'],
+ ['e8MKqfkXo4k',0,'Final Exam Review, Part 1: what to expect','Plan ahead'],
+ ['8kCMJML2hrg',0,'Acing your lab practical: a guide to success','Lab success']];
+
+/* ---------- REAL-LIFE STORIES ----------
+   choice: [tier 2=strong 1=okay 0=rough, label, what happened, {g:grades,e:energy,s:support}, playbook card (strong choices)] */
+const STORIES=[
+{id:'marisol',name:'Marisol',age:31,av:'👩🏽',pc:'#e0897c',pb:'#ffeee9',course:'CHEM 3A',tag:'Mom of two, works night shifts as a CNA, wants to get into nursing.',
+ chips:['👧 2 kids','🌙 Night shifts','🩺 Nursing goal'],
+ scenes:[
+ {t:'The Syllabus',x:`It’s Monday of Week 1. Marisol has 20 minutes in the car between school drop-off and her shift. The syllabus is 9 pages long.`,
+  take:`The syllabus is the map for the whole semester. Dates in your phone means no surprises.`,
+  ch:[[2,`Read it on her phone and put every Skill Check, exam and due date in her calendar, with a reminder 3 days before each.`,`Twenty minutes, done. In Week 4 her phone buzzes: “Skill Check #3 Thursday.” She isn’t surprised. She’s ready.`,{g:10,s:5},`📅 Put every due date in my phone, with a reminder 3 days early.`],
+   [1,`Save it to read “when things calm down.”`,`Things don’t calm down. In Week 3 a classmate mentions a Skill Check “tomorrow,” and Marisol scrambles.`,{g:-5,e:-5}],
+   [0,`Figure the instructor will remind everyone in class.`,`Reminders do happen in class, but Marisol misses the day one is given. She finds out about a due date after it passes.`,{g:-10,e:-5}]]},
+ {t:'Sick Night',x:`11 PM, the night before Skill Check #1. Her 4-year-old spikes a fever, and no one else can watch him.`,
+  take:`Message me BEFORE, not after. Life happens. I can only help if I know.`,
+  ch:[[2,`Message Dr. Dan in Canvas tonight: say what happened and ask what her options are.`,`He answers in the morning with a plan. She makes it up, and she learns her instructor actually answers messages.`,{g:5,s:10},`📨 When life happens, message my instructor before class, not after.`],
+   [1,`Bring her son to class anyway.`,`He’s miserable, she can’t focus, and classmates worry about getting sick. Her score shows it.`,{g:-5,e:-10}],
+   [0,`Stay home and say nothing. She’ll explain if it comes up.`,`It doesn’t come up until she sees a zero two weeks later, after the window to fix it has closed.`,{g:-15,s:-5}]]},
+ {t:'25-Minute Pockets',x:`Between work, kids and sleep, Marisol never gets a 3-hour block. She does get 25 minutes at lunch and 25 minutes during the kids’ bath time.`,
+  take:`Short, frequent practice beats one long session. Small pockets of time add up fast.`,
+  ch:[[2,`Use each pocket for one short practice set (10 problems from the Study Guide or a Study Hub game), answering before checking.`,`Two pockets a day is almost 6 hours a week, and she actually remembers it.`,{g:15},`⏱️ Use small pockets of time for short practice sets.`],
+   [1,`Save it all for one big Sunday study session.`,`Some Sundays work. Others get eaten by laundry, birthdays and a double shift. She slowly falls behind.`,{g:-5,e:-5}],
+   [0,`Play recorded lectures in the background while she does other things.`,`It feels productive, but she can’t remember any of it later. Your brain has to do the work for learning to happen.`,{g:-5}]]},
+ {t:'Exam 1: 58%',x:`Marisol opens her Exam 1 score: 58%. She sits in the parking lot and thinks, “Maybe I’m just not a science person.”`,
+  take:`Nobody is “not a science person.” A low score tells you WHICH skills to practice. That is useful information.`,
+  ch:[[2,`Bring the exam to office hours, sort every missed point into “didn’t know it” or “careless,” and sign up for the retake.`,`Most of her misses were unit conversions: one skill, not “all of chemistry.” She practices that skill and raises her score on the retake.`,{g:15,s:10,e:5},`🔍 After an exam, sort my mistakes and make a plan.`],
+   [1,`Study harder: reread all her notes three times before the next exam.`,`Rereading feels familiar, so it feels like learning. It isn’t. Exam 2: 61%.`,{e:-10}],
+   [0,`Drop the class before it gets worse.`,`Her nursing application slides back a full semester. One exam was information, not a verdict.`,{g:-10,s:-5}]]},
+ {t:'The 9 PM Study Group',x:`A classmate texts the group: Zoom study session tonight at 9, after the kids are asleep. Marisol is tired.`,
+  take:`Explaining out loud is one of the fastest ways to find out what you really understand.`,
+  ch:[[2,`Join for 45 minutes and offer to explain one problem she knows.`,`Explaining it shows her what she really understands. She leaves with two new study buddies.`,{s:15,g:5,e:-5},`🤝 Have 2 classmates I can study with, and teach them one thing.`],
+   [1,`Join with her camera off and just listen.`,`She picks up a couple of tips but drifts off halfway. Listening is a start; talking is where the learning happens.`,{g:3,s:5}],
+   [0,`Skip it. She has always done things alone.`,`Doing it alone has worked in other parts of her life, but nobody can help her if they don’t know her.`,{s:-5,e:5}]]}],
+ talk:`What is one thing Marisol did that you could do this week, even if your life looks different?`},
+{id:'andre',name:'Andre',age:19,av:'🧑🏿',pc:'#5fa8dc',pb:'#e6f2ff',course:'CHEM 1A',tag:'First in his family to go to college. Works 30 hours a week at a warehouse; his paycheck helps with rent.',
+ chips:['🎓 First-gen','📦 30 hr/week job','💊 Pre-pharmacy'],
+ scenes:[
+ {t:'The Schedule',x:`Andre signed up for 17 units because a friend said, “Just get it over with.” He also works 30 hours a week.`,
+  take:`Plan about 2 hours of study for every unit you take. Your units have to fit your life, not the other way around.`,
+  ch:[[2,`Do the time math, then see a counselor about a realistic load (12–13 units) and ask his manager for a fixed schedule.`,`17 units is about 17 hours in class + 34 hours of study + 30 hours of work = 81 hours a week. With a realistic load, he can pass everything he takes.`,{g:15,e:10,s:10},`🧮 Do the time math before I commit.`],
+   [1,`Keep 17 units but cut work to 15 hours.`,`His family needs that paycheck. Two weeks in, he picks the hours back up and is right back where he started.`,{e:-5}],
+   [0,`Keep everything. He’ll just sleep less.`,`By Week 6 he’s sleeping 4 hours a night and failing two classes. Sleep is when your brain stores what you learned.`,{g:-15,e:-20}]]},
+ {t:'Office Hours?',x:`Lecture moves fast and Andre is lost on dimensional analysis. Everyone else seems to get it. He has never heard of office hours and figures they’re for students in trouble.`,
+  take:`Office hours are free one-on-one help from the person who writes your tests. The strongest students use them the most.`,
+  ch:[[2,`Go to office hours with one specific question: “I got lost at step 2 of this problem.”`,`Ten minutes later it clicks, and he learns half the class was lost too. He goes every week after that.`,{g:15,s:15},`🚪 Go to office hours. It’s free help from the person who writes the test.`],
+   [1,`Look it up on YouTube at 1 AM.`,`The video helps a little but uses a different method than class, and now he’s mixing two methods.`,{g:3,e:-10}],
+   [0,`Stay quiet. Asking would look dumb.`,`The confusion piles up. Dimensional analysis shows up on every exam, all semester.`,{g:-10,s:-5}]]},
+ {t:'100% on Homework, 55% on the Skill Check',x:`Andre gets 100% on his MyOpenMath homework every week by keeping the worked example open and copying the steps. Then he gets 55% on Skill Check #2.`,
+  take:`Homework with the notes open shows what you can do WITH help. A test shows what you can do ALONE. Practice alone.`,
+  ch:[[2,`Do homework “test style”: notes closed, try each problem first, then check. Redo any he had to look up two days later.`,`Homework takes longer and the scores dip at first. His Skill Check scores climb from 55% to 82%.`,{g:15},`📝 Practice like it’s the test: notes closed, then check.`],
+   [1,`Do twice as many problems, still with the example open.`,`More copying is just more copying. He’s practicing reading examples, not solving problems.`,{e:-5}],
+   [0,`Decide Skill Checks are just harder and hope the exams are easier.`,`Exams look a lot like Skill Checks. The same gap shows up again.`,{g:-10}]]},
+ {t:'The Night Before Exam 1',x:`It’s 10 PM. Exam 1 is at 8 AM. Andre has reviewed most topics, but not all of them.`,
+  take:`Your brain saves memories while you sleep. An all-nighter trades points you KNOW for points you might learn.`,
+  ch:[[2,`Do one short practice set on his weakest topic, lay out his calculator and ID, and sleep 7+ hours.`,`He walks in rested and sharp on the problems he knows. Sleep locked in what he studied.`,{g:10,e:15},`😴 Sleep before the exam. It’s part of studying.`],
+   [1,`Study until 1 AM, then sleep.`,`A bit more review, a bit less sleep. A mixed result.`,{g:3,e:-5}],
+   [0,`Pull an all-nighter with energy drinks.`,`By 9 AM his hands are shaking and he blanks on things he knew yesterday.`,{g:-10,e:-20}]]},
+ {t:'The Car Dies',x:`Week 9. Transmission: $1,800. Andre can barely afford gas. He’s thinking about dropping everything.`,
+  take:`Colleges have emergency grants, food pantries and transportation help for exactly this. Ask before you quit.`,
+  ch:[[2,`Go to Financial Aid and the basic needs office and ask about emergency grants and bus passes; message his instructors about this week.`,`He qualifies for an emergency grant and a bus pass and stays enrolled. Nobody had told him those existed. He had to ask.`,{g:5,s:15,e:5},`🛟 Ask the campus for help before I quit anything.`],
+   [1,`Stop coming to class for a few weeks until he figures it out.`,`When he comes back he has missed 3 Skill Checks and an exam. Disappearing makes the hole deeper.`,{g:-15}],
+   [0,`Drop all his classes online tonight.`,`A late drop can mean W’s on his transcript and can affect his financial aid. The problem was money, not ability.`,{g:-10,s:-5}]]}],
+ talk:`Andre didn’t know office hours or emergency grants existed. What is something about college you didn’t know until someone told you?`},
+{id:'tomas',name:'Tomás',age:44,av:'👨🏽',pc:'#7caf86',pb:'#e7f6e9',course:'CHEM 3A',tag:'Marine Corps veteran. His last math class was in 1999. Going for radiologic technology.',
+ chips:['🎖️ Veteran','⏳ 25 years since school','🩻 Rad tech goal'],
+ scenes:[
+ {t:'First Day: Everyone Looks 19',x:`Tomás walks in and feels like the oldest person in the room. Everyone types on their phones faster than he can find the calculator app.`,
+  take:`Many community college students are working adults and parents. Your life experience (discipline, showing up, handling stress) is a real advantage.`,
+  ch:[[2,`Sit near the front, introduce himself to the two people next to him, and swap contact info.`,`One is a 35-year-old mom of three; the other is 19 and nervous about lab. They all feel out of place, and they become a study team.`,{s:15,e:5},`👋 Learn the names of 2 classmates in Week 1.`],
+   [1,`Sit in the back and keep his head down until he “proves himself.”`,`He does fine, but alone. When he misses a day, he has no one to ask for notes.`,{s:-5}],
+   [0,`Tell himself it’s too late and quietly stop coming after Week 2.`,`It wasn’t too late. Students in their 40s, 50s and 60s finish chemistry every semester, often near the top, because they show up.`,{g:-20,s:-10}]]},
+ {t:'Math Rust',x:`Scientific notation. Fractions. Rearranging equations. It has been 25 years.`,
+  take:`Rusty is not the same as unable. Math skills come back fast with a few minutes of practice every day.`,
+  ch:[[2,`Spend 15 minutes a day on a math refresher (Dr. Dan’s Algebra Trainer game, the Math Review Workshop) for the first three weeks.`,`By Week 4 the math is automatic, so he can focus on the chemistry. 15 minutes × 21 days is over 5 hours of practice.`,{g:15},`➗ Fix my math rust early, 15 minutes a day.`],
+   [1,`Work out the math each time it shows up in the homework.`,`Every problem takes twice as long because he’s learning math and chemistry at the same time.`,{g:3,e:-5}],
+   [0,`Skip the math-heavy problems. Chemistry is mostly memorizing, right?`,`A big part of intro chemistry is calculation. Skipping it puts a ceiling on his grade.`,{g:-15}]]},
+ {t:'Canvas, MyOpenMath, Passwords…',x:`Tomás has four new logins and can’t tell where homework is due. He misses a homework deadline in Week 2.`,
+  take:`Tech is a skill like any other. Ask once, set it up right, and make checking a daily habit.`,
+  ch:[[2,`Ask for a 10-minute walkthrough at office hours or tutoring, turn on Canvas notifications, and check the To Do list every morning with his coffee.`,`Ten minutes of setup, and he never misses another deadline. Checking Canvas becomes like checking the news.`,{g:10,s:5},`☕ Check my Canvas To Do list every morning.`],
+   [1,`Ask his teenage niece to check Canvas for him.`,`She helps when she can, but she’s busy too, and his deadlines still depend on someone else.`,{s:3}],
+   [0,`Decide online homework “isn’t for him” and focus on in-class work.`,`Homework is a big part of the grade, and it’s the practice that gets him ready for Skill Checks.`,{g:-15}]]},
+ {t:'Notes',x:`In the Marines he learned to write everything down word for word. In lecture he writes so fast he can’t think about what’s being said.`,
+  take:`Notes aren’t a transcript. They’re the first step of studying, and the most powerful part is what you do with them the next day.`,
+  ch:[[2,`Write key ideas and examples, put a “?” next to anything confusing, and within 24 hours rewrite the page in his own words.`,`Rewriting turns notes into learning, and his “?” marks become his office-hours list.`,{g:10},`✍️ Rewrite my notes in my own words within 24 hours.`],
+   [1,`Keep writing every word, then reread the notes before the exam.`,`His notes are complete, but copying isn’t thinking, and rereading only feels familiar.`,{}],
+   [0,`Take no notes. The slides are posted anyway.`,`Slides show what was said, not how he understood it. He has nothing in his own words to study from.`,{g:-5}]]},
+ {t:'Benefits Paperwork',x:`His GI Bill housing payment is late because a form wasn’t certified. Rent is due.`,
+  take:`Campuses have offices for veterans, parents, first-gen students, students with disabilities and more. Find yours in Week 1, before you need it.`,
+  ch:[[2,`Go to the campus Veterans Resource Center. They handle certification and know the other vets on campus.`,`The form is fixed in a day, and he meets two other vets in health-science programs: a built-in support network.`,{s:15,e:10},`🎖️ Find the campus office built for people like me.`],
+   [1,`Call the national hotline and wait on hold.`,`After 2 hours on hold he’s told the school has to certify it. Back to square one.`,{e:-10}],
+   [0,`Pick up extra shifts and skip class until the money comes.`,`The money comes in 3 weeks. He has missed 3 weeks of chemistry.`,{g:-15}]]}],
+ talk:`Tomás felt like he didn’t belong on day one. What would you say to a classmate who feels that way?`},
+{id:'linh',name:'Linh',age:22,av:'👩🏻',pc:'#a68fd2',pb:'#f1ebfb',course:'CHEM 3A',tag:'Speaks Vietnamese at home and helps care for her grandmother. Rides the bus an hour each way. Her only device is her phone.',
+ chips:['🗣️ English is her 2nd language','👵 Caregiver','🚌 2 hr/day on the bus','📱 Phone only'],
+ scenes:[
+ {t:'Two Hours on the Bus',x:`Linh spends an hour on the bus each way, five days a week.`,
+  take:`Look for “dead time” you already have: commutes, waiting rooms, lunch breaks. Short practice fits there perfectly.`,
+  ch:[[2,`Use one ride a day for flashcards and quick practice games on her phone, and keep the other ride for music and rest.`,`10 hours a week turns into 5 hours of study and 5 hours of rest. She gets both.`,{g:15,e:5},`🚌 Turn dead time into study time, and keep some for rest.`],
+   [1,`Read the textbook on her phone during every ride.`,`On a bumpy bus she rereads the same paragraph three times. Short, active practice works better there.`,{g:5,e:-5}],
+   [0,`Scroll social media. The bus is “her time.”`,`Rest matters, but scrolling isn’t really rest, and 10 hours a week is a lot of time to give away.`,{g:-5}]]},
+ {t:'Chemistry Is a Second Language, Too',x:`The reading is full of words like “precipitate,” “aqueous” and “significant.” Some mean something different in chemistry than in everyday English.`,
+  take:`Chemistry is a new language for EVERYONE. Learning the words is half the battle, and bilingual students often build the best word banks.`,
+  ch:[[2,`Keep a word bank: the chemistry word, its meaning in her own words (Vietnamese is fine!), and a small picture or example.`,`Her word bank becomes her best study tool. Classmates who grew up speaking English ask to copy it.`,{g:15,s:5},`📖 Keep a word bank of new terms in my own words.`],
+   [1,`Translate every sentence of the reading with an app.`,`She understands each sentence, but a section takes 3 hours, and science words don’t translate well.`,{g:5,e:-10}],
+   [0,`Skip the reading and rely on lecture.`,`Lecture moves fast, and she misses words the reading would have taught her.`,{g:-10}]]},
+ {t:'Phone Only',x:`Some work is hard to do on a phone: lab reports, long typed answers, uploading files.`,
+  take:`Many colleges loan laptops and hotspots and have open computer labs. Ask what your campus has.`,
+  ch:[[2,`Ask the library about laptop and hotspot loans and campus computer labs, and plan her typing work for campus days.`,`She checks out a laptop for the semester, free.`,{g:10,s:5,e:5},`💻 Ask what the campus can loan me.`],
+   [1,`Do everything on her phone, even the long reports.`,`It works, barely. Lab reports take twice as long and the formatting is a mess.`,{e:-10}],
+   [0,`Skip the assignments that are hard to do on a phone.`,`Those points add up fast.`,{g:-15}]]},
+ {t:'Grandma’s Appointment',x:`Grandma’s specialist appointment lands on the day of Exam 2. Linh is the only one in the family who can translate for her.`,
+  take:`Family responsibilities are real. Instructors can usually work with you when you tell them EARLY: 2 weeks’ notice beats 2 days, and 2 days beats 2 hours after.`,
+  ch:[[2,`Message Dr. Dan two weeks ahead, explain the conflict, and ask about options.`,`With two weeks’ notice there are plenty of options. She goes with Grandma and takes the exam at another time.`,{g:5,s:10},`🗓️ Tell my instructor about conflicts as soon as I know.`],
+   [1,`Send a cousin who can’t translate well.`,`Linh takes the exam but worries the whole time about what the doctor is saying.`,{e:-10}],
+   [0,`Miss the exam and explain afterward.`,`With no notice, there are far fewer options.`,{g:-15}]]},
+ {t:'Asking for Help Feels Embarrassing',x:`Linh has always been the one who helps everyone else. Going to tutoring feels like admitting she’s failing.`,
+  take:`Tutoring isn’t only for students who are failing. Strong students use it the most because it saves time.`,
+  ch:[[2,`Go to the tutoring center once, just to see what it’s like, with one homework problem.`,`Her tutor is a former chemistry student who also grew up translating for family. Linh goes twice a week after that.`,{g:15,s:15},`🙋 Asking for help is a skill, not a weakness.`],
+   [1,`Ask a classmate privately, but only when she’s really stuck.`,`It helps, but “really stuck” is usually the night before.`,{g:5,s:5}],
+   [0,`Keep struggling on her own.`,`She spends 3 hours on problems a tutor could unlock in 10 minutes.`,{g:-5,e:-10}]]}],
+ talk:`Linh found time and tools she already had. Where is the “hidden time” in your week?`},
+{id:'jay',name:'Jay',age:18,av:'🧑🏼',pc:'#d9b14e',pb:'#fff5dc',course:'CHEM 1A',tag:'Straight from high school, where he never had to study much. Has ADHD and had an IEP. Loves video games.',
+ chips:['🏫 Fresh from high school','🧠 ADHD','🎮 Gamer'],
+ scenes:[
+ {t:'Accommodations Don’t Transfer',x:`In high school, Jay’s IEP gave him extra test time. He assumes the college already knows.`,
+  take:`In college, accommodations are not automatic and they don’t apply to tests already taken. If you had an IEP or 504 plan, or think you need support, register early. It’s confidential.`,
+  ch:[[2,`Go to disability services in Week 1 with his paperwork, register, and give his instructors the accommodation letter.`,`By Skill Check #1 his extra time and quiet room are set up. In college, the student starts the process.`,{g:15,s:10},`🧠 Had an IEP or 504? Register with disability services in Week 1.`],
+   [1,`Wait and see if he needs it.`,`He runs out of time on Skill Checks #1 and #2. Accommodations start when you register, not before.`,{g:-10}],
+   [0,`Assume his high school sent the paperwork to the college.`,`Colleges don’t receive IEPs automatically. He finds out after Exam 1.`,{g:-15}]]},
+ {t:'Skill Check in 5 Days',x:`Jay’s plan: “I’ll study the night before. It always worked in high school.”`,
+  take:`Cramming can get you through a quiz but rarely through an exam, and chemistry builds on itself all semester. See it for yourself in the 🧪 Memory Lab.`,
+  ch:[[2,`Study 20–30 minutes a day for 4 days, quizzing himself on a few problems each day and mixing old and new topics.`,`The same total time, spread out, sticks far better.`,{g:15},`📆 Spread my studying across days instead of cramming.`],
+   [1,`Study 2 hours the night before.`,`He passes the Skill Check with a C. Two weeks later the exam covers it again, and it’s gone.`,{g:3}],
+   [0,`Skim his notes for 10 minutes before class.`,`College chemistry moves much faster than high school. It doesn’t go well.`,{g:-10}]]},
+ {t:'Just One Match…',x:`He sits down to study. His phone buzzes. “Just one match.” Two hours later…`,
+  take:`Willpower is overrated. Change your environment instead: remove the distraction, use a timer, build in a reward.`,
+  ch:[[2,`Put the phone in another room, set a 25-minute timer, and earn a 5-minute break (one match after two rounds).`,`Studying in short “rounds” with a reward works with his brain, not against it.`,{g:15,e:5},`⏲️ Phone in another room + 25-minute timer + a reward.`],
+   [1,`Keep the phone face down next to him.`,`Just having the phone in sight pulls at his attention, but it’s better than nothing.`,{g:5}],
+   [0,`Study with the game paused on the screen.`,`Multitasking is really fast switching, and every switch costs focus.`,{g:-10}]]},
+ {t:'All Yellow',x:`Jay reads the chapter and highlights almost every line. It looks like studying.`,
+  take:`If studying feels easy, you probably aren’t learning much. Struggling to remember is the workout that builds the muscle.`,
+  ch:[[2,`Close the book, write down everything he remembers, then check. Then try 5 end-of-section problems.`,`Pulling information OUT of his brain (retrieval practice) is what makes it stick.`,{g:15},`🧠 Test myself instead of rereading or highlighting.`],
+   [1,`Highlight only the key terms and reread them.`,`A little better, but still just reading.`,{g:3}],
+   [0,`Keep highlighting. More yellow, more learning.`,`Highlighting feels like work, but on its own it barely helps.`,{g:-5}]]},
+ {t:'C− on the First Skill Check',x:`Jay has never gotten a C− in his life. He’s embarrassed and never wants to look at that Skill Check again.`,
+  take:`Early grades are feedback, not a final verdict. There are ways to recover in my classes, but they only help if you use them.`,
+  ch:[[2,`Read every comment, redo every missed problem without looking, and use it to get ready for the Mastery Skill Check.`,`Mistakes are the cheapest teacher. And the Mastery Skill Check can later replace a low Skill Check score.`,{g:15,e:5},`🔁 Redo every missed problem. Mistakes are free lessons.`],
+   [1,`Look at the score, sigh, and move on to the next topic.`,`The same mistake shows up again on Exam 1.`,{g:-5}],
+   [0,`Decide he’s “bad at chemistry” and stop trying.`,`One quiz in Week 2 isn’t who he is, but giving up makes it true.`,{g:-15,e:-10}]]}],
+ talk:`Which of Jay’s habits do you recognize in yourself? Which strategy will you try first?`}];
+
+/* ---------- MYTH OR FACT ---------- [statement, true=fact, why] */
+const MYTHS=[
+ [`Rereading your notes is one of the best ways to study.`,false,`Rereading makes material feel familiar, and familiar feels like learned. Testing yourself (closing the notes and trying to recall or solve) works much better.`],
+ [`Testing yourself helps you remember more than rereading for the same amount of time, even when you get answers wrong.`,true,`This is retrieval practice. Pulling information out of memory strengthens it, and mistakes show you exactly what to fix.`],
+ [`Some people are just “math people” and some aren’t.`,false,`Math skill grows with practice. People who seem like “math people” usually just practiced more, earlier.`],
+ [`Studying in short sessions spread over several days beats one long session with the same total time.`,true,`This is the spacing effect. Every time you come back after a little forgetting, the memory gets stronger. Try it in the Memory Lab.`],
+ [`You learn best when lessons match your learning style (visual, auditory, or hands-on).`,false,`Research has not supported learning styles. Everyone learns better when ideas come in several ways: words, pictures, examples, and practice.`],
+ [`Texting while you study is fine if you’re good at multitasking.`,false,`The brain switches between tasks instead of doing both, and each switch costs time and focus. Put the phone in another room.`],
+ [`Office hours are for students who are failing.`,false,`Office hours are free one-on-one help from the person who writes your tests. Strong students use them the most.`],
+ [`Sleep helps your brain store what you studied.`,true,`During sleep the brain strengthens new memories. An all-nighter makes it harder to remember what you already learned.`],
+ [`If you can follow a worked example, you can solve that kind of problem on a test.`,false,`Following someone else’s steps is much easier than producing them yourself. Close the example and try the problem from scratch.`],
+ [`Mixing different kinds of problems in one practice session helps on tests, even though it feels harder.`,true,`This is interleaving. Tests mix problem types, so practicing “which method do I use?” pays off.`],
+ [`Explaining an idea out loud to someone else helps you learn it.`,true,`Explaining forces you to organize the idea and shows you the gaps. Study groups work best when everyone takes a turn explaining.`],
+ [`Asking your instructor for help or an extension makes them think less of you.`,false,`Instructors want to know early. A short message before a problem grows is a sign of a responsible student.`],
+ [`Starting college later in life puts you at a disadvantage.`,false,`Returning students bring discipline, time management and a clear “why.” Many do better than they did at 18.`],
+ [`Highlighting is one of the most effective study strategies.`,false,`Highlighting feels productive but does little on its own. Turn highlights into questions and quiz yourself.`],
+ [`Feeling confused while learning something new means you’re doing it wrong.`,false,`Confusion is a normal part of learning something hard. The trick is to work through it: ask a specific question and try again.`],
+ [`A short walk or a few minutes of exercise before studying can help you focus.`,true,`Even brief exercise can boost attention and mood for a while afterward. A walk around the block is a great study warm-up.`]];
+
+/* ---------- WHAT WOULD YOU DO? ---------- {q, a (best), w:{wrong:'why'}, hint, why} */
+const WWYD=[
+ {q:`It’s Week 1. Where is the most reliable place to find every due date for this class?`,a:`The syllabus and the Canvas calendar`,
+  w:{[`A classmate who seems organized`]:`Classmates mean well but can be wrong or miss changes. Go to the source.`,[`Wait for reminders in class`]:`Reminders are a bonus, not a promise. If you miss that day, you miss the reminder.`,[`Last semester’s schedule from a friend`]:`Dates and assignments change every term.`},
+  hint:`Which source comes straight from your instructor and is updated?`,why:`The syllabus and Canvas are the official sources. Put every date in your phone in Week 1.`},
+ {q:`You’re stuck on a homework problem that’s due in 2 days. What’s the best first move?`,a:`Bring the exact step you’re stuck on to office hours or tutoring`,
+  w:{[`Skip it; it’s only one problem`]:`That problem is a skill that will come back on a Skill Check and an exam.`,[`Copy an answer from a website`]:`You get the point but not the skill, and the test will show it.`,[`Wait until the night before and hope it clicks`]:`Waiting leaves no time to get help.`},
+  hint:`What gets you unstuck AND teaches you the skill, with time to spare?`,why:`A specific question (“I’m stuck at step 2”) gets you the fastest, most useful help, and you have time to use it.`},
+ {q:`Your child is sick on the morning of a Skill Check. What do you do?`,a:`Message your instructor before class and ask about options`,
+  w:{[`Say nothing and explain later if it comes up`]:`Later can be too late. Instructors can do much more when they know ahead of time.`,[`Bring your child to class anyway`]:`Your child needs you, and classmates could get sick too.`,[`Ask a classmate to tell the instructor`]:`Messages passed along get lost. Speak for yourself; it takes one minute.`},
+  hint:`Who can actually help, and when do they need to know?`,why:`Communicate early and directly. Life happens, and a short message before class keeps your options open.`},
+ {q:`You have 30 minutes between work and picking up your kids. What’s the best use of it?`,a:`A short practice set with your notes closed`,
+  w:{[`Reread the chapter`]:`Rereading feels productive but builds little memory. Active practice beats it.`,[`Make a color-coded study schedule`]:`Planning is good, but it isn’t studying. Spend the 30 minutes doing problems.`,[`Nothing; 30 minutes is too short to matter`]:`30 minutes a day is 3.5 hours a week. Short sessions are some of the best ones.`},
+  hint:`Which choice makes your brain pull information out?`,why:`Short, active practice in small pockets of time adds up fast and sticks.`},
+ {q:`You got 60% on your first exam. What’s the best next step?`,a:`Sort what you missed, then bring it to office hours`,
+  w:{[`Reread the chapter more carefully`]:`Rereading doesn’t show you which skills you’re missing.`,[`Drop the class right away`]:`One exam is information, not a verdict, and there are ways to recover.`,[`Never look at that exam again`]:`Your missed problems are the most useful study guide you have.`},
+  hint:`Your exam is data. What does it tell you to practice?`,why:`Sorting mistakes (didn’t know it, careless, ran out of time) turns a bad score into a plan.`},
+ {q:`It’s midnight before an 8 AM exam. You’ve studied but don’t feel “ready.” What now?`,a:`Go to sleep`,
+  w:{[`Pull an all-nighter`]:`Without sleep you’ll forget things you knew yesterday.`,[`Drink an energy drink and study 2 more hours`]:`You trade sleep (memory) for a little last-minute review. Usually a losing trade.`,[`Skip the exam and take the zero`]:`Showing up tired still beats a zero, and talk to your instructor first if something is really wrong.`},
+  hint:`When does your brain store what you studied?`,why:`Sleep is when memories get locked in. Rested you will outscore exhausted you.`},
+ {q:`Money is short this month and you’re thinking about dropping out. What first?`,a:`Talk to Financial Aid or the basic needs office`,
+  w:{[`Stop going to class until things settle`]:`Missing class digs a deeper hole, and things rarely “settle” on their own.`,[`Drop all your classes online tonight`]:`Late drops can leave W’s and affect financial aid. Get advice first.`,[`Pick up so many shifts you can’t attend class`]:`That solves this month by sinking the semester. Ask about emergency help first.`},
+  hint:`Which campus offices exist for exactly this situation?`,why:`Emergency grants, food pantries and transportation help exist for students. Ask before you quit.`},
+ {q:`You had an IEP or 504 plan in high school. What should you do in college?`,a:`Register with disability services in Week 1`,
+  w:{[`Nothing; it transfers automatically`]:`It doesn’t. Colleges don’t get your IEP automatically.`,[`Tell the instructor after a bad test`]:`Accommodations start once you register and don’t apply to tests already taken.`,[`Only register if you fail something`]:`By then you’ve lost points you didn’t need to lose.`},
+  hint:`In college, who has to start the process?`,why:`In college, YOU start the process. Register early; it’s confidential.`},
+ {q:`You ride the bus an hour each way. What’s the best way to study on the ride?`,a:`Flashcards or quick practice games on your phone`,
+  w:{[`Read long textbook sections`]:`Hard to focus while bumping along, and reading is a passive way to study.`,[`Type a lab report on your phone`]:`Long typing is miserable on a phone. Save it for a laptop on campus.`,[`Copy your notes over neatly`]:`Neat copying feels productive but doesn’t make you recall anything.`},
+  hint:`Which activity fits short, bumpy minutes and makes you recall?`,why:`Quick recall practice fits a commute perfectly. And it’s fine to keep some rides for rest.`},
+ {q:`Skill Check on Friday. Which plan works best?`,a:`25 minutes Monday through Thursday, quizzing yourself`,
+  w:{[`2 hours Thursday night`]:`Cramming can work for one quiz, but the material fades fast, and the exam comes later.`,[`Reread your notes Friday morning`]:`Too little, too late, and rereading is passive.`,[`Watch 3 hours of videos on Sunday`]:`Watching isn’t doing, and one long session fades by Friday.`},
+  hint:`Which plan uses spacing AND self-testing?`,why:`Spread-out sessions plus self-testing is the strongest combination there is.`},
+ {q:`Your homework scores are 100% but your Skill Checks are low. What’s the most likely reason?`,a:`You’ve been doing homework with the examples open`,
+  w:{[`The Skill Checks are unfair`]:`They test the same skills as the homework, but without help.`,[`You need to highlight more`]:`Highlighting won’t close the gap between “with help” and “alone.”`,[`You need a better calculator`]:`It’s not the calculator; it’s practicing without support.`},
+  hint:`What’s different about doing homework versus taking a Skill Check?`,why:`Homework with help shows what you can do with help. Practice with the notes closed.`},
+ {q:`Two classmates want to study together. What makes a study group work best?`,a:`Take turns explaining problems and quizzing each other`,
+  w:{[`Split up the homework and share answers`]:`Everyone learns a third of the material, and that’s academic dishonesty.`,[`Let the strongest person explain everything`]:`Only the explainer gets the full benefit. Everyone should take a turn.`,[`Keep it casual: snacks, music, chatting`]:`Fun is good, but set a goal so you actually get work done.`},
+  hint:`Who learns the most in a group: the listener or the explainer?`,why:`Explaining and quizzing each other is active, and everyone gets a turn to find their gaps.`},
+ {q:`You feel like everyone else belongs here except you. What helps most?`,a:`Talk to a classmate or counselor; most students feel this way`,
+  w:{[`Keep it to yourself and work harder alone`]:`Isolation makes the feeling stronger. Connection makes it smaller.`,[`Take it as a sign college isn’t for you`]:`The feeling is common, especially for first-gen and returning students. It isn’t evidence.`,[`Wait for it to go away on its own`]:`It may, but talking about it usually helps sooner.`},
+  hint:`Is this feeling rare, or really common?`,why:`Feeling like an imposter is extremely common. Saying it out loud to someone usually shrinks it.`},
+ {q:`Your phone keeps pulling you away while you study. What works best?`,a:`Put it in another room and set a 25-minute timer`,
+  w:{[`Keep it face down next to you`]:`Better, but just seeing your phone still pulls at your attention.`,[`Turn it to silent but keep it in your hand`]:`You’ll still check it.`,[`Rely on willpower`]:`Willpower runs out. Changing your environment works better.`},
+  hint:`Is it better to resist temptation or remove it?`,why:`Out of sight works better than willpower, and a timer turns studying into short, doable rounds.`}];
+
+/* ---------- MEMORY LAB (simplified forgetting-curve model) ----------
+   Memory after the last review: R = e^(−days/S). Start S = 2 days.
+   Each review resets R to 100% and multiplies S by 1 + k·6·r·(1−r), where r = memory just before the review
+   (biggest boost when you've forgotten some but not all: the spacing effect). k = 1 test yourself, 0.35 reread. */
+const TESTS={7:'📝 Skill Check',21:'📝 Exam',35:'🏁 Final'};
+const MEM_CHAL=[
+ {t:`Warm-up`,p:`With NO review days picked, what is your memory on Skill Check day (day 7)?`,mc:[`Under 5%`,`About 25%`,`About 50%`,`Over 75%`],a:`Under 5%`,
+  need:s=>!s.rev.length,needMsg:`Clear all review days first (tap ✖ Clear).`,hint:`Clear the calendar and read the Skill Check number under the chart.`,
+  why:`Without review, a new idea fades fast: about 3% is left after a week. That is the forgetting curve.`},
+ {t:`The cram`,p:`Get Skill Check memory to <b>65% or higher</b> using only <b>ONE</b> review day.`,
+  ok:s=>s.rev.length<=1&&s.at[7]>=.65,hint:`Try reviewing the day right before the Skill Check.`,
+  why:`Reviewing the night before works for THIS quiz. Now look at the Exam on day 21: it’s near zero. Cramming wins the battle and loses the war.`},
+ {t:`Spread it out`,p:`Get the <b>Exam (day 21)</b> to <b>75% or higher</b> using <b>4 or fewer</b> review days.`,
+  ok:s=>s.rev.length<=4&&s.at[21]>=.75,hint:`Review soon after learning (day 1), then leave bigger and bigger gaps: for example 1, 3, 6, 13.`,
+  why:`Growing gaps between reviews (1, 3, 6, 13…) build memory that lasts. Each review lands when you’ve forgotten a little, which is the “desirable difficulty” that makes it stick.`},
+ {t:`Reread vs. test yourself`,p:`Keep your review days, then switch from 🧠 Test myself to 📖 Reread. What happens to Exam-day memory?`,mc:[`It drops a lot`,`It stays about the same`,`It goes up`,`It drops a tiny bit`],a:`It drops a lot`,
+  need:s=>s.rev.length>=2,needMsg:`Pick at least 2 review days first, then flip the switch above the chart.`,hint:`Flip the switch back and forth and watch the Exam number.`,
+  why:`Rereading builds much weaker memory than testing yourself, even on the very same days. Same time, a much smaller payoff.`},
+ {t:`The whole semester`,p:`Keep ALL THREE tests (days 7, 21 and 35) at <b>60% or higher</b> with <b>5 or fewer</b> review days, using 🧠 Test myself.`,
+  ok:s=>s.kind==='test'&&s.rev.length<=5&&s.at[7]>=.6&&s.at[21]>=.6&&s.at[35]>=.6,hint:`Start early (day 1), then keep stretching the gaps: something like 1, 3, 6, 13, 20.`,
+  why:`That’s how you study for a final all semester long: early, spaced, self-testing. Chemistry builds on itself, so what you keep from Week 2 helps you in Week 14.`}];
+function memModel(rev,kind){const k=kind==='test'?1:.35,R=new Set(rev);let S=2,last=0;const pts=[],at={},log=[];
+ for(let d=0;d<=35;d++){if(d>0&&R.has(d)){const r=Math.exp(-(d-last)/S);S*=1+k*6*r*(1-r);last=d;log.push([d,r])}
+  if(TESTS[d])at[d]=Math.exp(-(d-last)/S);
+  for(let j=0;j<10&&d+j/10<=35;j++){const t=d+j/10;pts.push([t,Math.exp(-(t-last)/S)])}}
+ return {pts,at,log}}
+
+/* ---------- MY GAME PLAN ---------- */
+const CHECKS=[
+ ['syl','📄 Read the whole syllabus'],['cal','📅 Put every Skill Check, exam and due date in my phone'],['notif','🔔 Turned on Canvas notifications (Canvas Student app)'],
+ ['login','🔑 Logged in to Canvas and MyOpenMath with no password problems'],['oh','🚪 Wrote down office hours (days, times, where)'],['mates','👋 Learned the names of 2 classmates'],
+ ['tutor','📍 Found the tutoring center (in person or online)'],['game','🎮 Tried one of Dr. Dan’s Study Hub games'],['weekplan','🗓️ Built my week in My Real Week'],['help','🆘 Know where to go for money, food, health or disability help']];
+const LIFE_PLAN=['Message Dr. Dan before class','Go to office hours','Go to tutoring','Text a study buddy for notes','See a counselor','Ask Financial Aid / basic needs'];
+const TOUR_STEPS=[
+ ['#coursePick','Pick your class first.'],['#modes','Six ways to get ready for college. Start with a Real-Life Story.'],
+ ['#stage','Make choices here. Every choice shows what happened and Dr. Dan’s take.'],
+ ['#refPanel','Campus Toolkit: where to go when life happens.'],['#journey','Your XP, level and badges.']];
+
+/* ============================ ENGINE ============================ */
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let ui={};try{ui=JSON.parse(localStorage.getItem(GAME_KEY+'-ui')||'{}')}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(GAME_KEY+'-ui',JSON.stringify(ui))}catch(e){}};
+const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:MODES[0].id,course:COURSES.includes(ui.course)?ui.course:COURSES[0],correct:0,streak:0};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
+/* journey + saved progress */
+const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,best:0,modes:{},badges:{},stories:{},cards:{},mem:{},checks:{},seen:{},week:null,grid:{},plan:{why:'',goal:'',mates:'',life:[]}});
+let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
+const saveJ=()=>{try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}};
+const BADGES=[
+ ['story1','📖 First Story','Finish a Real-Life Story',j=>Object.keys(j.stories).length>=1],
+ ['story5','🌎 Walked in Their Shoes','Finish all 5 stories',j=>STORIES.every(s=>j.stories[s.id])],
+ ['cards8','📇 Playbook Builder','Collect 8 Playbook cards',j=>Object.keys(j.cards).length>=8],
+ ['myth','🧢 Myth Buster','10 Myth or Fact right',j=>(j.modes.myth||0)>=10],
+ ['wwyd','🛟 Good Call','10 What Would You Do? right',j=>(j.modes.wwyd||0)>=10],
+ ['s5','🔥 Hot Streak','5 in a row',j=>j.best>=5],
+ ['mem','🧪 Memory Scientist','Finish every Memory Lab challenge',j=>MEM_CHAL.every((c,i)=>j.mem[i])],
+ ['week','🗓️ Time Boss','Build your real week',j=>!!j.week],
+ ['plan','🎯 Game Plan Ready','Check off all of Week 1',j=>CHECKS.every(c=>j.checks[c[0]])],
+ ['all','🧭 Explorer','Try every mode',j=>MODES.every(m=>j.seen[m.id])]];
+function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`Level ${l} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
+ $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${t}</b>${d}</div>`).join('')}
+function addXP(n,count){const before=Math.floor(J.xp/100);J.xp+=n;if(count){J.modes[state.mode]=(J.modes[state.mode]||0)+1}
+ BADGES.forEach(([id,t,,ok])=>{if(!J.badges[id]&&ok(J)){J.badges[id]=1;setTimeout(()=>toast('Badge earned: '+t),700)}});if(Math.floor(J.xp/100)>before)toast('Level up!');saveJ();renderJ()}
+function touchMode(){if(!J.seen[state.mode]){J.seen[state.mode]=1;addXP(0,false)}}   /* counts the mode as visited for Explorer */
+function stats(){[['nCorrect',state.correct],['nStreak',state.streak]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}})}
+function track(topic,ok,sec){try{if(window.ddTrack)window.ddTrack({game:GAME_ID,course:state.course,mode:MODES.find(m=>m.id===state.mode).title,topic,correct:!!ok,slip:ok?'':'other',sec:sec||0})}catch(e){}}
+function quizHit(ok){if(ok){state.correct++;state.streak++;J.correct++;J.best=Math.max(J.best,state.streak)}else state.streak=0;stats()}
+function buildModes(){$('modes').innerHTML=MODES.map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}" aria-pressed="${m.id===state.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic">${m.icon}</span><b>${m.title}</b><small>${m.short}</small></button>`).join('');
+ $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{state.mode=b.dataset.m;state.correct=state.streak=0;stats();ui.mode=state.mode;saveUI();buildModes();render(true)})}
+function buildCourses(){$('coursePick').innerHTML=COURSES.map(c=>`<button type="button" class="${c===state.course?'on':''}" aria-pressed="${c===state.course}" data-c="${c}">CHEM ${c}</button>`).join('');
+ $('coursePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.course=b.dataset.c;ui.course=state.course;saveUI();buildCourses();if(state.mode==='plan')render()})}
+function scrollToStage(){const r=$('practice').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)window.scrollTo({top:Math.max(0,r.top+scrollY-10),behavior:'smooth'})}
+function render(fromNav){const m=MODES.find(x=>x.id===state.mode);$('modeTitle').textContent=m.icon+' '+m.title;$('statRow').classList.toggle('hidden',!['myth','wwyd'].includes(state.mode));
+ touchMode();({story:storyHome,myth:mythNext,wwyd:wwydNext,mem:memRender,week:weekRender,plan:planRender})[state.mode]();if(fromNav)scrollToStage()}
+
+/* ---------------- STORIES ---------------- */
+let S=null;   /* current playthrough */
+function storyHome(){S=null;const st=$('stage');
+ st.innerHTML=`<p class="prompt" style="margin-top:12px">Pick a student. You make their choices for the first weeks of the semester.</p>
+ <p class="tip">These students are made up, but every situation comes from real students’ lives. No choice is “perfect”; each one shows what tends to happen.</p>
+ <div class="people">${STORIES.map(s=>`<button type="button" class="person" data-s="${s.id}" style="--pc:${s.pc};--pb:${s.pb}">${J.stories[s.id]?`<span class="done-tag">✅ ${J.stories[s.id]}/5 strong</span>`:''}
+  <span class="top"><span class="av">${s.av}</span><span><b>${s.name}</b><br><span class="age">${s.age} • ${s.course}</span></span></span>
+  <span style="font-size:14.5px">${s.tag}</span><span class="chips">${s.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</span></button>`).join('')}</div>`;
+ st.querySelectorAll('.person').forEach(b=>b.onclick=()=>startStory(b.dataset.s))}
+function startStory(id){const s=STORIES.find(x=>x.id===id);S={s,i:0,m:{g:50,e:60,s:40},best:0,cards:[],picked:null,t0:Date.now()};sceneRender();scrollToStage()}
+const METERS=[['g','📚 Grades','#4a9fd6'],['e','🔋 Energy','#4fa36a'],['s','🤝 Support','#e0897c']];
+function metersHTML(d){return `<div class="meters">${METERS.map(([k,l,c])=>`<div class="meter"><div class="lab"><span>${l}</span><span>${S.m[k]}${d&&d[k]?`<span class="delta ${d[k]>0?'up':'dn'}">${d[k]>0?'+':''}${d[k]}</span>`:''}</span></div><div class="bar"><i style="width:${S.m[k]}%;background:${c}"></i></div></div>`).join('')}</div>`}
+function storyHead(){const s=S.s;return `<div class="storyhead"><span class="av" style="--pc:${s.pc};--pb:${s.pb}">${s.av}</span><div class="who"><b>${s.name}, ${s.age}</b><div class="tip" style="margin:0">${s.tag}</div></div>
+ <button class="btn ghost" id="backPeople" style="min-height:44px;font-size:14px">👥 All students</button></div>`}
+function sceneRender(delta){const s=S.s,sc=s.scenes[S.i];S.order=S.order&&S.orderFor===S.i?S.order:shuf(sc.ch.map((c,k)=>k));S.orderFor=S.i;
+ $('stage').innerHTML=storyHead()+metersHTML(delta)+`<div class="dots">${s.scenes.map((x,k)=>`<i class="${k<S.i?'past':k===S.i?'on':''}"></i>`).join('')}<span style="margin-left:6px">Scene ${S.i+1} of ${s.scenes.length}</span></div>
+ <div class="scene"><h3>${sc.t}</h3><p>${sc.x}</p></div><p class="prompt" style="font-size:18px">What should ${s.name} do?</p>
+ <div class="choices">${S.order.map((k,n)=>`<button type="button" class="opt" data-k="${k}"><span class="L">${n+1}</span><span>${sc.ch[k][1]}</span></button>`).join('')}</div><div id="sceneOut"></div>`;
+ $('backPeople').onclick=storyHome;
+ $('stage').querySelectorAll('.choices .opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k))}
+function choose(k){const sc=S.s.scenes[S.i],c=sc.ch[k],d=c[3]||{},first=S.picked===null;
+ if(first){S.snap={...S.m};S.picked=k}else{S.m={...S.snap}}
+ for(const key in d)S.m[key]=Math.max(0,Math.min(100,S.m[key]+d[key]));
+ if(first){if(c[0]===2){S.best++;if(c[4]){S.cards.push(c[4]);J.cards[c[4]]=1}}addXP([3,6,12][c[0]],c[0]===2);track(S.s.name+': '+sc.t,c[0]===2,Math.round((Date.now()-S.t0)/1000));S.t0=Date.now()}
+ const keepOrder=S.order;sceneRender(d);S.order=keepOrder;
+ $('stage').querySelectorAll('.choices .opt').forEach(b=>{const kk=+b.dataset.k;if(kk===k)b.classList.add(['wrong','okay','right'][c[0]]);else b.style.opacity=.6});
+ const tierTxt=['😬 Rough call.','🤔 Okay, but…','💪 Strong move!'][c[0]],cls=['bad','mid','good'][c[0]];
+ const bestK=sc.ch.findIndex(x=>x[0]===2);
+ let h=`<div class="fb ${cls}"><b>${tierTxt}</b> ${c[2]}</div>`;
+ if(c[0]===2&&c[4]&&first)h+=`<div class="card-earned">📇 Playbook card earned: ${c[4]}</div>`;
+ h+=`<div class="take"><b class="t">🧑‍🏫 Dr. Dan’s take</b>${sc.take}</div>`;
+ h+=`<div class="btnrow">${c[0]<2?`<button class="btn hint" id="seeBest">💡 See the strongest move</button>`:''}<button class="btn ghost" id="tryOther">↩️ Try another choice</button><button class="btn check" id="nextScene">${S.i<S.s.scenes.length-1?'Next scene →':'See how it ends →'}</button></div><div id="bestBox"></div>`;
+ $('sceneOut').innerHTML=h;if(c[0]===2&&first)confetti();
+ $('tryOther').onclick=()=>{S.m={...S.snap};sceneRender()};
+ if($('seeBest'))$('seeBest').onclick=()=>{$('bestBox').innerHTML=`<div class="fb good"><b>💪 Strongest move:</b> ${sc.ch[bestK][1]}<br>${sc.ch[bestK][2]}</div>`;$('seeBest').disabled=true};
+ $('nextScene').onclick=()=>{S.i++;S.picked=null;S.order=null;if(S.i>=S.s.scenes.length)storyEnd();else{sceneRender();scrollToStage()}};
+ $('sceneOut').scrollIntoView&&window.scrollTo({top:Math.max(0,$('sceneOut').getBoundingClientRect().top+scrollY-120),behavior:'smooth'})}
+function storyEnd(){const s=S.s,n=S.best,first=!J.stories[s.id];J.stories[s.id]=Math.max(J.stories[s.id]||0,n);addXP(first?20:5,false);
+ const end=n>=5?['🌟','is thriving.',`Five strong moves. Not because life got easier, but because ${s.name} used every tool available.`]:n>=3?['💪','is finding a way.',`Some strong moves, some rough ones. That is a real semester. Replay to try the other paths.`]:['🌱','had a rough start.',`It’s only the first weeks, and every rough call here has a fix. Replay and try the strong moves.`];
+ $('stage').innerHTML=storyHead()+metersHTML()+`<p class="ending">${end[0]} ${s.name} ${end[1]}</p><p style="margin:0">${end[2]}</p>
+ <p class="tip">Strong moves: <b>${n} of ${s.scenes.length}</b></p>
+ ${S.cards.length?`<h3 style="margin:14px 0 0">📇 Playbook cards from this story</h3><div class="pcards">${S.cards.map(c=>`<div class="pcard">${c}</div>`).join('')}</div><p class="tip">Your cards are saved to <b>My Game Plan</b>.</p>`:''}
+ <div class="talk"><b>🗣️ Turn and talk</b><br>${s.talk}</div>
+ <div class="btnrow"><button class="btn ghost" id="replay">↻ Replay ${s.name}</button><button class="btn check" id="others">👥 Another student</button></div>`;
+ $('backPeople').onclick=storyHome;$('replay').onclick=()=>startStory(s.id);$('others').onclick=()=>{storyHome();scrollToStage()};if(n>=3)confetti()}
+
+/* ---------------- MYTH OR FACT ---------------- */
+let mythBag=[];
+function mythNext(){if(!mythBag.length)mythBag=shuf(MYTHS.map((x,i)=>i));const it=MYTHS[mythBag.pop()],t0=Date.now();let done=false,missed=false;
+ $('stage').innerHTML=`<p class="prompt">Myth or fact?</p><div class="statement">“${it[0]}”</div>
+ <div class="mf"><button class="btn mythb" data-v="0">🧢 Myth</button><button class="btn factb" data-v="1">✅ Fact</button></div><div id="mfOut"></div>`;
+ $('stage').querySelectorAll('.mf .btn').forEach(b=>b.onclick=()=>{if(done)return;const ok=(b.dataset.v==='1')===it[1];
+  if(!ok&&!missed){missed=true;track(it[0].slice(0,70),false,Math.round((Date.now()-t0)/1000));quizHit(false);$('mfOut').innerHTML=`<div class="fb bad">🔎 Not quite. Think about it once more: ${it[1]?'is there research behind this one?':'does this one just <i>feel</i> true?'} Try the other button.</div>`;b.disabled=true;return}
+  done=true;$('stage').querySelectorAll('.mf .btn').forEach(x=>x.disabled=true);
+  if(!missed){quizHit(true);track(it[0].slice(0,70),true,Math.round((Date.now()-t0)/1000));addXP(10+Math.min(state.streak-1,5)*2,true);confetti()}else addXP(2,false);
+  $('mfOut').innerHTML=`<div class="fb ${missed?'mid':'good'}"><b>${it[1]?'✅ Fact.':'🧢 Myth.'}</b> ${it[2]}</div><div class="btnrow"><button class="btn dark" id="mfNext">Next statement ↻</button></div>`;$('mfNext').onclick=mythNext;$('mfNext').focus({preventScroll:true})})}
+
+/* ---------------- WHAT WOULD YOU DO ---------------- */
+let wBag=[];
+function wwydNext(){if(!wBag.length)wBag=shuf(WWYD.map((x,i)=>i));const q=WWYD[wBag.pop()],opts=shuf([q.a,...Object.keys(q.w)]),t0=Date.now();let done=false,missed=false;
+ $('stage').innerHTML=`<p class="prompt">${q.q}</p><div class="options">${opts.map((o,i)=>`<button type="button" class="opt" data-k="${esc(o)}"><span class="L">${i+1}</span>${esc(o)}</button>`).join('')}</div>
+ <div class="btnrow"><button class="btn hint" id="wHint">💡 Hint</button><button class="btn dark" id="wNext">New question ↻</button></div><div class="hintbox" id="wHintBox"></div><div id="wOut"></div>`;
+ $('wHint').onclick=()=>{$('wHintBox').innerHTML='💡 '+q.hint;$('wHintBox').className='hintbox on'};$('wNext').onclick=wwydNext;
+ $('stage').querySelectorAll('.options .opt').forEach(b=>b.onclick=()=>{if(done||b.disabled)return;const k=b.dataset.k;
+  if(k!==q.a){b.classList.add('wrong');b.disabled=true;if(!missed){missed=true;quizHit(false);track(q.q.slice(0,70),false,Math.round((Date.now()-t0)/1000))}$('wOut').innerHTML=`<div class="fb bad">🔎 ${q.w[k]} Try again.</div>`;return}
+  done=true;b.classList.add('right');$('stage').querySelectorAll('.options .opt').forEach(x=>x.disabled=true);
+  if(!missed){quizHit(true);track(q.q.slice(0,70),true,Math.round((Date.now()-t0)/1000));addXP(10+Math.min(state.streak-1,5)*2,true);confetti()}else addXP(2,false);
+  $('wOut').innerHTML=`<div class="fb good">✅ <b>Good call.</b> ${q.why}<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">Why not the others?</summary><ul style="margin:6px 0 0;padding-left:20px">${Object.entries(q.w).map(([o,y])=>`<li><b>${esc(o)}:</b> ${y}</li>`).join('')}</ul></details></div>`;$('wNext').focus({preventScroll:true})})}
+
+/* ---------------- MEMORY LAB ---------------- */
+const M={rev:[],kind:'test',ci:0};
+function memRender(){if(M.ci>=MEM_CHAL.length)M.ci=MEM_CHAL.findIndex((c,i)=>!J.mem[i]);if(M.ci<0)M.ci=0;
+ $('stage').innerHTML=`<p class="tip" style="margin-top:12px">You learn something new on <b>Day 0</b> in lecture. Tap days on the calendar to add review sessions and watch how much you remember on each test day.</p>
+ <div class="memtop"><span class="seg" role="group" aria-label="How you review"><button data-k="test">🧠 Test myself</button><button data-k="reread">📖 Reread</button></span>
+ <button class="btn ghost" id="memClear" style="min-height:44px;font-size:15px">✖ Clear</button></div>
+ <div class="chal" id="memChal"></div>
+ <svg class="chart" id="memChart" role="img" aria-label="Memory over 35 days"></svg>
+ <div class="readout" id="memRead"></div>
+ <div class="cal" id="memCal"></div>
+ <p class="tip">A simplified model of the real forgetting curve and the spacing effect. Real people vary, but the pattern holds.</p>`;
+ $('stage').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{M.kind=b.dataset.k;memDraw()});
+ $('memClear').onclick=()=>{M.rev=[];memDraw()};memDraw();memChal()}
+function memDraw(){const r=memModel(M.rev,M.kind);M.at=r.at;
+ $('stage').querySelectorAll('.seg button').forEach(b=>{b.classList.toggle('on',b.dataset.k===M.kind);b.setAttribute('aria-pressed',b.dataset.k===M.kind)});
+ const narrow=$('stage').clientWidth<520,VW=narrow?400:640,fs=narrow?12:11.5;$('memChart').setAttribute('viewBox',`0 0 ${VW} 230`);const X=t=>44+t*((VW-50)/35),Y=v=>190-v*170;let g='';
+ for(const v of [0,.25,.5,.75,1])g+=`<line x1="44" x2="${VW-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef1f4"/><text x="38" y="${Y(v)+4}" font-size="${fs}" text-anchor="end" fill="#7a8791">${v*100}%</text>`;
+ for(let d=0;d<=35;d+=7)g+=`<text x="${X(d)}" y="212" font-size="${fs}" text-anchor="${d===35?'end':d===0?'start':'middle'}" fill="#7a8791">day ${d}</text>`;
+ for(const d in TESTS){const v=r.at[d];g+=`<line x1="${X(d)}" x2="${X(d)}" y1="18" y2="190" stroke="#e0675a" stroke-dasharray="4 4"/><text x="${X(d)}" y="13" font-size="${fs}" font-weight="800" text-anchor="${+d===35?'end':'middle'}" fill="#c0503f">${narrow?TESTS[d].split(' ').slice(1).join(' '):TESTS[d]}</text><circle cx="${X(d)}" cy="${Y(v)}" r="6" fill="#e0675a" stroke="#fff" stroke-width="2"/>`}
+ let path='';r.pts.forEach(([t,v],i)=>{const prev=r.pts[i-1];if(prev&&v>prev[1]+.01)path+=`L${X(t).toFixed(1)},${Y(prev[1]).toFixed(1)}L${X(t).toFixed(1)},${Y(v).toFixed(1)}`;else path+=(i?'L':'M')+X(t).toFixed(1)+','+Y(v).toFixed(1)});
+ g+=`<path d="${path}" fill="none" stroke="${M.kind==='test'?'#3b8ccb':'#d9a520'}" stroke-width="3" stroke-linejoin="round"/>`;
+ r.log.forEach(([d])=>g+=`<circle cx="${X(d)}" cy="${Y(1)}" r="4.5" fill="${M.kind==='test'?'#3b8ccb':'#d9a520'}"/>`);
+ if(!narrow)g+=`<text x="${X(0)+4}" y="${Y(1)-6}" font-size="${fs}" font-weight="800" fill="#2f4650">learn</text>`;
+ $('memChart').innerHTML=g;
+ $('memRead').innerHTML=Object.keys(TESTS).map(d=>{const v=r.at[d],p=Math.round(v*100);return `<div class="ro ${p>=70?'hi':p>=40?'mid':'lo'}"><b>${p}%</b><small>${TESTS[d]}<br>day ${d}</small></div>`}).join('');
+ let c='';for(let w=0;w<5;w++){c+=`<div class="wk">Week ${w+1}</div>`;for(let i=1;i<=7;i++){const d=w*7+i,t=TESTS[d],on=M.rev.includes(d);
+  c+=t?`<div class="day test" aria-label="${t} day ${d}">${t.split(' ')[0]}<small>day ${d}</small></div>`:`<button type="button" class="day ${on?'rev':''} ${on&&M.kind!=='test'?'rr':''}" data-d="${d}" aria-pressed="${on}">${on?(M.kind==='test'?'🧠':'📖'):d}<small>${on?'day '+d:''}</small></button>`}}
+ $('memCal').innerHTML=c;$('memCal').querySelectorAll('button.day').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;M.rev=M.rev.includes(d)?M.rev.filter(x=>x!==d):[...M.rev,d].sort((a,b)=>a-b);memDraw()});
+ const fbx=$('memFb');if(fbx&&fbx.dataset.live==='1'){fbx.innerHTML='';fbx.className='fb'}}
+function memChal(){const c=MEM_CHAL[M.ci],done=J.mem[M.ci];
+ $('memChal').innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3>🧪 Challenge ${M.ci+1} of ${MEM_CHAL.length}: ${c.t} ${done?'✅':''}</h3><span class="dots">${MEM_CHAL.map((x,i)=>`<i class="${J.mem[i]?'past':i===M.ci?'on':''}"></i>`).join('')}</span></div>
+ <p style="margin:4px 0 8px;font-size:17px">${c.p}</p>${c.mc?`<div class="options">${c.mc.map((o,i)=>`<button type="button" class="opt" data-k="${esc(o)}"><span class="L">${i+1}</span>${esc(o)}</button>`).join('')}</div>`:''}
+ <div class="btnrow">${c.mc?'':`<button class="btn check" id="memCheck">Check my plan</button>`}<button class="btn hint" id="memHint">💡 Hint</button>${M.ci<MEM_CHAL.length-1?`<button class="btn ghost" id="memSkip">Next challenge →</button>`:''}</div>
+ <div class="hintbox" id="memHintBox"></div><div class="fb" id="memFb"></div>`;
+ $('memHint').onclick=()=>{$('memHintBox').innerHTML='💡 '+c.hint;$('memHintBox').className='hintbox on'};
+ if($('memSkip'))$('memSkip').onclick=()=>{M.ci++;memChal()};
+ const win=()=>{const first=!J.mem[M.ci];J.mem[M.ci]=1;track('Memory Lab: '+c.t,true);if(first){addXP(15,false);confetti()}$('memFb').className='fb good';$('memFb').dataset.live='0';
+  $('memFb').innerHTML=`✅ <b>Nice!</b> ${c.why}${M.ci<MEM_CHAL.length-1?` <button class="linkbtn" id="memGo">Next challenge →</button>`:' <b>🎉 That’s every challenge.</b>'}`;if($('memGo'))$('memGo').onclick=()=>{M.ci++;memChal()};$('memChal').querySelectorAll('.opt').forEach(x=>x.disabled=true)};
+ const nope=m=>{$('memFb').className='fb bad';$('memFb').dataset.live='1';$('memFb').innerHTML='🔎 '+m};
+ if(c.mc)$('memChal').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(c.need&&!c.need(M))return nope(c.needMsg);if(b.dataset.k===c.a){b.classList.add('right');win()}else{b.classList.add('wrong');nope('Not quite. Look at the numbers under the chart. '+c.hint)}});
+ else $('memCheck').onclick=()=>{const s={rev:M.rev,kind:M.kind,at:M.at};if(c.ok(s))return win();
+  const parts=[];if(M.rev.length>(M.ci===1?1:M.ci===2?4:5))parts.push(`You have ${M.rev.length} review days; the limit is ${M.ci===1?1:M.ci===2?4:5}.`);if(M.ci===4&&M.kind!=='test')parts.push('Switch to 🧠 Test myself.');
+  parts.push('Not there yet: watch the test-day numbers as you tap days.');nope(parts.join(' ')+' 💡 '+c.hint)}}
+
+/* ---------------- MY REAL WEEK ---------------- */
+const WEEK_IN=[['units','📚 Units I’m taking',0,21,1,12,''],['work','💼 Work hours per week',0,60,1,20,'h'],['commute','🚗 Commute hours per week',0,20,.5,5,'h'],
+ ['sleep','😴 Sleep per night',4,10,.5,7.5,'h'],['family','👪 Family/caregiving per day',0,14,.5,2,'h'],['basics','🍳 Meals, chores, getting ready per day',1,6,.5,2.5,'h'],['other','⛪ Faith, gym, friends, other per week',0,30,1,6,'h']];
+const W_COL={class:'#82afd2',study:'#2f8fd0',work:'#d9b14e',commute:'#b4a28a',sleep:'#a68fd2',family:'#e0897c',basics:'#7caf86',other:'#c9a7d8',free:'#e8ece9'};
+function weekVals(){const v={};WEEK_IN.forEach(([k,, , , ,def])=>v[k]=(J.week&&J.week[k]!=null)?J.week[k]:def);return v}
+function weekRender(){const v=weekVals();
+ $('stage').innerHTML=`<p class="tip" style="margin-top:12px">Every week has <b>168 hours</b>. Move the sliders to match YOUR life. College rule of thumb: about <b>1 hour in class</b> and <b>2 hours of study</b> each week for every unit.</p>
+ <div id="wSliders">${WEEK_IN.map(([k,l,mn,mx,st,,u])=>`<div class="slider"><label for="w_${k}">${l}</label><output id="o_${k}">${v[k]}${u}</output><input type="range" id="w_${k}" min="${mn}" max="${mx}" step="${st}" value="${v[k]}"></div>`).join('')}</div>
+ <div id="wResult"></div>
+ <h3 style="margin:18px 0 0">📌 Now pick your study times</h3><p class="tip">Tap a box to add study time: tap once for 30 min, twice for 1 hour, three times for 2 hours, four to clear. Put study where your life actually has room.</p>
+ <div class="grid" id="wGrid"></div><div id="wGridFb"></div>`;
+ WEEK_IN.forEach(([k,, , , , ,u])=>$('w_'+k).oninput=e=>{J.week=Object.assign(weekVals(),{[k]:+e.target.value});weekTouched();$('o_'+k).textContent=e.target.value+u;weekCalc();saveJ()});
+ weekCalc();gridRender()}
+function weekCalc(){const v=weekVals(),parts={class:v.units,study:v.units*2,work:v.work,commute:v.commute,sleep:v.sleep*7,family:v.family*7,basics:v.basics*7,other:v.other};
+ const used=Object.values(parts).reduce((a,b)=>a+b,0),free=168-used;
+ const names={class:'Class',study:'Study',work:'Work',commute:'Commute',sleep:'Sleep',family:'Family',basics:'Basics',other:'Other',free:'Free'};
+ const segs=Object.entries(parts).concat(free>0?[['free',free]]:[]);
+ let verdict;if(free>=10)verdict=`<div class="fb good">✅ <b>It fits</b>, with about <b>${Math.round(free)} hours</b> of breathing room a week. Protect that time; you’ll need it when life happens.</div>`;
+ else if(free>=0)verdict=`<div class="fb mid">⚠️ <b>Tight.</b> Only about <b>${Math.round(free)} hours</b> to spare. One sick kid or extra shift and something gives. Plan your backup now: who can help, and what can wait?</div>`;
+ else verdict=`<div class="fb bad">🚨 <b>Your week is about ${Math.round(-free)} hours short.</b> Something has to change, and it’s much better to decide now than in Week 8. Options: fewer units (see a counselor before the add/drop deadline), fewer work hours, study during your commute, or asking for help at home.</div>`;
+ $('wResult').innerHTML=`<div class="weekbar" role="img" aria-label="How your 168 hours are used">${segs.map(([k,h])=>`<i style="width:${Math.max(0,h)/Math.max(168,used)*100}%;background:${W_COL[k]}" title="${names[k]} ${h} h"></i>`).join('')}</div>
+ <div class="legend">${segs.map(([k,h])=>`<span style="--c:${W_COL[k]}">${names[k]} ${Math.round(h*10)/10}h</span>`).join('')}</div>
+ <div class="readout"><div class="ro"><b>${v.units*2}h</b><small>study goal / week</small></div><div class="ro"><b>${Math.round(v.units*2/7*10)/10}h</b><small>study per day (7 days)</small></div><div class="ro ${free>=10?'hi':free>=0?'mid':'lo'}"><b>${Math.round(free)}h</b><small>free / week</small></div></div>${verdict}`;
+ gridFb()}
+function weekTouched(){if(!J.week)J.week=weekVals();if(!J.checks.weekplan){J.checks.weekplan=1;addXP(10,false)}else addXP(0,false)}
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],SLOTS=['6–8a','8–10a','10–12','12–2p','2–4p','4–6p','6–8p','8–10p','10–12a'];
+function gridRender(){let h='<span></span>'+DAYS.map(d=>`<span class="h">${d}</span>`).join('');
+ SLOTS.forEach((s,si)=>{h+=`<span class="t">${s}</span>`;DAYS.forEach((d,di)=>{const k=di+'-'+si,m=J.grid[k]||0;h+=`<button type="button" class="slot ${m?'s'+m:''}" data-k="${k}" aria-label="${d} ${s}: ${m?m+' minutes':'no study'}">${m?(m<60?'30m':m/60+'h'):''}</button>`})});
+ $('wGrid').innerHTML=h;$('wGrid').querySelectorAll('.slot').forEach(b=>b.onclick=()=>{const k=b.dataset.k,m=J.grid[k]||0,nx={0:30,30:60,60:120,120:0}[m];if(nx)J.grid[k]=nx;else delete J.grid[k];weekTouched();saveJ();gridRender()});gridFb()}
+function gridSummary(){const per=DAYS.map((d,di)=>SLOTS.reduce((a,s,si)=>a+(J.grid[di+'-'+si]||0),0));return {per,total:per.reduce((a,b)=>a+b,0)/60,days:per.filter(x=>x>0).length,maxDay:Math.max(...per)/60}}
+function gridFb(){if(!$('wGridFb'))return;const g=gridSummary(),goal=weekVals().units*2;if(!g.total){$('wGridFb').innerHTML='';return}
+ const notes=[];notes.push(`You planned <b>${Math.round(g.total*10)/10} of ${goal} hours</b> on <b>${g.days} day${g.days>1?'s':''}</b>.`);
+ if(g.total<goal)notes.push(`Need ${Math.round((goal-g.total)*10)/10} more hours. Short 30-minute pockets count!`);
+ if(g.days<4)notes.push('Try to spread study over at least 4 days. Spacing beats marathons.');
+ if(g.maxDay>4)notes.push('One day has more than 4 hours: after about 2 hours, focus drops. Split it up.');
+ const ok=g.total>=goal&&g.days>=4&&g.maxDay<=4;
+ $('wGridFb').innerHTML=`<div class="fb ${ok?'good':'mid'}">${ok?'✅ <b>Solid plan.</b> ':''}${notes.join(' ')}${ok?' It’s saved to My Game Plan.':''}</div>`}
+
+/* ---------------- MY GAME PLAN ---------------- */
+function planRender(){const P=J.plan,g=gridSummary(),cards=Object.keys(J.cards);
+ $('stage').innerHTML=`<h3 style="margin:14px 0 0">✅ Week 1 checklist</h3><p class="tip">Tap each one as you do it this week.</p>
+ <div class="checks">${CHECKS.map(([k,t])=>`<button type="button" class="ck ${J.checks[k]?'on':''}" data-k="${k}" aria-pressed="${!!J.checks[k]}"><span class="box">${J.checks[k]?'✓':''}</span>${t}</button>`).join('')}</div>
+ <h3 style="margin:18px 0 0">🎯 My plan</h3><p class="tip">Saved only on this device. Nothing here is sent anywhere.</p>
+ <div class="field"><label for="pWhy">Why am I here? (my goal)</label><textarea id="pWhy" rows="2" placeholder="e.g., Become an RN so my kids see what’s possible.">${esc(P.why)}</textarea></div>
+ <div class="field"><label>The grade I’m working toward</label><div class="pickrow" id="pGoal">${['A','B','C','Pass and learn it'].map(x=>`<button type="button" class="pk ${P.goal===x?'on':''}" data-v="${x}">${x}</button>`).join('')}</div></div>
+ <div class="field"><label for="pMates">My study buddies (first names)</label><input id="pMates" placeholder="e.g., Ana, Marcus" value="${esc(P.mates)}"></div>
+ <div class="field"><label>When life happens, I will…</label><div class="pickrow" id="pLife">${LIFE_PLAN.map(x=>`<button type="button" class="pk ${P.life.includes(x)?'on':''}" data-v="${esc(x)}">${x}</button>`).join('')}</div></div>
+ <div id="planCard"></div>
+ <div class="btnrow"><button class="btn check" id="pPrint">🖨️ Print my plan</button><button class="btn ghost" id="pCopy">📋 Copy as text</button></div>`;
+ $('stage').querySelectorAll('.ck').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(J.checks[k])delete J.checks[k];else{J.checks[k]=1;addXP(5,false)}saveJ();planRender()});
+ $('pWhy').oninput=e=>{P.why=e.target.value;saveJ();planCard()};$('pMates').oninput=e=>{P.mates=e.target.value;saveJ();planCard()};
+ $('pGoal').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{P.goal=P.goal===b.dataset.v?'':b.dataset.v;saveJ();planRender()});
+ $('pLife').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{const v=b.dataset.v;P.life=P.life.includes(v)?P.life.filter(x=>x!==v):[...P.life,v];saveJ();planRender()});
+ $('pPrint').onclick=()=>window.print();
+ $('pCopy').onclick=()=>{const t=$('planCard').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied! Paste it into Notes or an email to yourself.'),()=>toast('Select the plan text and copy it.'))};
+ planCard()}
+function planCard(){const P=J.plan,g=gridSummary(),cards=Object.keys(J.cards),nChecks=CHECKS.filter(c=>J.checks[c[0]]).length;
+ const times=g.total?DAYS.map((d,di)=>{const s=SLOTS.filter((x,si)=>J.grid[di+'-'+si]).map((x,si)=>x);return s.length?`${d} ${s.join(', ')}`:''}).filter(Boolean).join(' · '):'';
+ $('planCard').innerHTML=`<h3>🎒 My Semester Game Plan • CHEM ${state.course}</h3>
+ <div class="sec"><b>My why</b>${P.why?esc(P.why):'<span class="tip">Write your goal above.</span>'}</div>
+ <div class="sec"><b>My target</b>${P.goal?esc(P.goal):'<span class="tip">Pick one above.</span>'}</div>
+ <div class="sec"><b>My study times</b>${times?`${Math.round(g.total*10)/10} h/week: ${times}`:'<span class="tip">Plan them in 🗓️ My Real Week.</span>'}</div>
+ <div class="sec"><b>My study buddies</b>${P.mates?esc(P.mates):'<span class="tip">Learn two names this week.</span>'}</div>
+ <div class="sec"><b>When life happens, I will</b>${P.life.length?P.life.map(esc).join(' • '):'<span class="tip">Pick at least one above.</span>'}</div>
+ <div class="sec"><b>My Playbook (${cards.length})</b>${cards.length?cards.map(c=>`<div>${esc(c)}</div>`).join(''):'<span class="tip">Earn cards in 📖 Real-Life Stories.</span>'}</div>
+ <div class="sec"><b>Week 1 checklist</b>${nChecks} of ${CHECKS.length} done</div>`}
+
+/* ---------------- side panels ---------------- */
+$('refBody').innerHTML=RESOURCES.map(([t,d])=>`<div class="refcard"><b>${t}</b><div>${d}</div></div>`).join('')+`<p class="tip">Not sure where to go? Ask Dr. Dan or any counselor. Finding the right office is part of the job.</p>`;
+let vidOn=0;function vids(){$('vidList').innerHTML=VIDEOS.map((v,i)=>`<button type="button" class="vidpick ${i===vidOn?'on':''}" data-i="${i}"><small>${v[3]}</small><b>${v[2]}</b></button>`).join('');
+ $('vidList').querySelectorAll('.vidpick').forEach(b=>b.onclick=()=>{vidOn=+b.dataset.i;vids();$('player').src=want()});$('player').dataset.want=want();if($('videoPanel').open&&$('player').src!==want())$('player').src=want()}
+const want=()=>`https://www.youtube.com/embed/${VIDEOS[vidOn][0]}?start=${VIDEOS[vidOn][1]}&rel=0`;
+$('videoPanel').addEventListener('toggle',()=>{if($('videoPanel').open&&!$('player').src)$('player').src=want()});
+{let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();saveJ();$('resetBtn').textContent='Reset progress';renderJ();render()}}
+if(!matchMedia('(max-width:1000px)').matches){$('journey').open=true}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t)||e.target.isContentEditable)return;
+ if(/^[1-9]$/.test(e.key)){const bs=[...$('stage').querySelectorAll('.choices .opt:not(:disabled),.options .opt:not(:disabled)')];const b=bs.find(x=>x.querySelector('.L')?.textContent===e.key);if(b)b.click()}});
+/* Self-audit: run audit() in the console */
+function audit(){const bad=[];STORIES.forEach(s=>{if(s.scenes.length!==5)bad.push(s.id+': not 5 scenes');s.scenes.forEach((sc,i)=>{const tiers=sc.ch.map(c=>c[0]).sort().join('');if(tiers!=='012')bad.push(`${s.id} scene ${i+1}: tiers ${tiers}`);if(!sc.take)bad.push(`${s.id} ${i+1}: no take`);sc.ch.forEach(c=>{if(c[0]===2&&!c[4])bad.push(`${s.id} ${i+1}: strong choice has no card`)})})});
+ WWYD.forEach((q,i)=>{if(Object.keys(q.w).length!==3)bad.push('wwyd '+i+': needs 3 wrong');if(!q.hint||!q.why)bad.push('wwyd '+i+': hint/why')});
+ MEM_CHAL.forEach((c,i)=>{if(c.mc&&!c.mc.includes(c.a))bad.push('mem '+i+': answer not in options')});
+ const sp=memModel([1,3,6,13,20],'test').at;if(!(sp[7]>=.6&&sp[21]>=.6&&sp[35]>=.6))bad.push('mem challenge 5 not solvable with hint');
+ if(memModel([6],'test').at[7]<.65)bad.push('mem challenge 2 not solvable');if(memModel([1,3,6,13],'test').at[21]<.75)bad.push('mem challenge 3 not solvable');
+ if(memModel([],'test').at[7]>=.05)bad.push('mem challenge 1 answer wrong');
+ return bad.length?bad:'OK'}
+buildModes();buildCourses();renderJ();vids();render();
+if(window.ddTour)ddTour.init({id:GAME_ID,button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp});
+/* 📺 Present to class (?present or Shift+P): sends What Would You Do? to the Final Boss Class Game */
+function cgpMake(n){return shuf(WWYD).slice(0,n).map(q=>{const w=Object.keys(q.w);return {t:'College Playbook',q:q.q,c:[q.a,...w],x:['',...w.map(o=>q.w[o])],h:q.hint,w:q.why}})}
+addEventListener('DOMContentLoaded',()=>{if(window.CGPresent)CGPresent.init({src:GAME_NAME,icon:GAME_ICON,get course(){return state.course},make:cgpMake,hostIn:'#stage'})});
+</script>
+</body></html>
