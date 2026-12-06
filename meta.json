@@ -2,7 +2,7 @@
   "title": "Real Life 101: the College Playbook",
   "author": "Dr. Dan (ItsDrDan)",
   "course": "CHEM 1A, CHEM 3A, CHEM 3B (Week 1, any course)",
-  "description": "First-week 'how to be a college student and how to study' page for non-traditional students. Start Here (anonymous 1-minute check-in: work hours, caregiving, commute, first-gen, device, home language, last math class, goal, feelings; suggests stories and tips; class totals in report.html); Real-Life Stories (5 branching stories with Grades/Energy/Support meters and Playbook cards); Syllabus Hunt (CHEM 3A and 1A policy quizzes from Dr. Dan's syllabi with 'where to look' hints and a Canvas completion code; fill-in version for any class) + My Dates (students enter syllabus dates and download one .ics calendar file with reminders); Quick Rounds (16 myth-or-fact + 14 what-would-you-do, sendable to the Final Boss Class Game); Memory Lab (forgetting-curve simulation with 5 challenges); Message Builder (strong vs weak email, guided message to the instructor with a live checklist, copy or open in email); My Real Week (168-hour budget + study grid); My Game Plan (Week 1 checklist + printable plan).",
+  "description": "First-week 'how to be a college student and how to study' page for non-traditional students. Modes grouped as Get set up / Learn how to learn / Make your plan. Start Here (anonymous check-in, one question at a time: work hours, caregiving, commute, first-gen, device, home language, last math class, goal, biggest worry, feelings; suggests stories and tips; class totals in report.html); Real-Life Stories (5 branching stories with Grades/Energy/Support meters and Playbook cards); Syllabus Hunt (CHEM 3A and 1A policy quizzes from Dr. Dan's syllabi with 'where to look' hints and a Canvas completion code; fill-in version for any class) + My Dates (students enter syllabus dates and download one .ics calendar file with reminders); Quick Rounds (16 myth-or-fact + 14 what-would-you-do, sendable to the Final Boss Class Game); Memory Lab (forgetting-curve simulation with 5 challenges); Message Builder (strong vs weak email, guided message to the instructor with a live checklist, copy or open in email); My Real Week (168-hour budget + study grid); My Game Plan (Week 1 checklist + printable plan). Study Chemistry (Dr. Dan's dimensional-analysis method: watch a worked example step by step, a faded 'try with help' problem, then generated solo problems with sig-fig grading, plus his 6-step study plan and common traps from Lab Lecture #1). After the Exam (exam wrapper: how you studied, hours, sort missed points by reason, personal plan, optional anonymous share; totals in report.html). Accessibility: 0 axe violations (WCAG 2 A/AA + best practice), skip link, live regions, labeled controls.",
   "status": "working",
   "display": false,
   "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
@@ -36,6 +36,16 @@
       "what": "Message-to-instructor builder with live checklist",
       "where": "index.html (MSG_SIT, msgRender)",
       "use": "Teaching students to email professors"
+    },
+    {
+      "what": "Worked example → faded example → solo practice engine with sig-fig grading",
+      "where": "index.html (SC_STEPS, WE, SOLO, numCheck)",
+      "use": "Teach any calculation method step by step"
+    },
+    {
+      "what": "Exam wrapper (missed-point sorting + plan + anonymous class totals)",
+      "where": "index.html (wrapRender, EW_WHY) + report.html",
+      "use": "After any exam or quiz"
     }
   ]
 }

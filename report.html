@@ -34,6 +34,7 @@ const QS=[['Class',['CHEM 1A','CHEM 3A','CHEM 3B']],['Work hours',['0','1–10',
  ['Commute',['Under 15 min','15–30 min','30–60 min','Over 1 hour']],['Transportation',['Drive','Bus','Get a ride','Walk or bike']],['First-gen',['Yes','No','Not sure']],
  ['Device',['Laptop or desktop','Tablet','Phone only','Shared computer']],['Home language',['English','Spanish','Hmong','Punjabi','Another language','More than one']],
  ['Last math/science',['This past year','1–3 years ago','4–10 years ago','Over 10 years ago']],['Goal',['Nursing or health career','Transfer in science','Engineering','Not sure yet','Something else']],
+ ['Biggest worry',['The math','Finding the time','Tests','Lab','Falling behind','Fitting in','Nothing yet']],
  ['Feeling',['😬 Nervous','😐 Unsure','🙂 Okay','😄 Excited']]];
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P=new URLSearchParams(location.search);let days=+P.get('days')||14,course=P.get('course')||'',mine=P.get('inst')==='drdan',sum=null;
@@ -57,6 +58,15 @@ function render(){if(!sum)return;const ci=rows('Class Check-in'),C={};ci.forEach
  /* activity: which strong moves / syllabus rules / quick calls students missed most */
  const act=(mode,title,note)=>{const R=rows(mode).filter(t=>t.answers>0).map(t=>({t:t.topic,n:t.answers,ok:t.answers-t.wrong})).sort((a,b)=>a.ok/a.n-b.ok/b.n).slice(0,12);
   if(!R.length)return '';return `<div class="card"><h3 style="margin:0">${title}</h3><p class="tip" style="margin:2px 0 8px">${note}</p><table><tr><th>Item</th><th>Tries</th><th>Right first time</th></tr>${R.map(r=>{const p=Math.round(100*r.ok/r.n);return `<tr><td>${esc(r.t)}</td><td>${r.n}</td><td class="${p<60?'low':''}">${p}%</td></tr>`}).join('')}</table></div>`};
+ /* After the Exam (exam wrapper): per test, why points were lost + how students studied */
+ const W={};rows('After the Exam').forEach(t=>{const m=String(t.topic).match(/^Wrapper (.+?): (.+)$/);if(!m)return;const e=W[m[1]]=W[m[1]]||{n:0,miss:{},how:{},hrs:{}};
+  if(m[2]==='submitted')e.n+=t.answers;else if(m[2].startsWith('missed - '))e.miss[m[2].slice(9)]=(e.miss[m[2].slice(9)]||0)+t.answers;else if(m[2].startsWith('studied - '))e.how[m[2].slice(10)]=(e.how[m[2].slice(10)]||0)+t.answers;else if(m[2].startsWith('hours '))e.hrs[m[2].slice(6)]=(e.hrs[m[2].slice(6)]||0)+t.answers});
+ const bars=(o,den,lab)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,c])=>{const p=den?Math.round(100*c/den):0;return `<div class="row"><span>${esc(k)}</span><span class="track"><i style="width:${Math.min(100,p)}%"></i></span><span class="num">${c}${lab?' · '+p+'%':''}</span></div>`}).join('');
+ Object.entries(W).forEach(([ex,e])=>{const missTot=Object.values(e.miss).reduce((a,b)=>a+b,0);h+=`<div class="card"><h3 style="margin:0">📝 After ${esc(ex)}: ${e.n} student${e.n===1?'':'s'} shared</h3><div class="qs" style="margin-top:8px">
+  <div class="q"><h3>Where points went <span class="tip">(${missTot} missed questions)</span></h3>${bars(e.miss,missTot,true)||'<p class="tip">None yet.</p>'}</div>
+  <div class="q"><h3>How they studied <span class="tip">(% of students)</span></h3>${bars(e.how,e.n,true)||'<p class="tip">None yet.</p>'}</div>
+  <div class="q"><h3>Hours studied</h3>${bars(e.hrs,e.n,true)||'<p class="tip">None yet.</p>'}</div></div></div>`});
+ h+=act('Study Chemistry','✏️ Study Chemistry: problems done on their own','“Right” = correct without showing the setup.');
  h+=act('Syllabus Hunt','🔎 Syllabus Hunt: rules students got wrong first','Lowest first. These are the policies to repeat in class.');
  h+=act('Real-Life Stories','📖 Stories: scenes where students skipped the strong move','“Right” = picked the strongest choice first.');
  h+=act('Quick Rounds','⚡ Quick Rounds: myths and calls students missed','Lowest first.');

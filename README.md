@@ -4,9 +4,9 @@ An interactive first-week page for Dr. Dan's students (ItsDrDan, Fresno City Col
 
 Live: https://itsdrdan.github.io/collegeplaybook/
 
-**Current version:** v2 (2026-12-06): Start Here check-in, Syllabus Hunt + My Dates, Message Builder, Quick Rounds
+**Current version:** v3 (2026-12-06): grouped modes, one-question-at-a-time check-in, Study Chemistry, After the Exam, accessibility pass
 
-Modes: Start Here · Real-Life Stories · Syllabus Hunt (+ My Dates) · Quick Rounds · Memory Lab · Message Builder · My Real Week · My Game Plan.
+Modes: 1 · Get set up (Start Here, Syllabus Hunt + My Dates, Message Builder) · 2 · Learn how to learn (Real-Life Stories, Study Chemistry, Memory Lab, Quick Rounds) · 3 · Make your plan (My Real Week, My Game Plan, After the Exam).
 
 Class snapshot (anonymous check-in totals, most-missed syllabus rules): https://itsdrdan.github.io/collegeplaybook/report.html (add `?inst=drdan` to see only your classes).
 
