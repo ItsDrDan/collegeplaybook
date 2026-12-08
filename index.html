@@ -756,11 +756,13 @@ const CHECKIN=[
  {id:'goal',q:'What are you working toward?',short:'Goal',o:['Nursing or health career','Transfer in science','Engineering','Not sure yet','Something else']},
  {id:'worry',q:'What worries you most about this class?',short:'Biggest worry',o:['The math','Finding the time','Tests','Lab','Falling behind','Fitting in','Nothing yet']},
  {id:'feel',q:'How do you feel about chemistry right now?',short:'Feeling',o:['😬 Nervous','😐 Unsure','🙂 Okay','😄 Excited']}];
+/* survey rows (several ddTrack rows per tap) are not quiz answers: keep them out of the shared streak celebrations */
+function quietTrack(fn){if(window.ddParty&&ddParty.noStreak)ddParty.noStreak(fn);else fn()}
 function ciA(){return (J.checkin&&J.checkin.a)||{}}
 function ciSend(){J.checkin=J.checkin||{a:{}};const a=J.checkin.a;
- if(!J.checkin.sent){try{if(window.ddTrack){const course=(a.course||'').replace('CHEM ','')||state.course,mode='Class Check-in';
+ if(!J.checkin.sent){try{if(window.ddTrack)quietTrack(()=>{const course=(a.course||'').replace('CHEM ','')||state.course,mode='Class Check-in';
    window.ddTrack({game:GAME_ID,course,mode,topic:'Check-in: submitted',correct:true,sec:0});
-   CHECKIN.forEach(q=>{if(a[q.id])window.ddTrack({game:GAME_ID,course,mode,topic:(q.short+': '+a[q.id]).slice(0,78),correct:true,sec:0})})}}catch(e){}
+   CHECKIN.forEach(q=>{if(a[q.id])window.ddTrack({game:GAME_ID,course,mode,topic:(q.short+': '+a[q.id]).slice(0,78),correct:true,sec:0})})})}catch(e){}
   J.checkin.sent=1;addXP(15,false)}else saveJ()}
 /* one question at a time: big stacked choices, Back / Skip, progress bar */
 function startRender(){J.checkin=J.checkin||{a:{}};const C=J.checkin,a=C.a;if(C.sent&&C.i==null)C.i=CHECKIN.length;let i=Math.max(0,Math.min(C.i||0,CHECKIN.length));
@@ -1090,11 +1092,11 @@ function ewPlan(){const E=ewData(),tot=Object.values(E.miss).reduce((a,b)=>a+b,0
  <div class="btnrow"><button class="btn check" id="ewShare" ${sent?'disabled':''}>${sent?'✅ Shared anonymously':'📤 Share anonymously with Dr. Dan'}</button><button class="btn ghost" id="ewPrint">🖨️ Print</button></div>
  <p class="tip">Sharing sends only the counts above (no name, no score) so Dr. Dan can see which mistakes were most common.</p>`;
  $('ewPrint').onclick=()=>window.print();
- $('ewShare').onclick=()=>{if(E.sent[E.exam])return;try{if(window.ddTrack){const mode='After the Exam',base='Wrapper '+E.exam;
+ $('ewShare').onclick=()=>{if(E.sent[E.exam])return;try{if(window.ddTrack)quietTrack(()=>{const mode='After the Exam',base='Wrapper '+E.exam;
    window.ddTrack({game:GAME_ID,course:state.course,mode,topic:base+': submitted',correct:true,sec:0});
    E.how.forEach(k=>window.ddTrack({game:GAME_ID,course:state.course,mode,topic:base+': studied - '+EW_HOW.find(x=>x[0]===k)[1].replace(/^\S+\s/,''),correct:true,sec:0}));
    if(E.hours)window.ddTrack({game:GAME_ID,course:state.course,mode,topic:base+': hours '+E.hours,correct:true,sec:0});
-   EW_WHY.forEach(([k,l])=>{for(let n=0;n<(E.miss[k]||0);n++)window.ddTrack({game:GAME_ID,course:state.course,mode,topic:base+': missed - '+l,correct:true,sec:0})})}}catch(e){}
+   EW_WHY.forEach(([k,l])=>{for(let n=0;n<(E.miss[k]||0);n++)window.ddTrack({game:GAME_ID,course:state.course,mode,topic:base+': missed - '+l,correct:true,sec:0})})})}catch(e){}
   E.sent[E.exam]=1;if(!J.ewDone){J.ewDone=1;addXP(20,false)}saveJ();ewPlan();toast('Shared anonymously. Thank you!')}}
 
 /* =============== ⚡ QUICK ROUNDS (Myth or Fact + What Would You Do?) =============== */
