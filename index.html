@@ -603,7 +603,7 @@ function storyEnd(){const s=S.s,n=S.best,first=!J.stories[s.id];J.stories[s.id]=
  ${S.cards.length?`<h3 style="margin:14px 0 0">📇 Playbook cards from this story</h3><div class="pcards">${S.cards.map(c=>`<div class="pcard">${c}</div>`).join('')}</div><p class="tip">Your cards are saved to <b>My Game Plan</b>.</p>`:''}
  <div class="talk"><b>🗣️ Turn and talk</b><br>${s.talk}</div>
  <div class="btnrow"><button class="btn ghost" id="replay">↻ Replay ${s.name}</button><button class="btn check" id="others">👥 Another student</button></div>`;
- $('backPeople').onclick=storyHome;$('replay').onclick=()=>startStory(s.id);$('others').onclick=()=>{storyHome();scrollToStage()};if(n>=3)confetti()}
+ $('backPeople').onclick=storyHome;$('replay').onclick=()=>startStory(s.id);$('others').onclick=()=>{storyHome();scrollToStage()};if(n>=3)(window.ddParty&&ddParty.big(),confetti())}
 
 /* ---------------- MYTH OR FACT ---------------- */
 let mythBag=[];
@@ -868,7 +868,7 @@ function huntQ(){const L=HUNT[state.course],h=huntState(),left=L.map((q,i)=>i).f
   done=true;b.classList.add('right');$('huntBody').querySelectorAll('.options .opt').forEach(x=>x.disabled=true);h.done.push(i);
   if(!missed){quizHit(true);track('Hunt '+state.course+': '+q.q.slice(0,60),true,Math.round((Date.now()-t0)/1000));addXP(10,false)}else addXP(3,false);saveJ();
   const last=h.done.length===L.length;
-  $('hOut').innerHTML=`<div class="fb good">✅ ${q.why}</div><div class="btnrow"><button class="btn dark" id="hNext">${last?'Get my code 🎉':'Next question →'}</button></div>`;if(last)confetti();
+  $('hOut').innerHTML=`<div class="fb good">✅ ${q.why}</div><div class="btnrow"><button class="btn dark" id="hNext">${last?'Get my code 🎉':'Next question →'}</button></div>`;if(last)(window.ddParty&&ddParty.big(),confetti());
   $('hNext').onclick=huntQ;$('hNext').focus({preventScroll:true})})}
 function huntFree(){const F=(J.huntFree=J.huntFree||{}),c=state.course;F[c]=F[c]||{};const all=HUNT_FREE.every(([k])=>(F[c][k]||'').trim().length>=3);
  $('huntBody').innerHTML=`<p class="tip" style="margin-top:10px">Open <b>your syllabus</b> and write each answer in your own words. This version works for <b>any</b> class, so try it for your other classes too.${HUNT[c]?` <button class="linkbtn" id="huntQBtn">Back to the quiz version</button>`:''}</p>
@@ -877,7 +877,7 @@ function huntFree(){const F=(J.huntFree=J.huntFree||{}),c=state.course;F[c]=F[c]
  if($('huntQBtn'))$('huntQBtn').onclick=()=>{J.huntFreeMode[c]=0;saveJ();huntRender()};
  if($('toDates'))$('toDates').onclick=()=>{huntTab='dates';huntRender()};
  $('huntBody').querySelectorAll('input[data-k]').forEach(inp=>inp.oninput=()=>{F[c][inp.dataset.k]=inp.value;if(inp.dataset.k==='oh'){J.plan.oh=inp.value}saveJ();
-  const ok=HUNT_FREE.every(([k])=>(F[c][k]||'').trim().length>=3);if(ok&&!$('toDates')){$('hfOut').innerHTML=huntCode();saveJ();addXP(30,false);confetti();$('toDates').onclick=()=>{huntTab='dates';huntRender()}}})}
+  const ok=HUNT_FREE.every(([k])=>(F[c][k]||'').trim().length>=3);if(ok&&!$('toDates')){$('hfOut').innerHTML=huntCode();saveJ();addXP(30,false);(window.ddParty&&ddParty.big(),confetti());$('toDates').onclick=()=>{huntTab='dates';huntRender()}}})}
 
 /* ---- 📅 My Dates: students copy dates from the syllabus, then download one calendar file (.ics) with reminders.
    ✏️ Optional: put Dr. Dan's dates here each term and students get an "Add Dr. Dan's dates" button.
