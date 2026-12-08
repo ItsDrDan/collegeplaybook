@@ -117,7 +117,7 @@ fieldset.fs{border:0;padding:0;margin:14px 0 0}fieldset.fs legend{font-weight:90
 .vidpick.on{border:2px solid #e0675a}.vidpick small{display:block;font-size:11.5px;font-weight:900;text-transform:uppercase;color:#c0645a}
 .vwrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50;max-width:92vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
-.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
 /* stories */
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
 .person{text-align:left;cursor:pointer;background:#fff;border:2px solid var(--pc);border-bottom-width:5px;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:150px;position:relative}
