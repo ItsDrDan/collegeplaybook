@@ -193,6 +193,16 @@ fieldset.fs{border:0;padding:0;margin:14px 0 0}fieldset.fs legend{font-weight:90
  .readout .ro b{font-size:20px}.day{min-height:44px;font-size:12px}.card{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}body *{visibility:hidden}#planCard,#planCard *{visibility:visible}#planCard{position:absolute;left:0;top:0;width:100%;border:0}}
+.cbrow{display:flex!important;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:2px solid #e2e7ec;border-radius:14px;background:#fff;cursor:pointer;font-weight:700}
+.cbrow input[type=checkbox]{width:24px!important;height:24px;min-height:0!important;margin:0;flex:0 0 24px;accent-color:#263840}
+.pathmode{width:100%;margin:4px 0 8px;grid-template-columns:44px 1fr!important;border-width:3px;border-bottom-width:6px}.pathmode b{font-size:19px}
+details.alltools{margin:4px 0}details.alltools>summary{cursor:pointer;font-weight:900;font-size:16px;min-height:48px;display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid #d5dde5;border-radius:14px;background:#fff;list-style:none}
+details.alltools>summary::-webkit-details-marker{display:none}details.alltools>summary::after{content:'▾';margin-left:auto}details.alltools[open]>summary::after{content:'▴'}
+.pathbar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.pstep{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:6px 2px;border:2px solid #d5dde5;border-radius:12px;background:#fff;cursor:pointer;font-size:12px;font-weight:800;line-height:1.15;text-align:center}
+.pstep .pn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e8edf2;font-weight:900;font-size:15px}
+.pstep.on{border-color:#263840;box-shadow:0 0 0 2px #26384033}.pstep.on .pn{background:#263840;color:#fff}.pstep.done .pn{background:#4fa36a;color:#fff}
+@media(max-width:420px){.pstep .pl{font-size:11px}}
 </style></head><body>
 <a class="skip" href="#practice">Skip to the activity</a>
 <div class="toast" id="toast" role="status"></div>
@@ -211,8 +221,8 @@ fieldset.fs{border:0;padding:0;margin:14px 0 0}fieldset.fs legend{font-weight:90
  <circle cx="72" cy="26" r="10" fill="#fff6d8" stroke="#f0b93a" stroke-width="2.5"/><path d="M72 20v6l4 3" fill="none" stroke="#c98a10" stroke-width="2.5" stroke-linecap="round"/></svg></div>
 </header>
 <div class="howto-row"><details class="howto"><summary>📘 How to use this</summary><ul>
- <li><b>Start with 👋 Start Here</b>, then a Real-Life Story.</li><li>Do the <b>🔎 Syllabus Hunt</b> to get your Canvas code and save your dates.</li>
-  <li>Finish with <b>My Real Week</b> and <b>My Game Plan</b>. Print or screenshot your plan.</li></ul></details><span id="tourSlot"></span></div>
+ <li><b>Start with 🚀 First 15 Minutes.</b> Five short steps. If you stop, it opens where you left off.</li><li>For the Canvas code, finish the full <b>🔎 Syllabus Hunt</b> (under All tools).</li>
+  <li>Come back after each test for <b>📝 After the Exam</b>.</li></ul></details><span id="tourSlot"></span></div>
 <nav class="modes" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
 <main class="card" id="practice" tabindex="-1">
@@ -235,7 +245,8 @@ const GAME_KEY='itsdrdan-collegeplaybook';
 const COURSES=['1A','3A','3B'];
 const PLAYLIST='PLEaxsqCAZKoCKsxdsJLMbZTqSuBQF2z2f';
 const MODES=[
- {id:'start',g:1,title:'Start Here',short:'1-minute check-in',icon:'👋',mb:'#eef4ff',ma:'#6f95d8'},
+ {id:'path',g:0,title:'First 15 Minutes',short:'Start here: 5 short steps, your place is saved',icon:'🚀',mb:'#fff3d6',ma:'#e0a23a'},
+ {id:'start',g:1,title:'Start Here',short:'2-minute check-in (12 questions)',icon:'👋',mb:'#eef4ff',ma:'#6f95d8'},
  {id:'hunt',g:1,title:'Syllabus Hunt',short:'Find the rules + save your dates',icon:'🔎',mb:'#fff0e3',ma:'#e39a5c'},
  {id:'msg',g:1,title:'Message Builder',short:'Write to your instructor',icon:'✉️',mb:'#fdeef4',ma:'#d47fa6'},
  {id:'story',g:2,title:'Real-Life Stories',short:'Make their choices',icon:'📖',mb:'#ffeee9',ma:'#e0897c'},
@@ -510,16 +521,22 @@ const CHECKS=[
  ['tutor','📍 Found the tutoring center (in person or online)'],['game','🎮 Tried one of Dr. Dan’s Study Hub games'],['weekplan','🗓️ Built my week in My Real Week'],['help','🆘 Know where to go for money, food, health or disability help']];
 const LIFE_PLAN=['Message Dr. Dan before class','Go to office hours','Go to tutoring','Text a study buddy for notes','See a counselor','Ask Financial Aid / basic needs'];
 const TOUR_STEPS=[
- ['#coursePick','Pick your class first.'],['#modes','Three steps: get set up, learn how to learn, make your plan. Start with 👋 Start Here.'],
- ['#stage','Everything happens here: check in, play the stories, find your syllabus rules and save your dates.'],
- ['#refPanel','Campus Toolkit: where to go when life happens.'],['#journey','Your XP, level and badges.']];
+ ['#modes','Start with 🚀 First 15 Minutes. Every other tool is under “All tools”.'],
+ ['#refPanel','Campus Toolkit: where to go when life happens (money, food, health, tutoring).'],
+ ['#stage','Your first step is right here. Five short steps, about 15 minutes. Your place is saved, so you can stop and come back.']];
 
 /* ============================ ENGINE ============================ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 let ui={};try{ui=JSON.parse(localStorage.getItem(GAME_KEY+'-ui')||'{}')}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(GAME_KEY+'-ui',JSON.stringify(ui))}catch(e){}};
-const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:'start',course:COURSES.includes(ui.course)?ui.course:COURSES[0],correct:0,streak:0};
+/* ?course=3A in the link (Canvas) wins over the saved choice and hides the class buttons */
+const URL_COURSE=(()=>{try{const c=(new URLSearchParams(location.search).get('course')||'').toUpperCase().replace(/^CHEM\s*/,'');return COURSES.includes(c)?c:''}catch(e){return ''}})();
+if(URL_COURSE){ui.course=URL_COURSE;saveUI()}
+const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:'path',course:COURSES.includes(ui.course)?ui.course:COURSES[0],correct:0,streak:0};
+/* scrolling: always through ddView (games/brand/embed.js) so it works inside Canvas too */
+function showTop(el){if(!el)return;if(window.ddView)ddView.toQuestion(el);else{const r=el.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)window.scrollTo({top:Math.max(0,r.top+scrollY-10),behavior:'smooth'})}}
+function showEl(el,keep){if(!el)return;if(window.ddView)ddView.reveal(el,keep?{keep}:{});else window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-120),behavior:'smooth'})}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(window.ddParty&&ddParty.celebrate())return;/* shared celebrations (games/brand/party.v1.js) */const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
 /* journey + saved progress */
@@ -551,29 +568,34 @@ function touchMode(){if(!J.seen[state.mode]){J.seen[state.mode]=1;addXP(0,false)
 function stats(){[['nCorrect',state.correct],['nStreak',state.streak]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}})}
 function track(topic,ok,sec){try{if(window.ddTrack)window.ddTrack({game:GAME_ID,course:state.course,mode:MODES.find(m=>m.id===state.mode).title,topic,correct:!!ok,slip:ok?'':'other',sec:sec||0})}catch(e){}}
 function quizHit(ok){if(ok){state.correct++;state.streak++;J.correct++;J.best=Math.max(J.best,state.streak)}else state.streak=0;stats()}
-function buildModes(){$('modes').innerHTML=Object.entries(MODE_GROUPS).map(([g,t])=>`<div class="mgroup"><h2 class="mg">${t}</h2><div class="mgrid">${MODES.filter(m=>m.g==g).map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}" aria-pressed="${m.id===state.mode}" aria-describedby="md_${m.id}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic" aria-hidden="true">${m.icon}</span><b>${m.title}</b><small id="md_${m.id}">${m.short}</small></button>`).join('')}</div></div>`).join('');
+const modeBtn=m=>`<button type="button" class="mode ${m.id==='path'?'pathmode':''} ${m.id===state.mode?'on':''}" aria-pressed="${m.id===state.mode}" aria-describedby="md_${m.id}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic" aria-hidden="true">${m.icon}</span><b>${m.title}</b><small id="md_${m.id}">${m.short}</small></button>`;
+function buildModes(){const P=J.path||{},closed=state.mode==='path'&&!P.finished,wasOpen=$('allTools')&&$('allTools').open;
+ $('modes').innerHTML=modeBtn(MODES.find(m=>m.id==='path'))+`<details class="alltools" id="allTools" ${closed&&!wasOpen?'':'open'}><summary>🧰 All tools <span class="tip">(${MODES.length-1})</span></summary>`+Object.entries(MODE_GROUPS).map(([g,t])=>`<div class="mgroup"><h2 class="mg">${t}</h2><div class="mgrid">${MODES.filter(m=>m.g==g).map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}" aria-pressed="${m.id===state.mode}" aria-describedby="md_${m.id}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic" aria-hidden="true">${m.icon}</span><b>${m.title}</b><small id="md_${m.id}">${m.short}</small></button>`).join('')}</div></div>`).join('')+'</details>';
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{state.mode=b.dataset.m;state.correct=state.streak=0;stats();ui.mode=state.mode;saveUI();buildModes();render(true)})}
-function buildCourses(){$('coursePick').innerHTML=COURSES.map(c=>`<button type="button" class="${c===state.course?'on':''}" aria-pressed="${c===state.course}" data-c="${c}">CHEM ${c}</button>`).join('');
- $('coursePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.course=b.dataset.c;ui.course=state.course;saveUI();buildCourses();if(state.mode==='plan')render()})}
-function scrollToStage(){const r=$('practice').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)window.scrollTo({top:Math.max(0,r.top+scrollY-10),behavior:'smooth'})}
+function buildCourses(){if(URL_COURSE){$('coursePick').innerHTML='';$('coursePick').classList.add('hidden');return}
+ $('coursePick').innerHTML=COURSES.map(c=>`<button type="button" class="${c===state.course?'on':''}" aria-pressed="${c===state.course}" data-c="${c}">CHEM ${c}</button>`).join('');
+ $('coursePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.course=b.dataset.c;ui.course=state.course;saveUI();buildCourses();if(['plan','wrap','hunt','path'].includes(state.mode))render()})}
+function scrollToStage(){showTop($('practice'))}
 function render(fromNav){const m=MODES.find(x=>x.id===state.mode);$('modeTitle').textContent=m.icon+' '+m.title;$('statRow').classList.toggle('hidden',!['quick','hunt'].includes(state.mode));
- touchMode();({start:startRender,story:storyHome,hunt:huntRender,quick:quickNext,msg:msgRender,study:studyRender,wrap:wrapRender,mem:memRender,week:weekRender,plan:planRender})[state.mode]();if(fromNav)scrollToStage()}
+ touchMode();({path:pathRender,start:startRender,story:storyHome,hunt:huntRender,quick:quickNext,msg:msgRender,study:studyRender,wrap:wrapRender,mem:memRender,week:weekRender,plan:planRender})[state.mode]();if(fromNav)scrollToStage()}
 
 /* ---------------- STORIES ---------------- */
 let S=null;   /* current playthrough */
-function storyHome(){S=null;const st=$('stage');
- st.innerHTML=`<p class="prompt" style="margin-top:12px">Pick a student. You make their choices for the first weeks of the semester.</p>
+function storyHome(){S=null;const st=$('stage'),now=J.storyNow,ns=now&&STORIES.find(x=>x.id===now.id);
+ st.innerHTML=`${ns?`<div class="btnrow" style="margin-top:12px"><button class="btn check" id="storyCont">▶️ Continue ${ns.name}: scene ${now.i+1} of ${ns.scenes.length}</button></div>`:''}<p class="prompt" style="margin-top:12px">Pick a student. You make their choices for the first weeks of the semester.</p>
  <p class="tip">These students are made up, but every situation comes from real students’ lives. No choice is “perfect”; each one shows what tends to happen.</p>
  <div class="people">${STORIES.map(s=>`<button type="button" class="person" data-s="${s.id}" style="--pc:${s.pc};--pb:${s.pb}">${J.stories[s.id]?`<span class="done-tag">✅ ${J.stories[s.id]}/5 strong</span>`:''}
   <span class="top"><span class="av">${s.av}</span><span><b>${s.name}</b><br><span class="age">${s.age} • ${s.course}</span></span></span>
   <span style="font-size:14.5px">${s.tag}</span><span class="chips">${s.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</span></button>`).join('')}</div>`;
- st.querySelectorAll('.person').forEach(b=>b.onclick=()=>startStory(b.dataset.s))}
+ st.querySelectorAll('.person').forEach(b=>b.onclick=()=>startStory(b.dataset.s));
+ if(ns)$('storyCont').onclick=()=>{S={s:ns,i:now.i,m:{...now.m},best:now.best,cards:[...now.cards],picked:null,t0:Date.now()};sceneRender();scrollToStage()}}
 function startStory(id){const s=STORIES.find(x=>x.id===id);S={s,i:0,m:{g:50,e:60,s:40},best:0,cards:[],picked:null,t0:Date.now()};sceneRender();scrollToStage()}
 const METERS=[['g','📚 Grades','#4a9fd6'],['e','🔋 Energy','#4fa36a'],['s','🤝 Support','#e0897c']];
 function metersHTML(d){return `<div class="meters">${METERS.map(([k,l,c])=>`<div class="meter"><div class="lab"><span>${l}</span><span>${S.m[k]}${d&&d[k]?`<span class="delta ${d[k]>0?'up':'dn'}">${d[k]>0?'+':''}${d[k]}</span>`:''}</span></div><div class="bar"><i style="width:${S.m[k]}%;background:${c}"></i></div></div>`).join('')}</div>`}
 function storyHead(){const s=S.s;return `<div class="storyhead"><span class="av" style="--pc:${s.pc};--pb:${s.pb}">${s.av}</span><div class="who"><b>${s.name}, ${s.age}</b><div class="tip" style="margin:0">${s.tag}</div></div>
  <button class="btn ghost" id="backPeople" style="min-height:44px;font-size:14px">👥 All students</button></div>`}
-function sceneRender(delta){const s=S.s,sc=s.scenes[S.i];S.order=S.order&&S.orderFor===S.i?S.order:shuf(sc.ch.map((c,k)=>k));S.orderFor=S.i;
+function storySave(){J.storyNow={id:S.s.id,i:S.i,m:{...S.m},best:S.best,cards:[...S.cards]};saveJ()}
+function sceneRender(delta){const s=S.s,sc=s.scenes[S.i];if(S.picked===null)storySave();S.order=S.order&&S.orderFor===S.i?S.order:shuf(sc.ch.map((c,k)=>k));S.orderFor=S.i;
  $('stage').innerHTML=storyHead()+metersHTML(delta)+`<div class="dots">${s.scenes.map((x,k)=>`<i class="${k<S.i?'past':k===S.i?'on':''}"></i>`).join('')}<span style="margin-left:6px">Scene ${S.i+1} of ${s.scenes.length}</span></div>
  <div class="scene"><h3>${sc.t}</h3><p>${sc.x}</p></div><p class="prompt" style="font-size:18px">What should ${s.name} do?</p>
  <div class="choices">${S.order.map((k,n)=>`<button type="button" class="opt" data-k="${k}"><span class="L">${n+1}</span><span>${sc.ch[k][1]}</span></button>`).join('')}</div><div id="sceneOut" aria-live="polite"></div>`;
@@ -595,14 +617,15 @@ function choose(k){const sc=S.s.scenes[S.i],c=sc.ch[k],d=c[3]||{},first=S.picked
  $('tryOther').onclick=()=>{S.m={...S.snap};sceneRender()};
  if($('seeBest'))$('seeBest').onclick=()=>{$('bestBox').innerHTML=`<div class="fb good"><b>💪 Strongest move:</b> ${sc.ch[bestK][1]}<br>${sc.ch[bestK][2]}</div>`;$('seeBest').disabled=true};
  $('nextScene').onclick=()=>{S.i++;S.picked=null;S.order=null;if(S.i>=S.s.scenes.length)storyEnd();else{sceneRender();scrollToStage()}};
- $('sceneOut').scrollIntoView&&window.scrollTo({top:Math.max(0,$('sceneOut').getBoundingClientRect().top+scrollY-120),behavior:'smooth'})}
-function storyEnd(){const s=S.s,n=S.best,first=!J.stories[s.id];J.stories[s.id]=Math.max(J.stories[s.id]||0,n);addXP(first?20:5,false);
+ showEl($('sceneOut'),$('stage').querySelector('.scene'))}
+function storyEnd(){const s=S.s,n=S.best,first=!J.stories[s.id];delete J.storyNow;J.stories[s.id]=Math.max(J.stories[s.id]||0,n);addXP(first?20:5,false);
  const end=n>=5?['🌟','is thriving.',`Five strong moves. Not because life got easier, but because ${s.name} used every tool available.`]:n>=3?['💪','is finding a way.',`Some strong moves, some rough ones. That is a real semester. Replay to try the other paths.`]:['🌱','had a rough start.',`It’s only the first weeks, and every rough call here has a fix. Replay and try the strong moves.`];
  $('stage').innerHTML=storyHead()+metersHTML()+`<p class="ending">${end[0]} ${s.name} ${end[1]}</p><p style="margin:0">${end[2]}</p>
  <p class="tip">Strong moves: <b>${n} of ${s.scenes.length}</b></p>
  ${S.cards.length?`<h3 style="margin:14px 0 0">📇 Playbook cards from this story</h3><div class="pcards">${S.cards.map(c=>`<div class="pcard">${c}</div>`).join('')}</div><p class="tip">Your cards are saved to <b>My Game Plan</b>.</p>`:''}
  <div class="talk"><b>🗣️ Turn and talk</b><br>${s.talk}</div>
- <div class="btnrow"><button class="btn ghost" id="replay">↻ Replay ${s.name}</button><button class="btn check" id="others">👥 Another student</button></div>`;
+ <div class="btnrow"><button class="btn ghost" id="replay">↻ Replay ${s.name}</button><button class="btn ${J.path&&!J.path.finished?'ghost':'check'}" id="others">👥 Another student</button>${J.path&&!J.path.finished?`<button class="btn check" id="toPath">🚀 Back to First 15 Minutes →</button>`:''}</div>`;
+ if($('toPath'))$('toPath').onclick=()=>{const P=pathData();P.done.story=1;P.step=Math.max(P.step,PATH.findIndex(x=>x.id==='story')+1);saveJ();goMode('path')};
  $('backPeople').onclick=storyHome;$('replay').onclick=()=>startStory(s.id);$('others').onclick=()=>{storyHome();scrollToStage()};if(n>=3)(window.ddParty&&ddParty.big(),confetti())}
 
 /* ---------------- MYTH OR FACT ---------------- */
@@ -717,28 +740,128 @@ function planRender(){const P=J.plan,g=gridSummary(),cards=Object.keys(J.cards);
  <h3 style="margin:18px 0 0">🎯 My plan</h3><p class="tip">Saved only on this device. Nothing here is sent anywhere.</p>
  <div class="field"><label for="pWhy">Why am I here? (my goal)</label><textarea id="pWhy" rows="2" placeholder="e.g., Become an RN so my kids see what’s possible.">${esc(P.why)}</textarea></div>
  <div class="field"><label>The grade I’m working toward</label><div class="pickrow" id="pGoal">${['A','B','C','Pass and learn it'].map(x=>`<button type="button" class="pk ${P.goal===x?'on':''}" data-v="${x}">${x}</button>`).join('')}</div></div>
+ ${studyPicks()}
  <div class="field"><label for="pMates">My study buddies (first names)</label><input id="pMates" placeholder="e.g., Ana, Marcus" value="${esc(P.mates)}"></div>
  <div class="field"><label>When life happens, I will…</label><div class="pickrow" id="pLife">${LIFE_PLAN.map(x=>`<button type="button" class="pk ${P.life.includes(x)?'on':''}" data-v="${esc(x)}">${x}</button>`).join('')}</div></div>
  <div id="planCard"></div>
  <div class="btnrow"><button class="btn check" id="pPrint">🖨️ Print my plan</button><button class="btn ghost" id="pCopy">📋 Copy as text</button></div>`;
  $('stage').querySelectorAll('.ck').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(J.checks[k])delete J.checks[k];else{J.checks[k]=1;addXP(5,false)}saveJ();planRender()});
- $('pWhy').oninput=e=>{P.why=e.target.value;saveJ();planCard()};$('pMates').oninput=e=>{P.mates=e.target.value;saveJ();planCard()};
+ studyPicksWire(planCard);$('pWhy').oninput=e=>{P.why=e.target.value;saveJ();planCard()};$('pMates').oninput=e=>{P.mates=e.target.value;saveJ();planCard()};
  $('pGoal').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{P.goal=P.goal===b.dataset.v?'':b.dataset.v;saveJ();planRender()});
  $('pLife').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{const v=b.dataset.v;P.life=P.life.includes(v)?P.life.filter(x=>x!==v):[...P.life,v];saveJ();planRender()});
  $('pPrint').onclick=()=>window.print();
  $('pCopy').onclick=()=>{const t=$('planCard').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied! Paste it into Notes or an email to yourself.'),()=>toast('Select the plan text and copy it.'))};
  planCard()}
-function planCard(){const P=J.plan,g=gridSummary(),cards=Object.keys(J.cards),nChecks=CHECKS.filter(c=>J.checks[c[0]]).length;
+function planCard(){const P=J.plan,g=gridSummary(),cards=Object.keys(J.cards),nChecks=CHECKS.filter(c=>J.checks[c[0]]).length,short=state.mode==='path';
  const times=g.total?DAYS.map((d,di)=>{const s=SLOTS.filter((x,si)=>J.grid[di+'-'+si]).map((x,si)=>x);return s.length?`${d} ${s.join(', ')}`:''}).filter(Boolean).join(' · '):'';
  $('planCard').innerHTML=`<h3>🎒 My Semester Game Plan • CHEM ${state.course}</h3>
- <div class="sec"><b>My why</b>${P.why?esc(P.why):'<span class="tip">Write your goal above.</span>'}</div>
+ ${short&&!P.why?'':`<div class="sec"><b>My why</b>${P.why?esc(P.why):'<span class="tip">Write your goal above.</span>'}</div>`}
  <div class="sec"><b>My target</b>${P.goal?esc(P.goal):'<span class="tip">Pick one above.</span>'}</div>
- <div class="sec"><b>My study times</b>${times?`${Math.round(g.total*10)/10} h/week: ${times}`:'<span class="tip">Plan them in 🗓️ My Real Week.</span>'}</div>
+ <div class="sec"><b>My study times</b>${times?`${Math.round(g.total*10)/10} h/week: ${times}`:(P.days&&P.days.length)?`${P.days.join(', ')}${P.tod&&P.tod.length?' · '+P.tod.join(', '):''}`:'<span class="tip">Pick your study days.</span>'}</div>
  ${P.oh?`<div class="sec"><b>Instructor office hours</b>${esc(P.oh)}</div>`:''}
- <div class="sec"><b>My study buddies</b>${P.mates?esc(P.mates):'<span class="tip">Learn two names this week.</span>'}</div>
+ ${short&&!P.mates?'':`<div class="sec"><b>My study buddies</b>${P.mates?esc(P.mates):'<span class="tip">Learn two names this week.</span>'}</div>`}
  <div class="sec"><b>When life happens, I will</b>${P.life.length?P.life.map(esc).join(' • '):'<span class="tip">Pick at least one above.</span>'}</div>
- <div class="sec"><b>My Playbook (${cards.length})</b>${cards.length?cards.map(c=>`<div>${esc(c)}</div>`).join(''):'<span class="tip">Earn cards in 📖 Real-Life Stories.</span>'}</div>
+ ${short&&!cards.length?'':`<div class="sec"><b>My Playbook (${cards.length})</b>${cards.length?cards.map(c=>`<div>${esc(c)}</div>`).join(''):'<span class="tip">Earn cards in 📖 Real-Life Stories.</span>'}</div>`}
  <div class="sec"><b>Week 1 checklist</b>${nChecks} of ${CHECKS.length} done</div>`}
+
+/* =============== 🚀 FIRST 15 MINUTES: one guided path, remembers its step ===============
+   1 Check in (6 questions) · 2 Dates in your phone · 3 The 8 rules that cost points · 4 One story like yours · 5 My plan.
+   Every step can be skipped; the bar at the top jumps to any step. Saved in J.path. */
+const PATH=[{id:'ci',t:'Check in',min:1,icon:'👋'},{id:'dates',t:'Dates in your phone',min:2,icon:'📅'},{id:'rules',t:'Rules that cost points',min:4,icon:'🔎'},{id:'story',t:'One story like yours',min:5,icon:'📖'},{id:'plan',t:'My plan',min:3,icon:'🎯'}];
+const PATH_CI=['course','work','care','device','last','worry'];
+const STUDY_DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],STUDY_TOD=['Early morning','Between classes','Afternoon','Evening','After the kids are asleep','On my commute or break'];
+function pathData(){J.path=J.path||{step:0,done:{},ci:(J.checkin&&J.checkin.sent)?99:0};J.path.done=J.path.done||{};return J.path}
+function pathGo(n){const P=pathData();P.step=n;saveJ();pathRender();showTop($('practice'))}
+function pathNext(id){const P=pathData();P.done[id]=1;pathGo(PATH.findIndex(x=>x.id===id)+1)}
+function pathRender(){const P=pathData();if(P.step>=PATH.length)return pathFinish();const st=PATH[P.step];
+ $('stage').innerHTML=`<nav class="pathbar" aria-label="Steps">${PATH.map((x,k)=>`<button type="button" class="pstep ${k===P.step?'on':''} ${P.done[x.id]?'done':''}" data-k="${k}" ${k===P.step?'aria-current="step"':''}><span class="pn" aria-hidden="true">${P.done[x.id]?'✓':k+1}</span><span class="pl">${x.t}</span></button>`).join('')}</nav>
+ <p class="tip" style="margin:8px 0 0">Step ${P.step+1} of ${PATH.length} · about ${st.min} min · your place is saved</p>
+ <h3 class="wizq" id="pathH" tabindex="-1">${st.icon} ${st.t}</h3><div id="pathBody"></div>
+ <div class="btnrow pathnav">${P.step?`<button class="btn ghost" id="pBack">← Back</button>`:''}<button class="btn ${P.done[st.id]?'check':'ghost'}" id="pNext">${P.done[st.id]?(P.step===PATH.length-1?'Finish 🎉':'Next step →'):'Skip this step →'}</button></div>`;
+ $('stage').querySelectorAll('.pstep').forEach(b=>b.onclick=()=>pathGo(+b.dataset.k));
+ if($('pBack'))$('pBack').onclick=()=>pathGo(P.step-1);
+ $('pNext').onclick=()=>pathGo(P.step+1);
+ ({ci:pathCi,dates:pathDates,rules:pathRules,story:pathStory,plan:pathPlan})[st.id]()}
+function pathMark(id){const P=pathData();if(!P.done[id]){P.done[id]=1;saveJ()}const b=$('pNext');if(b){b.className='btn check';b.textContent=P.step===PATH.length-1?'Finish 🎉':'Next step →'}}
+/* step 1: the six questions that matter most, one at a time */
+function pathCi(){J.checkin=J.checkin||{a:{}};const C=J.checkin,a=C.a,P=pathData();if(URL_COURSE)a.course='CHEM '+URL_COURSE;
+ const Q=PATH_CI.filter(id=>!(URL_COURSE&&id==='course')).map(id=>CHECKIN.find(q=>q.id===id));let i=Math.max(0,Math.min(P.ci||0,Q.length));
+ if(i>=Q.length){const unsent=ciUnsent().length;
+  $('pathBody').innerHTML=`${C.sent&&!unsent?`<div class="fb good">✅ You’re checked in. Thank you!</div>`:`<div class="scene"><p style="margin:0">Nothing is sent until you tap the button. <b>Anonymous:</b> Dr. Dan sees class totals only.</p></div>
+   <div class="btnrow"><button class="btn check" id="pciGo">Send anonymously + see my tips →</button></div>`}
+   <div id="pciOut"></div>
+   <div class="btnrow"><button class="btn ghost" id="pciEdit">↩️ Change my answers</button>${(n=>n?`<button class="btn ghost" id="pciMore">➕ ${n} more quick one${n===1?'':'s'} (optional)</button>`:'')(CHECKIN.filter(q=>!a[q.id]).length)}</div>`;
+  const tips=()=>{$('pciOut').innerHTML=`<h3 style="margin:14px 0 6px">💡 Tips for your life</h3><div class="pcards">${ciTips(a).slice(0,3).map(([ic,t])=>`<div class="pcard">${ic} ${t}</div>`).join('')}</div>`};
+  if(C.sent&&!unsent){tips();pathMark('ci')}
+  if($('pciGo'))$('pciGo').onclick=()=>{ciSend();pathRender();showEl($('pciOut'))};
+  $('pciEdit').onclick=()=>{P.ci=0;saveJ();pathCi()};
+  if($('pciMore'))$('pciMore').onclick=()=>{C.i=CHECKIN.findIndex(q=>!a[q.id]&&!(URL_COURSE&&q.id==='course'));saveJ();goMode('start')};return}
+ const q=Q[i];
+ $('pathBody').innerHTML=`${i===0?`<p class="tip" style="margin-top:0">${Q.length===6?'Six':'Five'} quick taps. Helps Dr. Dan plan class around real students. <b>Anonymous</b>, and you can skip any question.</p>`:''}
+ <div class="wiz" style="margin-top:6px"><div class="wizbar" aria-hidden="true"><i style="width:${Math.round(100*i/Q.length)}%"></i></div>
+ <p class="tip" style="margin:6px 0 0">Question ${i+1} of ${Q.length}</p><p id="pciQ" class="wizq" tabindex="-1" style="font-weight:900">${q.q}</p>
+ <div class="wizopts" role="radiogroup" aria-labelledby="pciQ">${q.o.map(o=>`<button type="button" role="radio" class="wo ${a[q.id]===o?'on':''}" aria-checked="${a[q.id]===o}" data-v="${esc(o)}">${o}</button>`).join('')}</div>
+ <div class="btnrow"><button class="btn ghost" id="pciBack" ${i?'':'disabled'}>← Back</button><button class="btn ghost" id="pciSkip">Skip question →</button></div></div>`;
+ const go=n=>{P.ci=n;saveJ();pathCi();const h=$('pciQ');showTop(h&&h.closest('.wiz')||$('pathBody'));if(h)h.focus({preventScroll:true})};
+ $('pciBack').onclick=()=>go(i-1);$('pciSkip').onclick=()=>go(i+1);
+ $('pathBody').querySelectorAll('.wo').forEach(b=>b.onclick=()=>{a[q.id]=b.dataset.v;if(q.id==='course'){state.course=b.dataset.v.replace('CHEM ','');ui.course=state.course;saveUI();buildCourses()}
+  $('pathBody').querySelectorAll('.wo').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});saveJ();setTimeout(()=>go(i+1),220)})}
+/* step 2: My Dates, inside the path */
+function pathDates(){const pre=TERM_DATES[state.course];
+ $('pathBody').innerHTML=`<p style="margin:0">${pre&&pre.length?`Tap <b>Add Dr. Dan’s dates</b> (first day, drop deadlines, breaks). Then add your <b>next Skill Check</b> and <b>Exam 1</b> from your CHEM ${state.course} syllabus, and tap <b>Download</b> to put them all in your phone’s calendar with reminders.`:`Open your CHEM ${state.course} syllabus and add your <b>next Skill Check</b> and <b>Exam 1</b> (more if you have time). Then tap <b>Download</b> to put them in your phone’s calendar with reminders.`}</p><div id="huntBody"></div>`;
+ datesRender();if(J.checks.cal)pathMark('dates');
+ const dl=$('huntBody');dl.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#dDl'))pathMark('dates')})}
+/* step 3: the 8 rules that cost points (3B: the fill-in version) */
+function pathRules(){const c=state.course;
+ $('pathBody').innerHTML=`<div id="huntBody"></div>`;
+ if(!HUNT[c]||!HUNT_CORE[c]){huntFree();if(HUNT_FREE.every(([k])=>((J.huntFree||{})[c]||{})[k]&&J.huntFree[c][k].trim().length>=3))pathMark('rules');
+  $('huntBody').addEventListener('input',()=>{if(HUNT_FREE.every(([k])=>(J.huntFree[c][k]||'').trim().length>=3))pathMark('rules')});return}
+ const fin=()=>{pathMark('rules');const left=HUNT[c].length-huntState().done.length;
+  $('huntBody').innerHTML=`<div class="fb good">✅ You know the 8 rules that cost students the most points.</div>${left?`<p class="tip">The full 🔎 Syllabus Hunt (under All tools) has ${left} more question${left===1?'':'s'} and your Canvas completion code.</p>`:`<p class="tip">You finished the whole Syllabus Hunt. Your Canvas code is in 🔎 Syllabus Hunt.</p>`}`};
+ huntQ({done:fin})}
+/* step 4: one story picked from the check-in */
+function pathStory(){const a=ciA(),now=J.storyNow,ns=now&&STORIES.find(x=>x.id===now.id),pick=ciStories(a).map(id=>STORIES.find(s=>s.id===id)),doneAny=Object.keys(J.stories).length;
+ if(doneAny)pathMark('story');
+ $('pathBody').innerHTML=`<p style="margin:0">Make a real student’s choices for their first weeks. Five short scenes. ${a.work||a.care?'These two sound most like your life:':'Pick one:'}</p>
+ ${ns?`<div class="btnrow"><button class="btn check" id="pstCont">▶️ Continue ${ns.name}: scene ${now.i+1} of ${ns.scenes.length}</button></div>`:''}
+ <div class="people">${pick.map(s=>`<button type="button" class="person" data-s="${s.id}" style="--pc:${s.pc};--pb:${s.pb}">${J.stories[s.id]?`<span class="done-tag">✅ done</span>`:''}<span class="top"><span class="av">${s.av}</span><span><b>${s.name}</b><br><span class="age">${s.age} • ${s.course}</span></span></span><span style="font-size:14.5px">${s.tag}</span></button>`).join('')}</div>
+ <p class="tip">${doneAny?'Nice. You can play more stories any time under All tools.':'When the story ends, tap “Back to First 15 Minutes”.'}</p>`;
+ $('pathBody').querySelectorAll('.person').forEach(b=>b.onclick=()=>{goMode('story');startStory(b.dataset.s)});
+ if($('pstCont'))$('pstCont').onclick=()=>{goMode('story');$('storyCont').click()}}
+/* study days + time of day: quick picks used by the path and My Game Plan */
+function studyPicks(){const P=J.plan;P.days=P.days||[];P.tod=P.tod||[];
+ return `<div class="field"><label>I will study on…</label><div class="pickrow" id="pDays">${STUDY_DAYS.map(x=>`<button type="button" class="pk ${P.days.includes(x)?'on':''}" aria-pressed="${P.days.includes(x)}" data-v="${x}">${x}</button>`).join('')}</div></div>
+ <div class="field"><label>Usually…</label><div class="pickrow" id="pTod">${STUDY_TOD.map(x=>`<button type="button" class="pk ${P.tod.includes(x)?'on':''}" aria-pressed="${P.tod.includes(x)}" data-v="${esc(x)}">${x}</button>`).join('')}</div></div>`}
+function studyPicksWire(after){const P=J.plan;[['pDays','days'],['pTod','tod']].forEach(([id,k])=>$(id).querySelectorAll('.pk').forEach(b=>b.onclick=()=>{const v=b.dataset.v;P[k]=P[k].includes(v)?P[k].filter(x=>x!==v):[...P[k],v];saveJ();const on=P[k].includes(v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);after()}))}
+/* step 5: a short plan + the plan card */
+function pathPlan(){const P=J.plan;
+ $('pathBody').innerHTML=`<p style="margin:0">CHEM ${state.course} needs about ${{'3A':'8–12','1A':'10–15'}[state.course]||'8–12'} hours a week outside class. Short, regular sessions beat one long cram.</p>
+ ${studyPicks()}
+ <div class="field"><label>The grade I’m working toward</label><div class="pickrow" id="pGoal">${['A','B','C','Pass and learn it'].map(x=>`<button type="button" class="pk ${P.goal===x?'on':''}" aria-pressed="${P.goal===x}" data-v="${x}">${x}</button>`).join('')}</div></div>
+ <div class="field"><label>When life happens, I will…</label><div class="pickrow" id="pLife">${LIFE_PLAN.map(x=>`<button type="button" class="pk ${P.life.includes(x)?'on':''}" aria-pressed="${P.life.includes(x)}" data-v="${esc(x)}">${x}</button>`).join('')}</div></div>
+ <div id="planCard"></div>
+ <p class="tip">📸 <b>Take a screenshot of this card</b> and make it your lock screen for Week 1. It is saved only on this device.</p>
+ <div class="btnrow"><button class="btn ghost" id="pPrint">🖨️ Print</button><button class="btn ghost" id="pCopy">📋 Copy as text</button></div>`;
+ const upd=()=>{planCard();if(P.days.length&&P.life.length)pathMark('plan')};
+ studyPicksWire(upd);
+ $('pGoal').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{P.goal=P.goal===b.dataset.v?'':b.dataset.v;saveJ();$('pGoal').querySelectorAll('.pk').forEach(x=>{const on=x.dataset.v===P.goal;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});upd()});
+ $('pLife').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{const v=b.dataset.v;P.life=P.life.includes(v)?P.life.filter(x=>x!==v):[...P.life,v];saveJ();const on=P.life.includes(v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);upd()});
+ $('pPrint').onclick=()=>window.print();
+ $('pCopy').onclick=()=>{const t=$('planCard').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied! Paste it into Notes.'),()=>toast('Select the plan text and copy it.'))};
+ upd()}
+function pathFinish(){const P=pathData(),first=!P.finished;P.finished=1;saveJ();if(first){addXP(25,false);window.ddParty&&ddParty.big();confetti();buildModes()}
+ const n=PATH.filter(x=>P.done[x.id]).length;
+ $('stage').innerHTML=`<div class="scene" style="margin-top:12px"><h3>🎉 You’re set for Week 1</h3><p style="margin:0">${n===PATH.length?'All five steps done.':`${n} of ${PATH.length} steps done. Tap a step below to finish the rest any time.`}</p></div>
+ <nav class="pathbar" aria-label="Steps">${PATH.map((x,k)=>`<button type="button" class="pstep ${P.done[x.id]?'done':''}" data-k="${k}"><span class="pn" aria-hidden="true">${P.done[x.id]?'✓':k+1}</span><span class="pl">${x.t}</span></button>`).join('')}</nav>
+ <h3 style="margin:16px 0 6px">Come back when…</h3>
+ <div class="pcards">
+  <div class="pcard">📝 <b>You get a test back:</b> sort your missed points and make a plan (2 minutes). <button class="linkbtn" data-go="wrap">After the Exam →</button></div>
+  <div class="pcard">✏️ <b>The math feels hard (Week 2):</b> watch one, try one with help, then do one alone. <button class="linkbtn" data-go="study">Study Chemistry →</button></div>
+  <div class="pcard">✉️ <b>Life happens:</b> write Dr. Dan a clear message before class. <button class="linkbtn" data-go="msg">Message Builder →</button></div>
+  <div class="pcard">🗓️ <b>Your week feels too full:</b> check that it all fits in 168 hours. <button class="linkbtn" data-go="week">My Real Week →</button></div>
+ </div>`;
+ $('stage').querySelectorAll('.pstep').forEach(b=>b.onclick=()=>pathGo(+b.dataset.k));
+ $('stage').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goMode(b.dataset.go))}
 
 /* =============== 👋 START HERE: anonymous class check-in ===============
    Each answer is sent once per device through track.js as mode 'Class Check-in', topic '<short>: <answer>',
@@ -759,30 +882,34 @@ const CHECKIN=[
 /* survey rows (several ddTrack rows per tap) are not quiz answers: keep them out of the shared streak celebrations */
 function quietTrack(fn){if(window.ddParty&&ddParty.noStreak)ddParty.noStreak(fn);else fn()}
 function ciA(){return (J.checkin&&J.checkin.a)||{}}
-function ciSend(){J.checkin=J.checkin||{a:{}};const a=J.checkin.a;
- if(!J.checkin.sent){try{if(window.ddTrack)quietTrack(()=>{const course=(a.course||'').replace('CHEM ','')||state.course,mode='Class Check-in';
-   window.ddTrack({game:GAME_ID,course,mode,topic:'Check-in: submitted',correct:true,sec:0});
-   CHECKIN.forEach(q=>{if(a[q.id])window.ddTrack({game:GAME_ID,course,mode,topic:(q.short+': '+a[q.id]).slice(0,78),correct:true,sec:0})})})}catch(e){}
-  J.checkin.sent=1;addXP(15,false)}else saveJ()}
+/* sends each answered question once (answers added after the first send go out on the next send); edits stay on the device */
+function ciUnsent(){const C=J.checkin||{a:{}};C.sq=C.sq||(C.sent?Object.fromEntries(Object.keys(C.a||{}).map(k=>[k,1])):{});return CHECKIN.filter(q=>C.a[q.id]&&!C.sq[q.id])}
+function ciSend(){J.checkin=J.checkin||{a:{}};const C=J.checkin,a=C.a,todo=ciUnsent();
+ if(!C.sent||todo.length){try{if(window.ddTrack)quietTrack(()=>{const course=(a.course||'').replace('CHEM ','')||state.course,mode='Class Check-in';
+   if(!C.sent)window.ddTrack({game:GAME_ID,course,mode,topic:'Check-in: submitted',correct:true,sec:0});
+   todo.forEach(q=>window.ddTrack({game:GAME_ID,course,mode,topic:(q.short+': '+a[q.id]).slice(0,78),correct:true,sec:0}))})}catch(e){}
+  todo.forEach(q=>C.sq[q.id]=1)}
+ if(!C.sent){C.sent=1;addXP(15,false)}else saveJ()}
+const CI_FIRST=()=>URL_COURSE?1:0;
 /* one question at a time: big stacked choices, Back / Skip, progress bar */
-function startRender(){J.checkin=J.checkin||{a:{}};const C=J.checkin,a=C.a;if(C.sent&&C.i==null)C.i=CHECKIN.length;let i=Math.max(0,Math.min(C.i||0,CHECKIN.length));
+function startRender(){J.checkin=J.checkin||{a:{}};const C=J.checkin,a=C.a;if(URL_COURSE)a.course='CHEM '+URL_COURSE;if(C.sent&&C.i==null)C.i=CHECKIN.length;let i=Math.max(CI_FIRST(),Math.min(C.i||0,CHECKIN.length));
  if(i>=CHECKIN.length){const n=CHECKIN.filter(q=>a[q.id]).length;
-  $('stage').innerHTML=`<div class="scene" style="margin-top:12px"><h3>${C.sent?'✅ You’re checked in':'🎉 Last step'}</h3><p>${C.sent?'Your answers were sent anonymously. Changes now stay on this device only.':`You answered ${n} of ${CHECKIN.length} questions. Nothing is sent until you tap the button.`}</p></div>
-  <div class="btnrow">${C.sent?'':`<button class="btn check" id="ciGo">Send anonymously + see my starting point →</button>`}<button class="btn ghost" id="ciEdit">↩️ Change my answers</button></div><div id="ciOut"></div>`;
-  $('ciEdit').onclick=()=>{C.i=0;saveJ();startRender()};
+  $('stage').innerHTML=`<div class="scene" style="margin-top:12px"><h3>${C.sent?'✅ You’re checked in':'🎉 Last step'}</h3><p>${C.sent?'Your answers were sent anonymously. Changing an answer stays on this device only.':`You answered ${n} of ${CHECKIN.length} questions. Nothing is sent until you tap the button.`}</p></div>
+  <div class="btnrow">${C.sent&&!ciUnsent().length?'':`<button class="btn check" id="ciGo">${C.sent?'Send my new answers (anonymous) →':'Send anonymously + see my starting point →'}</button>`}<button class="btn ghost" id="ciEdit">↩️ Change my answers</button></div><div id="ciOut"></div>`;
+  $('ciEdit').onclick=()=>{C.i=CI_FIRST();saveJ();startRender()};
   if($('ciGo'))$('ciGo').onclick=()=>{ciSend();startRender();focusOut('ciOut')};
   if(C.sent)ciResult();return}
  const q=CHECKIN[i];
- $('stage').innerHTML=`${i===0?`<div class="scene" style="margin-top:12px"><h3>👋 Welcome! A 1-minute check-in</h3><p>Help Dr. Dan plan class around real students. <b>Anonymous:</b> no name, and he only sees class totals. Skip anything.</p></div>`:''}
+ $('stage').innerHTML=`${i===CI_FIRST()?`<div class="scene" style="margin-top:12px"><h3>👋 Welcome! A 2-minute check-in</h3><p>Help Dr. Dan plan class around real students. <b>Anonymous:</b> no name, and he only sees class totals. Skip anything.</p></div>`:''}
  <div class="wiz"><div class="wizbar" aria-hidden="true"><i style="width:${Math.round(100*i/CHECKIN.length)}%"></i></div>
- <p class="tip" style="margin:6px 0 0">Question ${i+1} of ${CHECKIN.length}</p>
+ <p class="tip" style="margin:6px 0 0">Question ${i+1-CI_FIRST()} of ${CHECKIN.length-CI_FIRST()}</p>
  <h3 id="ciQ" class="wizq" tabindex="-1">${q.q}</h3>
  <div class="wizopts" role="radiogroup" aria-labelledby="ciQ">${q.o.map(o=>`<button type="button" role="radio" class="wo ${a[q.id]===o?'on':''}" aria-checked="${a[q.id]===o}" data-v="${esc(o)}">${o}</button>`).join('')}</div>
- <div class="btnrow"><button class="btn ghost" id="ciBack" ${i?'':'disabled'}>← Back</button><button class="btn ghost" id="ciSkip">Skip →</button></div></div>`;
+ <div class="btnrow"><button class="btn ghost" id="ciBack" ${i>CI_FIRST()?'':'disabled'}>← Back</button><button class="btn ghost" id="ciSkip">Skip →</button></div></div>`;
  $('ciBack').onclick=()=>{C.i=i-1;saveJ();startRender();$('ciQ').focus()};$('ciSkip').onclick=()=>{C.i=i+1;saveJ();startRender();$('ciQ')?$('ciQ').focus():0};
  $('stage').querySelectorAll('.wo').forEach(b=>b.onclick=()=>{a[q.id]=b.dataset.v;if(q.id==='course'){state.course=b.dataset.v.replace('CHEM ','');ui.course=state.course;saveUI();buildCourses()}
-  $('stage').querySelectorAll('.wo').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});C.i=i+1;saveJ();setTimeout(()=>{startRender();$('ciQ')?$('ciQ').focus({preventScroll:true}):0},220)})}
-function focusOut(id){const e=$(id);if(e)window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-80),behavior:'smooth'})}
+  $('stage').querySelectorAll('.wo').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});C.i=i+1;saveJ();setTimeout(()=>{startRender();const h=$('ciQ');showTop(h&&h.closest('.wiz')||$('stage'));h?h.focus({preventScroll:true}):0},220)})}
+function focusOut(id){showTop($(id))}
 
 function ciStories(a){const s=[];const add=id=>{if(!s.includes(id))s.push(id)};
  if(/Kids|Both/.test(a.care||''))add('marisol');if(/^(21|31)/.test(a.work||'')||a.first==='Yes')add('andre');if(/4–10|Over 10/.test(a.last||''))add('tomas');
@@ -844,6 +971,8 @@ const HUNT={
  {q:`How do you do wet labs in CHEM 1A?`,a:`On your own (not in pairs)`,w:{[`With a lab partner`]:`That was CHEM 3A. In 1A you work independently.`,[`In groups of four`]:`You work on your own in wet labs.`,[`Online only`]:`Labs are in person.`},where:`Participation and Engagement`,why:`In 1A you do wet labs on your own, to build independence. Worksheet days can be in pairs.`},
  {q:`What technology do you need?`,a:`A laptop or tablet, plus a way to scan handwritten work`,w:{[`Just a phone`]:`A phone alone is too small for all the coursework.`,[`A graphing calculator`]:`Graphing calculators aren’t allowed.`,[`Nothing; it’s all on paper`]:`Homework is in MyOpenMath and Canvas.`},where:`Required Technology`,why:`A laptop or tablet (the college can loan some) and a camera or scanner for handwritten work.`},
  {q:`How fast does Dr. Dan usually answer email or Discord?`,a:`Within 24 hours on weekdays`,w:{[`Within 1 hour`]:`Give him up to 24 hours.`,[`About a week`]:`Much faster than that.`,[`Never on weekends`]:`He checks and answers by Monday afternoon.`},where:`Office Hours`,why:`About 24 hours on weekdays, so message early.`}]};
+/* the 8 rules that cost points: used by the First 15 Minutes path (indices into HUNT[course]) */
+const HUNT_CORE={'3A':[1,2,3,4,8,9,11,12],'1A':[1,2,3,4,5,7,8,11]};
 const HUNT_FREE=[['oh','🚪 Office hours (days, times, where)'],['contact','📨 How to contact the instructor (and how fast they reply)'],['late','⏰ Late work policy'],['makeup','📝 What happens if you miss an exam or quiz'],
  ['grade','📊 The biggest part of the grade'],['calc','🧮 What calculator is allowed'],['ai','🤖 The rules for using AI'],['lab','🥽 What to wear in lab']];
 let huntTab='hunt';
@@ -854,24 +983,29 @@ function huntRender(){$('stage').innerHTML=`<div class="memtop"><span class="seg
  if(!HUNT[state.course]||(J.huntFreeMode&&J.huntFreeMode[state.course]))return huntFree();huntQ()}
 function huntState(){J.hunt=J.hunt||{};return J.hunt[state.course]=J.hunt[state.course]||{done:[]}}
 function huntCode(){const h=huntState();h.finished=1;if(!J.checks.syl){J.checks.syl=1}
- return `<div class="card-earned" style="font-size:18px;display:block">🎉 <b>Syllabus Sleuth!</b> Your completion code: <span style="font-size:24px;letter-spacing:.04em;background:#fff;border:2px solid #263840;border-radius:10px;padding:2px 10px;display:inline-block;margin:6px 0">${HUNT_CODES[state.course]||'SLEUTH'}</span><br><span class="tip">Type this code into the Syllabus Hunt quiz on Canvas.</span></div>
- <div class="fb mid" style="margin-top:10px">📅 <b>Next:</b> put every date from the syllabus in your phone. <button class="linkbtn" id="toDates">Open My Dates →</button></div>`}
-function huntQ(){const L=HUNT[state.course],h=huntState(),left=L.map((q,i)=>i).filter(i=>!h.done.includes(i));
- const head=`<p class="tip" style="margin-top:10px">Open <b>your CHEM ${state.course} syllabus</b> (Canvas or Simple Syllabus) and find each answer. Every question says where to look. <button class="linkbtn" id="huntFreeBtn">Use the fill-in version instead</button></p>
- <div class="dots">${L.map((q,i)=>`<i class="${h.done.includes(i)?'past':i===left[0]?'on':''}"></i>`).join('')}<span style="margin-left:6px">${h.done.length} of ${L.length}</span></div>`;
+ return `<div class="card-earned" id="hfDone" style="font-size:18px;display:block">🎉 <b>Syllabus Sleuth!</b> Your completion code: <span style="font-size:24px;letter-spacing:.04em;background:#fff;border:2px solid #263840;border-radius:10px;padding:2px 10px;display:inline-block;margin:6px 0">${HUNT_CODES[state.course]||'SLEUTH'}</span><br><span class="tip">Type this code into the Syllabus Hunt quiz on Canvas.</span></div>
+ ${state.mode==='path'?'':`<div class="fb mid" style="margin-top:10px">📅 <b>Next:</b> put every date from the syllabus in your phone. <button class="linkbtn" id="toDates">Open My Dates →</button></div>`}`}
+/* huntQ(core): core = the path's 8 rules only. A question missed on the first try comes back at the end. */
+function huntQ(core){const L=HUNT[state.course],h=huntState(),idx=core&&HUNT_CORE[state.course]?HUNT_CORE[state.course]:L.map((q,i)=>i);h.again=h.again||[];
+ const left=idx.filter(i=>!h.done.includes(i)).sort((a,b)=>(h.again.includes(a)-h.again.includes(b))),nDone=idx.filter(i=>h.done.includes(i)).length;
+ const head=`<p class="tip" style="margin-top:10px">Open <b>your CHEM ${state.course} syllabus</b> (Canvas or Simple Syllabus) and find each answer. Every question says where to look. A question you miss comes back at the end.${core?'':` <button class="linkbtn" id="huntFreeBtn">Use the fill-in version instead</button>`}</p>
+ <div class="dots">${idx.map(i=>`<i class="${h.done.includes(i)?'past':i===left[0]?'on':''}"></i>`).join('')}<span style="margin-left:6px">${nDone} of ${idx.length}</span></div>`;
+ if(!left.length&&core){if(core.done)core.done();return}
  if(!left.length){$('huntBody').innerHTML=head+huntCode();saveJ();$('toDates').onclick=()=>{huntTab='dates';huntRender()};$('huntFreeBtn').onclick=()=>{J.huntFreeMode={...(J.huntFreeMode||{}),[state.course]:1};saveJ();huntRender()};return}
  const i=left[0],q=L[i],opts=shuf([q.a,...Object.keys(q.w)]),t0=Date.now();let missed=false,done=false;
  $('huntBody').innerHTML=head+`<p class="prompt">${q.q}</p><div class="options">${opts.map((o,n)=>`<button type="button" class="opt" data-k="${esc(o)}"><span class="L">${n+1}</span>${esc(o)}</button>`).join('')}</div>
  <div class="btnrow"><button class="btn hint" id="hHint">💡 Where to look</button></div><div class="hintbox" id="hHintBox"></div><div id="hOut" aria-live="polite"></div>`;
- $('huntFreeBtn').onclick=()=>{J.huntFreeMode={...(J.huntFreeMode||{}),[state.course]:1};saveJ();huntRender()};
+ if($('huntFreeBtn'))$('huntFreeBtn').onclick=()=>{J.huntFreeMode={...(J.huntFreeMode||{}),[state.course]:1};saveJ();huntRender()};
  $('hHint').onclick=()=>{$('hHintBox').innerHTML=`💡 Look in the syllabus section <b>“${q.where}.”</b>`;$('hHintBox').className='hintbox on'};
  $('huntBody').querySelectorAll('.options .opt').forEach(b=>b.onclick=()=>{if(done||b.disabled)return;const k=b.dataset.k;
   if(k!==q.a){b.classList.add('wrong');b.disabled=true;if(!missed){missed=true;quizHit(false);track('Hunt '+state.course+': '+q.q.slice(0,60),false,Math.round((Date.now()-t0)/1000))}$('hOut').innerHTML=`<div class="fb bad">🔎 ${q.w[k]} Look in <b>“${q.where}”</b> and try again.</div>`;return}
-  done=true;b.classList.add('right');$('huntBody').querySelectorAll('.options .opt').forEach(x=>x.disabled=true);h.done.push(i);
+  done=true;b.classList.add('right');$('huntBody').querySelectorAll('.options .opt').forEach(x=>x.disabled=true);
+  if(missed){if(!h.again.includes(i))h.again.push(i)}else{h.done.push(i);h.again=h.again.filter(x=>x!==i)}
   if(!missed){quizHit(true);track('Hunt '+state.course+': '+q.q.slice(0,60),true,Math.round((Date.now()-t0)/1000));addXP(10,false)}else addXP(3,false);saveJ();
-  const last=h.done.length===L.length;
-  $('hOut').innerHTML=`<div class="fb good">✅ ${q.why}</div><div class="btnrow"><button class="btn dark" id="hNext">${last?'Get my code 🎉':'Next question →'}</button></div>`;if(last)(window.ddParty&&ddParty.big(),confetti());
-  $('hNext').onclick=huntQ;$('hNext').focus({preventScroll:true})})}
+  const last=idx.every(x=>h.done.includes(x));
+  $('hOut').innerHTML=`<div class="fb good">✅ ${q.why}</div>${missed?'<p class="tip">This one comes back at the end, so you see it once more.</p>':''}<div class="btnrow"><button class="btn dark" id="hNext">${last?(core?'Next step →':'Get my code 🎉'):'Next question →'}</button></div>`;if(last)(window.ddParty&&ddParty.big(),confetti());
+  showEl($('hOut'),$('huntBody').querySelector('.prompt'));
+  $('hNext').onclick=()=>{huntQ(core);showTop($('huntBody'))};$('hNext').focus({preventScroll:true})})}
 function huntFree(){const F=(J.huntFree=J.huntFree||{}),c=state.course;F[c]=F[c]||{};const all=HUNT_FREE.every(([k])=>(F[c][k]||'').trim().length>=3);
  $('huntBody').innerHTML=`<p class="tip" style="margin-top:10px">Open <b>your syllabus</b> and write each answer in your own words. This version works for <b>any</b> class, so try it for your other classes too.${HUNT[c]?` <button class="linkbtn" id="huntQBtn">Back to the quiz version</button>`:''}</p>
  ${HUNT_FREE.map(([k,l])=>`<div class="field"><label for="hf_${k}">${l}</label><input id="hf_${k}" data-k="${k}" value="${esc(F[c][k]||'')}" placeholder="Find it in the syllabus…"></div>`).join('')}
@@ -879,31 +1013,38 @@ function huntFree(){const F=(J.huntFree=J.huntFree||{}),c=state.course;F[c]=F[c]
  if($('huntQBtn'))$('huntQBtn').onclick=()=>{J.huntFreeMode[c]=0;saveJ();huntRender()};
  if($('toDates'))$('toDates').onclick=()=>{huntTab='dates';huntRender()};
  $('huntBody').querySelectorAll('input[data-k]').forEach(inp=>inp.oninput=()=>{F[c][inp.dataset.k]=inp.value;if(inp.dataset.k==='oh'){J.plan.oh=inp.value}saveJ();
-  const ok=HUNT_FREE.every(([k])=>(F[c][k]||'').trim().length>=3);if(ok&&!$('toDates')){$('hfOut').innerHTML=huntCode();saveJ();addXP(30,false);(window.ddParty&&ddParty.big(),confetti());$('toDates').onclick=()=>{huntTab='dates';huntRender()}}})}
+  const ok=HUNT_FREE.every(([k])=>(F[c][k]||'').trim().length>=3);if(ok&&!$('hfDone')){$('hfOut').innerHTML=huntCode();saveJ();addXP(30,false);(window.ddParty&&ddParty.big(),confetti());if($('toDates'))$('toDates').onclick=()=>{huntTab='dates';huntRender()}}})}
 
 /* ---- 📅 My Dates: students copy dates from the syllabus, then download one calendar file (.ics) with reminders.
    ✏️ Optional: put Dr. Dan's dates here each term and students get an "Add Dr. Dan's dates" button.
    Format: TERM_DATES['3A']=[['Skill Check #1','2027-01-26','12:30'],['Exam #1','2027-02-16','12:30'], …]  (time optional) */
-const TERM_DATES={};
+/* Spring 2027 college-wide dates for full-term (18-week) classes, from FCC Admissions & Records "Spring 2027 Important Dates"
+   (checked 2026-12-08). The sheet's table says the refund deadline is 01/22 and its details say Jan 23: 01/22 is used (the safe one).
+   ✏️ Add each class's Skill Checks and exams when the spring syllabi post, e.g. ['Skill Check #1','2027-01-26','12:30']. */
+const SP27=[['Classes begin','2027-01-11'],['Campus closed: Martin Luther King Jr. Day','2027-01-18'],['Last day to drop for a refund','2027-01-22'],
+ ['Last day to drop without a W','2027-01-31'],['Campus closed: Presidents’ Day holidays (Feb 12–15)','2027-02-12'],['Last day to drop (you get a W)','2027-03-12'],
+ ['Spring break: no classes Mar 22–26','2027-03-22'],['Semester ends','2027-05-21']];
+const TERM_DATES={'3A':SP27,'1A':SP27,'3B':SP27};
 const DATE_CHIPS=['Skill Check #','Exam #','Mastery Skill Check','Lab Practical','Final Exam','Last day to drop (no W)','Last day to drop (with W)','Exam Retake'];
+function inFrame(){try{return window.self!==window.top}catch(e){return true}}
 function datesList(){J.dates=J.dates||{};return J.dates[state.course]=J.dates[state.course]||[]}
 function datesRender(){const L=datesList(),pre=TERM_DATES[state.course];
- $('huntBody').innerHTML=`<p class="tip" style="margin-top:10px">Copy each important date from your syllabus or Canvas, then tap <b>Download</b>. Your phone adds them all to your calendar, with reminders <b>3 days</b> and <b>1 day</b> before.</p>
- ${pre&&pre.length?`<div class="btnrow"><button class="btn hint" id="dPre">➕ Add Dr. Dan’s CHEM ${state.course} dates (${pre.length})</button></div>`:''}
+ $('huntBody').innerHTML=`${state.mode==='path'?'<p class="tip" style="margin-top:10px">Reminders come <b>3 days</b> and <b>1 day</b> before each date.</p>':`<p class="tip" style="margin-top:10px">Copy each important date from your syllabus or Canvas, then tap <b>Download</b>. Your phone adds them all to your calendar, with reminders <b>3 days</b> and <b>1 day</b> before.</p>`}
+ ${pre&&pre.length?`<div class="btnrow"><button class="btn hint" id="dPre">➕ Add Dr. Dan’s dates: first day, drop deadlines, breaks (${pre.length})</button></div>`:''}
  <div class="field"><label for="dT">What is it?</label><select id="dPick" class="sel" aria-label="Pick a common date"><option value="">Pick a common one… (or type below)</option>${DATE_CHIPS.map(c=>`<option>${esc(c)}</option>`).join('')}</select><input id="dT" style="margin-top:6px" placeholder="e.g., Skill Check #1" aria-label="What is it?"></div>
  <div class="two"><div class="field"><label for="dD">Date</label><input id="dD" type="date"></div><div class="field"><label for="dH">Time (optional)</label><input id="dH" type="time"></div></div>
- <div class="field"><label><input type="checkbox" id="dRep" style="width:auto;min-height:0;margin-right:8px">Repeats every week (like homework due dates)</label><div id="dUntilWrap" class="hidden" style="margin-top:6px"><label for="dU">Until</label><input id="dU" type="date"></div></div>
+ <div class="field"><label class="cbrow"><input type="checkbox" id="dRep">Repeats every week (like homework due dates)</label><div id="dUntilWrap" class="hidden" style="margin-top:6px"><label for="dU">Until</label><input id="dU" type="date"></div></div>
  <div class="btnrow"><button class="btn check" id="dAdd">➕ Add date</button></div><div id="dMsg" aria-live="polite"></div>
  <h3 style="margin:16px 0 6px">My CHEM ${state.course} dates (${L.length})</h3>
  <div class="pcards">${L.length?L.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(e=>`<div class="pcard" style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(e.t)}<br><span class="tip">${fmtD(e)}</span></span><button class="btn ghost" data-del="${e.id}" aria-label="Remove ${esc(e.t)}" style="min-height:40px;padding:6px 12px;font-size:14px">✕</button></div>`).join(''):'<p class="tip">No dates yet.</p>'}</div>
  <div class="btnrow"><button class="btn dark" id="dDl" ${L.length?'':'disabled'}>⬇️ Download to my calendar</button></div>
- <p class="tip">On iPhone, tap <b>Add All</b> after it opens. On Android, open the file with Google Calendar. In Canvas and nothing happens? Open this page in a new tab.</p>`;
- $('dPick').onchange=e=>{if(e.target.value){$('dT').value=e.target.value;$('dT').focus()}};
+ <p class="tip">On iPhone, tap <b>Add All</b> after it opens. On Android, open the file with Google Calendar.</p>${inFrame()?`<p class="tip">In Canvas and nothing happens? <a href="${esc(location.href)}" target="_blank" rel="noopener"><b>Open this page in a new tab</b></a>${pre&&pre.length?', tap “Add Dr. Dan’s dates”,':', add your dates again'} and download there. (Dates you typed here stay in Canvas.)</p>`:''}`;
+ $('dPick').onchange=e=>{if(e.target.value){const t=$('dT');t.value=e.target.value;t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(x){}}};
  $('dRep').onchange=()=>$('dUntilWrap').classList.toggle('hidden',!$('dRep').checked);
  if($('dPre'))$('dPre').onclick=()=>{pre.forEach(([t,d,h])=>{if(!L.some(e=>e.t===t&&e.d===d))L.push({id:Math.random().toString(36).slice(2,9),t,d,h:h||''})});saveJ();datesRender()};
  $('dAdd').onclick=()=>{const t=$('dT').value.trim(),d=$('dD').value,h=$('dH').value,rep=$('dRep').checked,u=$('dU').value;
   const msg=m=>{$('dMsg').innerHTML=`<div class="fb bad">${m}</div>`};
-  if(!t)return msg('Type what it is (or tap a quick pick).');if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return msg('Pick a date.');if(rep&&!(u>d))return msg('Pick an “until” date after the first date.');
+  if(!t)return msg('Type what it is (or tap a quick pick).');if(/#\s*$/.test(t)){$('dT').focus();return msg('Add the number after #, like “Skill Check #1”.')}if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return msg('Pick a date.');if(rep&&!(u>d))return msg('Pick an “until” date after the first date.');
   L.push({id:Math.random().toString(36).slice(2,9),t,d,h,u:rep?u:''});saveJ();datesRender();$('dMsg').innerHTML=`<div class="fb good">Added “${esc(t)}.”</div>`};
  $('huntBody').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const i=L.findIndex(e=>e.id===b.dataset.del);if(i>=0)L.splice(i,1);saveJ();datesRender()});
  $('dDl').onclick=()=>{const ics=makeICS(L,'CHEM '+state.course),blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');
@@ -941,7 +1082,7 @@ function msgRender(){const m=(J.msg=J.msg||{sit:'sick',name:'',sec:'',what:'',as
  <div class="field"><label for="mWhat">What happened? (1–2 sentences)</label><textarea id="mWhat" rows="2" placeholder="${esc(S.w)}…">${esc(m.what)}</textarea></div>
  <div class="field"><label for="mTried">What have you already done? (optional)</label><input id="mTried" value="${esc(m.tried)}" placeholder="e.g., I watched the mini-lecture and tried the Study Guide"></div>
  <div class="field"><label for="mAsk">Your question</label><textarea id="mAsk" rows="2">${esc(m.ask||S.k)}</textarea></div>
- <div class="field"><label><input type="checkbox" id="mEarly" ${m.early?'checked':''} style="width:auto;min-height:0;margin-right:8px">I’m sending this <b>before</b> class or the due date</label></div>
+ <div class="field"><label class="cbrow"><input type="checkbox" id="mEarly" ${m.early?'checked':''}>I’m sending this <b>before</b> class or the due date</label></div>
  <div id="mPrev" aria-live="polite"></div>
  <div class="btnrow"><button class="btn check" id="mCopy">📋 Copy message</button><button class="btn ghost" id="mMail">📧 Open in email</button></div>
  <p class="tip">Canvas Inbox, email or Discord all work. Dr. Dan usually answers within 24 hours on weekdays.</p>`;
@@ -1050,7 +1191,12 @@ function scPlan(){const P=[['📖','Read the text','Skim the section before clas
  <div class="take"><b class="t">🧑‍🏫 Dr. Dan’s take</b>Plan on about 2 hours outside class for every unit, and spend most of it <b>doing problems</b>, not rereading. If you’re stuck, don’t just look up the answer. Ask.</div>`}
 
 /* =============== 📝 AFTER THE EXAM: exam wrapper (use after Skill Checks and Exams) =============== */
-const EW_EXAMS=['Skill Check','Exam 1','Exam 2','Exam 3','Mastery Skill Check','Practice Final'];
+/* ✏️ CHECK EACH TERM: the tests in each class (3A from the Fall 2026 syllabus; 1A: 12 Skill Checks + 3 exams; 3B: general list) */
+const nums=(t,n)=>Array.from({length:n},(x,i)=>t+(i+1));
+const EW_EXAMS={'3A':[...nums('Skill Check #',9),'Mastery Skill Check #1','Mastery Skill Check #2','Exam 1','Exam 2','Practice Final','Final Exam'],
+ '1A':[...nums('Skill Check #',12),'Exam 1','Exam 2','Exam 3','Practice Final','Final Exam'],
+ '3B':[...nums('Quiz or Skill Check #',10),'Exam 1','Exam 2','Exam 3','Practice Final','Final Exam']};
+const ewList=()=>EW_EXAMS[state.course]||EW_EXAMS['3A'];
 const EW_HOW=[['reread','📖 Reread my notes or the book'],['closed','✏️ Practice problems with notes closed'],['redo','🔁 Redid homework or the Study Guide'],['games','🎮 Study Hub games'],['help','🙋 Office hours or tutoring'],['group','🤝 Studied with classmates'],['videos','🎥 Watched videos'],['cram','🌙 Crammed the night before']];
 const EW_WHY=[['start','Didn’t know how to start','Do “With help” style practice: write given/want and the path first. Bring 2 of these problems to office hours this week.'],
  ['math','Knew it, made a math slip','Write every step (no mental math), and check each answer the other way. Slow down on the easy points.'],
@@ -1060,19 +1206,25 @@ const EW_WHY=[['start','Didn’t know how to start','Do “With help” style pr
  ['nerves','Blanked (nerves)','Do a 1-minute brain dump of formulas when the test starts. Practice under test conditions so the real one feels familiar.'],
  ['never','Never practiced this kind','Use the Study Guide as a checklist: do at least 2 problems of every type on it.']];
 const EW_HOURS=['0–2','3–5','6–9','10+'];
-function ewData(){J.ew=J.ew||{exam:'Exam 1',how:[],hours:'',miss:{},sent:{}};return J.ew}
+/* one record per test, so a new test starts blank (older saves kept their answers under their test name) */
+function ewData(){const W=J.ew=J.ew||{exam:'',sent:{}};W.sent=W.sent||{};W.tests=W.tests||{};
+ if(W.how||W.miss||W.hours!=null){const old=W.exam||'Exam 1';W.tests[old]=W.tests[old]||{how:W.how||[],hours:W.hours||'',miss:W.miss||{}};delete W.how;delete W.miss;delete W.hours}
+ const L=ewList();if(!L.includes(W.exam))W.exam=L.find(x=>!W.tests[x])||L[0];
+ const T=W.tests[W.exam]=W.tests[W.exam]||{how:[],hours:'',miss:{}};
+ return {get exam(){return W.exam},set exam(v){W.exam=v},how:T.how,hours:T.hours,miss:T.miss,sent:W.sent,T,
+  setHow(v){T.how=v;this.how=v},setHours(v){T.hours=v;this.hours=v}}}
 function wrapRender(){const E=ewData(),tot=Object.values(E.miss).reduce((a,b)=>a+b,0);
- $('stage').innerHTML=`<p class="tip" style="margin-top:12px">Use this the day you get a test back. Your answers stay on this device unless you choose to share them.</p>
- <div class="field"><label for="ewExam">① Which test?</label><select id="ewExam" class="sel">${EW_EXAMS.map(x=>`<option ${E.exam===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ $('stage').innerHTML=`<p class="tip" style="margin-top:12px">Use this the day you get a test back, with the test in front of you. Each test keeps its own answers. Your answers stay on this device unless you choose to share them.</p>
+ <div class="field"><label for="ewExam">① Which test?</label><select id="ewExam" class="sel">${ewList().map(x=>`<option value="${x}" ${E.exam===x?'selected':''}>${x}${E.sent[x]?' ✓ shared':''}</option>`).join('')}</select></div>
  <fieldset class="field fs"><legend>② How did you study? <span class="tip">(pick all that apply)</span></legend><div class="checks">${EW_HOW.map(([k,l])=>`<button type="button" class="ck ${E.how.includes(k)?'on':''}" data-h="${k}" aria-pressed="${E.how.includes(k)}"><span class="box" aria-hidden="true">${E.how.includes(k)?'✓':''}</span>${l}</button>`).join('')}</div></fieldset>
  <div class="field"><label for="ewHours">③ About how many hours did you study for it?</label><select id="ewHours" class="sel"><option value="">Choose…</option>${EW_HOURS.map(x=>`<option ${E.hours===x?'selected':''}>${x}</option>`).join('')}</select></div>
  <fieldset class="field fs"><legend>④ Sort your missed points. <span class="tip">For each missed question, tap the reason.</span></legend>
  <div class="ewrows">${EW_WHY.map(([k,l])=>`<div class="ewr"><span class="ewl" id="ewl_${k}">${l}</span><button type="button" class="btn ghost ewb" data-m="${k}" data-d="-1" aria-label="One fewer: ${l}" ${E.miss[k]?'':'disabled'}>−</button><b class="ewn" aria-live="polite" aria-labelledby="ewl_${k}">${E.miss[k]||0}</b><button type="button" class="btn ghost ewb" data-m="${k}" data-d="1" aria-label="One more: ${l}">+</button></div>`).join('')}</div>
  <p class="tip">${tot} missed question${tot===1?'':'s'} sorted.</p></fieldset>
  <div id="ewPlan"></div>`;
- $('ewExam').onchange=e=>{E.exam=e.target.value;saveJ();wrapRender()};$('ewHours').onchange=e=>{E.hours=e.target.value;saveJ();ewPlan()};
- $('stage').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const k=b.dataset.h;E.how=E.how.includes(k)?E.how.filter(x=>x!==k):[...E.how,k];saveJ();const on=E.how.includes(k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('.box').textContent=on?'✓':'';ewPlan()});
- $('stage').querySelectorAll('.ewb').forEach(b=>b.onclick=()=>{const k=b.dataset.m;E.miss[k]=Math.max(0,(E.miss[k]||0)+(+b.dataset.d));saveJ();const y=scrollY;wrapRender();window.scrollTo(0,y);
+ $('ewExam').onchange=e=>{E.exam=e.target.value;saveJ();wrapRender()};$('ewHours').onchange=e=>{E.setHours(e.target.value);saveJ();ewPlan()};
+ $('stage').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const k=b.dataset.h;E.setHow(E.how.includes(k)?E.how.filter(x=>x!==k):[...E.how,k]);saveJ();const on=E.how.includes(k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('.box').textContent=on?'✓':'';ewPlan()});
+ $('stage').querySelectorAll('.ewb').forEach(b=>b.onclick=()=>{const k=b.dataset.m;E.miss[k]=Math.max(0,(E.miss[k]||0)+(+b.dataset.d));saveJ();const y=scrollY;wrapRender();if(!window.ddView||!ddView.inCanvas)window.scrollTo(0,y);
   const nb=$('stage').querySelector(`.ewb[data-m="${k}"][data-d="${b.dataset.d}"]`);if(nb&&!nb.disabled)nb.focus({preventScroll:true})});
  ewPlan()}
 function ewPlan(){const E=ewData(),tot=Object.values(E.miss).reduce((a,b)=>a+b,0);
@@ -1082,7 +1234,7 @@ function ewPlan(){const E=ewData(),tot=Object.values(E.miss).reduce((a,b)=>a+b,0
  if(!E.how.includes('closed'))tips.push('✏️ Add practice problems with your notes <b>closed</b>. It’s the closest thing to the real test.');
  if(E.how.length&&E.how.every(k=>['reread','videos'].includes(k)))tips.push('📖 Rereading and watching feel productive but build little memory. Switch most of that time to doing problems.');
  if(!E.how.includes('help'))tips.push('🙋 Bring this list to office hours or tutoring this week.');
- if(E.hours==='0–2'||E.hours==='3–5')tips.push('⏰ The syllabus asks for 8–15 hours a week outside class. Plan your study blocks in 🗓️ My Real Week.');
+ if(E.hours==='0–2'||E.hours==='3–5')tips.push(`⏰ The syllabus asks for ${{'3A':'8–12','1A':'10–15'}[state.course]||'about 2 hours per unit'} hours a week outside class. Plan your study blocks in 🗓️ My Real Week.`);
  const sent=E.sent[E.exam];
  $('ewPlan').innerHTML=`<div id="planCard" style="margin-top:14px"><h3>📝 My plan after ${esc(E.exam)}</h3>
  ${top.length?`<div class="sec"><b>Where my points went</b>${EW_WHY.filter(([k])=>E.miss[k]).map(([k,l])=>`${esc(l)}: ${E.miss[k]}`).join(' • ')}</div>
