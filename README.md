@@ -6,6 +6,8 @@ Live: https://itsdrdan.github.io/collegeplaybook/
 
 **Current version:** v4 (2026-12-08): 🚀 First 15 Minutes guided path (check-in, dates, 8 rules that cost points, one story, plan card) with the other modes under All tools; `?course=` in the link; After the Exam kept per test; story place saved; Syllabus Hunt misses come back; Canvas scrolling through ddView.
 
+v4.1 (2026-12-15): tapping a check-in answer and then another button right away no longer shows an error or the wrong screen; a finished step shows its check mark at once.
+
 v3 (2026-12-06): grouped modes, one-question-at-a-time check-in, Study Chemistry, After the Exam, accessibility pass
 
 Modes: 1 · Get set up (Start Here, Syllabus Hunt + My Dates, Message Builder) · 2 · Learn how to learn (Real-Life Stories, Study Chemistry, Memory Lab, Quick Rounds) · 3 · Make your plan (My Real Week, My Game Plan, After the Exam).

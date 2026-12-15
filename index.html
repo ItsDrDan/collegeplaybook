@@ -782,7 +782,7 @@ function pathRender(){const P=pathData();if(P.step>=PATH.length)return pathFinis
  if($('pBack'))$('pBack').onclick=()=>pathGo(P.step-1);
  $('pNext').onclick=()=>pathGo(P.step+1);
  ({ci:pathCi,dates:pathDates,rules:pathRules,story:pathStory,plan:pathPlan})[st.id]()}
-function pathMark(id){const P=pathData();if(!P.done[id]){P.done[id]=1;saveJ()}const b=$('pNext');if(b){b.className='btn check';b.textContent=P.step===PATH.length-1?'Finish 🎉':'Next step →'}}
+function pathMark(id){const P=pathData();if(!P.done[id]){P.done[id]=1;saveJ()}const sb=$('stage').querySelector('.pstep.on');if(sb&&P.step<PATH.length&&PATH[P.step].id===id){sb.classList.add('done');sb.querySelector('.pn').textContent='✓'}const b=$('pNext');if(b){b.className='btn check';b.textContent=P.step===PATH.length-1?'Finish 🎉':'Next step →'}}
 /* step 1: the six questions that matter most, one at a time */
 function pathCi(){J.checkin=J.checkin||{a:{}};const C=J.checkin,a=C.a,P=pathData();if(URL_COURSE)a.course='CHEM '+URL_COURSE;
  const Q=PATH_CI.filter(id=>!(URL_COURSE&&id==='course')).map(id=>CHECKIN.find(q=>q.id===id));let i=Math.max(0,Math.min(P.ci||0,Q.length));
@@ -805,7 +805,7 @@ function pathCi(){J.checkin=J.checkin||{a:{}};const C=J.checkin,a=C.a,P=pathData
  const go=n=>{P.ci=n;saveJ();pathCi();const h=$('pciQ');showTop(h&&h.closest('.wiz')||$('pathBody'));if(h)h.focus({preventScroll:true})};
  $('pciBack').onclick=()=>go(i-1);$('pciSkip').onclick=()=>go(i+1);
  $('pathBody').querySelectorAll('.wo').forEach(b=>b.onclick=()=>{a[q.id]=b.dataset.v;if(q.id==='course'){state.course=b.dataset.v.replace('CHEM ','');ui.course=state.course;saveUI();buildCourses()}
-  $('pathBody').querySelectorAll('.wo').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});saveJ();setTimeout(()=>go(i+1),220)})}
+  $('pathBody').querySelectorAll('.wo').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});P.ci=i+1;saveJ();setTimeout(()=>{if(b.isConnected)go(i+1)},220)})}
 /* step 2: My Dates, inside the path */
 function pathDates(){const pre=TERM_DATES[state.course];
  $('pathBody').innerHTML=`<p style="margin:0">${pre&&pre.length?`Tap <b>Add Dr. Dan’s dates</b> (first day, drop deadlines, breaks). Then add your <b>next Skill Check</b> and <b>Exam 1</b> from your CHEM ${state.course} syllabus, and tap <b>Download</b> to put them all in your phone’s calendar with reminders.`:`Open your CHEM ${state.course} syllabus and add your <b>next Skill Check</b> and <b>Exam 1</b> (more if you have time). Then tap <b>Download</b> to put them in your phone’s calendar with reminders.`}</p><div id="huntBody"></div>`;
@@ -908,7 +908,7 @@ function startRender(){J.checkin=J.checkin||{a:{}};const C=J.checkin,a=C.a;if(UR
  <div class="btnrow"><button class="btn ghost" id="ciBack" ${i>CI_FIRST()?'':'disabled'}>← Back</button><button class="btn ghost" id="ciSkip">Skip →</button></div></div>`;
  $('ciBack').onclick=()=>{C.i=i-1;saveJ();startRender();$('ciQ').focus()};$('ciSkip').onclick=()=>{C.i=i+1;saveJ();startRender();$('ciQ')?$('ciQ').focus():0};
  $('stage').querySelectorAll('.wo').forEach(b=>b.onclick=()=>{a[q.id]=b.dataset.v;if(q.id==='course'){state.course=b.dataset.v.replace('CHEM ','');ui.course=state.course;saveUI();buildCourses()}
-  $('stage').querySelectorAll('.wo').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});C.i=i+1;saveJ();setTimeout(()=>{startRender();const h=$('ciQ');showTop(h&&h.closest('.wiz')||$('stage'));h?h.focus({preventScroll:true}):0},220)})}
+  $('stage').querySelectorAll('.wo').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});C.i=i+1;saveJ();setTimeout(()=>{if(!b.isConnected)return;startRender();const h=$('ciQ');showTop(h&&h.closest('.wiz')||$('stage'));h?h.focus({preventScroll:true}):0},220)})}
 function focusOut(id){showTop($(id))}
 
 function ciStories(a){const s=[];const add=id=>{if(!s.includes(id))s.push(id)};
