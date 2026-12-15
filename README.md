@@ -6,6 +6,8 @@ Live: https://itsdrdan.github.io/collegeplaybook/
 
 **Current version:** v4 (2026-12-08): 🚀 First 15 Minutes guided path (check-in, dates, 8 rules that cost points, one story, plan card) with the other modes under All tools; `?course=` in the link; After the Exam kept per test; story place saved; Syllabus Hunt misses come back; Canvas scrolling through ddView.
 
+v4.3 (2026-12-15): shorter steps in First 15 Minutes. My plan asks one question at a time (days, time of day, grade, when life happens), then shows the plan card. Dates is two actions (Add Dr. Dan’s dates, Download); the add-my-own-date form is folded under a link. On the quiet screen the Campus Toolkit, College Journey, video and rating panels are hidden until "See all tools". The last step says "Skip and finish" when it is not done, and the links on the finish screen are thumb size.
+
 v4.2 (2026-12-15): quiet first screen. While First 15 Minutes is open and not finished, only the path shows (no menu, no class buttons on step 1, no tour pop-up), with a "See all tools" link and the 🧭 Tour button; the full menu returns when the path ends. Week 1 checklist lines tick themselves (8 rules done, calendar downloaded, Campus Toolkit opened, a Study Hub link opened). Story match falls back to Marisol then Andre. The finish screen celebrates only when all five steps are done; otherwise it says what is left and offers the next open step.
 
 v4.1 (2026-12-15): tapping a check-in answer and then another button right away no longer shows an error or the wrong screen; a finished step shows its check mark at once.

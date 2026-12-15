@@ -47,6 +47,9 @@ body.quiet .hero{padding:10px 18px}body.quiet .hero h1{margin:0;font-size:28px}b
 body.quiet .howto-row{justify-content:space-between;align-items:center;margin:4px 2px}body.quiet .howto-row #tourSlot .ddtour-btn{min-height:44px;padding-top:6px;padding-bottom:6px}
 body.quiet .hero h1::after{content:"🚀 First 15 Minutes";display:block;margin-top:2px;font-size:15px;font-weight:800;letter-spacing:0;color:var(--muted);-webkit-text-fill-color:var(--muted)}
 body.quiet .toprow{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the title moves up beside the logo; still read by screen readers */
+body.quiet #refPanel,body.quiet #journey,body.quiet #videoPanel,body.quiet .ddfb{display:none}body.quiet .main{grid-template-columns:minmax(0,1fr);grid-template-areas:"card"}body.quiet #practice{max-width:760px;margin:0 auto;width:100%}
+.fold{margin-top:12px;border:2px solid #d5dde5;border-radius:14px;padding:0 12px;background:#fff}.fold>summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}.fold[open]{padding-bottom:10px}
+.pcards.fin .linkbtn{display:block;min-height:44px;padding:8px 0 0;text-align:left}
 #showAll{display:none;min-height:44px;font-size:15.5px}body.quiet #showAll{display:inline-flex;align-items:center}
 .howto-row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.howto-row>details.howto{flex:1;min-width:0;margin:0}.howto-row #tourSlot .ddtour-btn{min-height:56px;margin-top:0}
 .modes{margin:6px 0}.mgroup{margin:8px 0}.mg{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#4a5a66;margin:10px 2px 6px}
@@ -66,7 +69,7 @@ body.quiet .toprow{position:absolute;width:1px;height:1px;overflow:hidden;clip:r
 s{text-decoration-thickness:2px;text-decoration-color:#d9534f}
 .numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.num{flex:1;min-width:180px;min-height:54px;font-size:20px;font-weight:700;border:2px solid #9fb6c8;border-radius:14px;padding:8px 14px}.unit{font-size:18px;font-weight:800}
 /* forms */
-.sel{width:100%;min-height:48px;border:2px solid #cfd9e2;border-radius:12px;padding:8px 12px;font-size:16px;background:#fff}
+.sel{width:100%;min-height:48px;height:48px;border:2px solid #cfd9e2;border-radius:12px;padding:8px 12px;font-size:16px;background:#fff}
 fieldset.fs{border:0;padding:0;margin:14px 0 0}fieldset.fs legend{font-weight:900;margin-bottom:4px;padding:0}
 .ewrows{display:grid;gap:6px;margin-top:6px}.ewr{display:grid;grid-template-columns:1fr 48px 40px 48px;gap:8px;align-items:center;background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:6px 8px}
 .ewb{min-height:44px;padding:0;font-size:22px}.ewn{text-align:center;font-size:20px}.ewl{font-weight:700}
@@ -766,11 +769,11 @@ function planCard(){const P=J.plan,g=gridSummary(),cards=Object.keys(J.cards),nC
  const times=g.total?DAYS.map((d,di)=>{const s=SLOTS.filter((x,si)=>J.grid[di+'-'+si]).map((x,si)=>x);return s.length?`${d} ${s.join(', ')}`:''}).filter(Boolean).join(' · '):'';
  $('planCard').innerHTML=`<h3>🎒 My Semester Game Plan • CHEM ${state.course}</h3>
  ${short&&!P.why?'':`<div class="sec"><b>My why</b>${P.why?esc(P.why):'<span class="tip">Write your goal above.</span>'}</div>`}
- <div class="sec"><b>My target</b>${P.goal?esc(P.goal):'<span class="tip">Pick one above.</span>'}</div>
- <div class="sec"><b>My study times</b>${times?`${Math.round(g.total*10)/10} h/week: ${times}`:(P.days&&P.days.length)?`${P.days.join(', ')}${P.tod&&P.tod.length?' · '+P.tod.join(', '):''}`:'<span class="tip">Pick your study days.</span>'}</div>
+ ${short&&!P.goal?'':`<div class="sec"><b>My target</b>${P.goal?esc(P.goal):'<span class="tip">Pick one above.</span>'}</div>`}
+ <div class="sec"><b>My study times</b>${times?`${Math.round(g.total*10)/10} h/week: ${times}`:(P.days&&P.days.length)?`${P.days.join(', ')}${P.tod&&P.tod.length?' · '+P.tod.join(', '):''}`:`<span class="tip">${short?'Tap “Change my answers” to pick your days.':'Pick your study days.'}</span>`}</div>
  ${P.oh?`<div class="sec"><b>Instructor office hours</b>${esc(P.oh)}</div>`:''}
  ${short&&!P.mates?'':`<div class="sec"><b>My study buddies</b>${P.mates?esc(P.mates):'<span class="tip">Learn two names this week.</span>'}</div>`}
- <div class="sec"><b>When life happens, I will</b>${P.life.length?P.life.map(esc).join(' • '):'<span class="tip">Pick at least one above.</span>'}</div>
+ <div class="sec"><b>When life happens, I will</b>${P.life.length?P.life.map(esc).join(' • '):`<span class="tip">${short?'Tap “Change my answers” to pick one.':'Pick at least one above.'}</span>`}</div>
  ${short&&!cards.length?'':`<div class="sec"><b>My Playbook (${cards.length})</b>${cards.length?cards.map(c=>`<div>${esc(c)}</div>`).join(''):'<span class="tip">Earn cards in 📖 Real-Life Stories.</span>'}</div>`}
  <div class="sec"><b>Week 1 checklist</b>${nChecks} of ${CHECKS.length} done</div>`}
 
@@ -787,7 +790,7 @@ function pathRender(){const P=pathData();if(P.step>=PATH.length)return pathFinis
  $('stage').innerHTML=`<nav class="pathbar" aria-label="Steps">${PATH.map((x,k)=>`<button type="button" class="pstep ${k===P.step?'on':''} ${P.done[x.id]?'done':''}" data-k="${k}" ${k===P.step?'aria-current="step"':''}><span class="pn" aria-hidden="true">${P.done[x.id]?'✓':k+1}</span><span class="pl">${x.t}</span></button>`).join('')}</nav>
  <p class="tip" style="margin:8px 0 0">Step ${P.step+1} of ${PATH.length} · about ${st.min} min · your place is saved</p>
  <h3 class="wizq" id="pathH" tabindex="-1">${st.icon} ${st.t}</h3><div id="pathBody"></div>
- <div class="btnrow pathnav">${P.step?`<button class="btn ghost" id="pBack">← Back</button>`:''}<button class="btn ${P.done[st.id]?'check':'ghost'}" id="pNext">${P.done[st.id]?(P.step===PATH.length-1?'Finish 🎉':'Next step →'):'Skip this step →'}</button></div>`;
+ <div class="btnrow pathnav">${P.step?`<button class="btn ghost" id="pBack">← Back</button>`:''}<button class="btn ${P.done[st.id]?'check':'ghost'}" id="pNext">${P.done[st.id]?(P.step===PATH.length-1?'Finish 🎉':'Next step →'):(P.step===PATH.length-1?'Skip and finish →':'Skip this step →')}</button></div>`;
  $('stage').querySelectorAll('.pstep').forEach(b=>b.onclick=()=>pathGo(+b.dataset.k));
  if($('pBack'))$('pBack').onclick=()=>pathGo(P.step-1);
  $('pNext').onclick=()=>pathGo(P.step+1);
@@ -817,8 +820,9 @@ function pathCi(){J.checkin=J.checkin||{a:{}};const C=J.checkin,a=C.a,P=pathData
  $('pathBody').querySelectorAll('.wo').forEach(b=>b.onclick=()=>{a[q.id]=b.dataset.v;if(q.id==='course'){state.course=b.dataset.v.replace('CHEM ','');ui.course=state.course;saveUI();buildCourses()}
   $('pathBody').querySelectorAll('.wo').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});P.ci=i+1;saveJ();setTimeout(()=>{if(b.isConnected)go(i+1)},220)})}
 /* step 2: My Dates, inside the path */
+let datesOpen=0;
 function pathDates(){const pre=TERM_DATES[state.course];
- $('pathBody').innerHTML=`<p style="margin:0">${pre&&pre.length?`Tap <b>Add Dr. Dan’s dates</b> (first day, drop deadlines, breaks). Then add your <b>next Skill Check</b> and <b>Exam 1</b> from your CHEM ${state.course} syllabus, and tap <b>Download</b> to put them all in your phone’s calendar with reminders.`:`Open your CHEM ${state.course} syllabus and add your <b>next Skill Check</b> and <b>Exam 1</b> (more if you have time). Then tap <b>Download</b> to put them in your phone’s calendar with reminders.`}</p><div id="huntBody"></div>`;
+ $('pathBody').innerHTML=`<p style="margin:0">${pre&&pre.length?`<b>1.</b> Tap <b>Add Dr. Dan’s dates</b>. <b>2.</b> Tap <b>Download</b>. Your phone’s calendar reminds you 3 days and 1 day before each one.`:`Open your CHEM ${state.course} syllabus and add your <b>next Skill Check</b> and <b>Exam 1</b>. Then tap <b>Download</b>. Your phone’s calendar reminds you 3 days and 1 day before each one.`}</p><div id="huntBody"></div>`;
  datesRender();if(J.checks.cal)pathMark('dates');
  const dl=$('huntBody');dl.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#dDl'))pathMark('dates')})}
 /* step 3: the 8 rules that cost points (3B: the fill-in version) */
@@ -844,27 +848,38 @@ function studyPicks(){const P=J.plan;P.days=P.days||[];P.tod=P.tod||[];
  <div class="field"><label>Usually…</label><div class="pickrow" id="pTod">${STUDY_TOD.map(x=>`<button type="button" class="pk ${P.tod.includes(x)?'on':''}" aria-pressed="${P.tod.includes(x)}" data-v="${esc(x)}">${x}</button>`).join('')}</div></div>`}
 function studyPicksWire(after){const P=J.plan;[['pDays','days'],['pTod','tod']].forEach(([id,k])=>$(id).querySelectorAll('.pk').forEach(b=>b.onclick=()=>{const v=b.dataset.v;P[k]=P[k].includes(v)?P[k].filter(x=>x!==v):[...P[k],v];saveJ();const on=P[k].includes(v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);after()}))}
 /* step 5: a short plan + the plan card */
-function pathPlan(){const P=J.plan;
- $('pathBody').innerHTML=`<p style="margin:0">CHEM ${state.course} needs about ${{'3A':'8–12','1A':'10–15'}[state.course]||'8–12'} hours a week outside class. Short, regular sessions beat one long cram.</p>
- ${studyPicks()}
- <div class="field"><label>The grade I’m working toward</label><div class="pickrow" id="pGoal">${['A','B','C','Pass and learn it'].map(x=>`<button type="button" class="pk ${P.goal===x?'on':''}" aria-pressed="${P.goal===x}" data-v="${x}">${x}</button>`).join('')}</div></div>
- <div class="field"><label>When life happens, I will…</label><div class="pickrow" id="pLife">${LIFE_PLAN.map(x=>`<button type="button" class="pk ${P.life.includes(x)?'on':''}" aria-pressed="${P.life.includes(x)}" data-v="${esc(x)}">${x}</button>`).join('')}</div></div>
- <div id="planCard"></div>
- <p class="tip">📸 <b>Take a screenshot of this card</b> and make it your lock screen for Week 1. It is saved only on this device.</p>
- <div class="btnrow"><button class="btn ghost" id="pPrint">🖨️ Print</button><button class="btn ghost" id="pCopy">📋 Copy as text</button></div>`;
- const upd=()=>{planCard();if(P.days.length&&P.life.length)pathMark('plan')};
- studyPicksWire(upd);
- $('pGoal').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{P.goal=P.goal===b.dataset.v?'':b.dataset.v;saveJ();$('pGoal').querySelectorAll('.pk').forEach(x=>{const on=x.dataset.v===P.goal;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});upd()});
- $('pLife').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{const v=b.dataset.v;P.life=P.life.includes(v)?P.life.filter(x=>x!==v):[...P.life,v];saveJ();const on=P.life.includes(v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);upd()});
- $('pPrint').onclick=()=>window.print();
- $('pCopy').onclick=()=>{const t=$('planCard').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied! Paste it into Notes.'),()=>toast('Select the plan text and copy it.'))};
- upd()}
+function pathPlan(){const P=J.plan,PP=pathData();P.days=P.days||[];P.tod=P.tod||[];P.life=P.life||[];
+ const Q=[{k:'days',q:'Which days will you study?',o:STUDY_DAYS,m:1},{k:'tod',q:'What time of day works best?',o:STUDY_TOD,m:1},{k:'goal',q:'What grade are you working toward?',o:['A','B','C','Pass and learn it']},{k:'life',q:'When life happens, I will…',o:LIFE_PLAN,m:1}];
+ const i=PP.pq==null?((P.days.length&&P.life.length)?Q.length:0):Math.max(0,Math.min(PP.pq,Q.length));
+ const go=n=>{PP.pq=n;saveJ();pathPlan();const h=$('ppQ');showTop(h?h.closest('.wiz'):$('pathBody'));if(h)h.focus({preventScroll:true})};
+ if($('pBack'))$('pBack').style.display=(i>0&&i<Q.length)?'none':'';
+ if(i>=Q.length){
+  $('pathBody').innerHTML=`<div id="planCard"></div>
+  <p class="tip">📸 <b>Take a screenshot of this card</b> and make it your lock screen for Week 1. It is saved only on this device.</p>
+  <div class="btnrow"><button class="btn ghost" id="ppEdit">↩️ Change my answers</button></div>
+  <div class="btnrow"><button class="btn ghost" id="pPrint">🖨️ Print</button><button class="btn ghost" id="pCopy">📋 Copy as text</button></div>`;
+  planCard();if(P.days.length&&P.life.length)pathMark('plan');
+  $('ppEdit').onclick=()=>go(0);
+  $('pPrint').onclick=()=>window.print();
+  $('pCopy').onclick=()=>{const t=$('planCard').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied! Paste it into Notes.'),()=>toast('Select the plan text and copy it.'))};return}
+ const q=Q[i],has=v=>q.m?P[q.k].includes(v):P[q.k]===v,any=()=>q.m?P[q.k].length>0:!!P[q.k],last=i===Q.length-1;
+ $('pathBody').innerHTML=`${i===0?`<p class="tip" style="margin-top:0">CHEM ${state.course} needs about ${{'3A':'8–12','1A':'10–15'}[state.course]||'8–12'} hours a week outside class. Short, regular sessions beat one long cram.</p>`:''}
+ <div class="wiz" style="margin-top:6px"><div class="wizbar" aria-hidden="true"><i style="width:${Math.round(100*i/Q.length)}%"></i></div>
+ <p class="tip" style="margin:6px 0 0">Question ${i+1} of ${Q.length}${q.m?' · tap all that fit':''}</p><p id="ppQ" class="wizq" tabindex="-1" style="font-weight:900">${q.q}</p>
+ <div class="pickrow" id="ppOpts" role="group" aria-labelledby="ppQ">${q.o.map(o=>`<button type="button" class="pk ${has(o)?'on':''}" aria-pressed="${has(o)}" data-v="${esc(o)}">${o}</button>`).join('')}</div>
+ <div class="btnrow">${i?'<button class="btn ghost" id="ppBack">← Back</button>':''}<button class="btn" id="ppNext"></button></div></div>`;
+ const nb=$('ppNext'),lab=()=>{nb.className='btn '+(any()?'check':'ghost');nb.textContent=any()?(last?'See my plan →':'Next →'):(last?'Skip to my plan →':'Skip question →')};lab();
+ nb.onclick=()=>go(i+1);if($('ppBack'))$('ppBack').onclick=()=>go(i-1);
+ $('ppOpts').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+  if(q.m)P[q.k]=P[q.k].includes(v)?P[q.k].filter(x=>x!==v):[...P[q.k],v];else P[q.k]=P[q.k]===v?'':v;saveJ();
+  $('ppOpts').querySelectorAll('.pk').forEach(x=>{const on=has(x.dataset.v);x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});lab();
+  if(!q.m&&P[q.k])setTimeout(()=>{if(b.isConnected)go(i+1)},220)})}
 function pathFinish(){const P=pathData(),first=!P.finished,n=PATH.filter(x=>P.done[x.id]).length,left=PATH.filter(x=>!P.done[x.id]);P.finished=1;saveJ();if(first)buildModes();
  if(n===PATH.length&&!P.party){P.party=1;saveJ();addXP(25,false);window.ddParty&&ddParty.big();confetti()}
  $('stage').innerHTML=`<div class="scene" style="margin-top:12px">${left.length?`<h3>👍 ${n} of ${PATH.length} steps done</h3><p style="margin:0 0 10px">${left.length===1?'One step':left.length+' steps'} left: ${left.map(x=>x.t).join(', ')}. Each one is short.</p><button class="btn check" id="pResume">Next: ${left[0].icon} ${left[0].t} →</button>`:`<h3>🎉 You’re set for Week 1</h3><p style="margin:0">All five steps done.</p>`}</div>
  <nav class="pathbar" aria-label="Steps">${PATH.map((x,k)=>`<button type="button" class="pstep ${P.done[x.id]?'done':''}" data-k="${k}"><span class="pn" aria-hidden="true">${P.done[x.id]?'✓':k+1}</span><span class="pl">${x.t}</span></button>`).join('')}</nav>
  <h3 style="margin:16px 0 6px">Come back when…</h3>
- <div class="pcards">
+ <div class="pcards fin">
   <div class="pcard">📝 <b>You get a test back:</b> sort your missed points and make a plan (2 minutes). <button class="linkbtn" data-go="wrap">After the Exam →</button></div>
   <div class="pcard">✏️ <b>The math feels hard (Week 2):</b> watch one, try one with help, then do one alone. <button class="linkbtn" data-go="study">Study Chemistry →</button></div>
   <div class="pcard">✉️ <b>Life happens:</b> write Dr. Dan a clear message before class. <button class="linkbtn" data-go="msg">Message Builder →</button></div>
@@ -1038,18 +1053,19 @@ const TERM_DATES={'3A':SP27,'1A':SP27,'3B':SP27};
 const DATE_CHIPS=['Skill Check #','Exam #','Mastery Skill Check','Lab Practical','Final Exam','Last day to drop (no W)','Last day to drop (with W)','Exam Retake'];
 function inFrame(){try{return window.self!==window.top}catch(e){return true}}
 function datesList(){J.dates=J.dates||{};return J.dates[state.course]=J.dates[state.course]||[]}
-function datesRender(){const L=datesList(),pre=TERM_DATES[state.course];
- $('huntBody').innerHTML=`${state.mode==='path'?'<p class="tip" style="margin-top:10px">Reminders come <b>3 days</b> and <b>1 day</b> before each date.</p>':`<p class="tip" style="margin-top:10px">Copy each important date from your syllabus or Canvas, then tap <b>Download</b>. Your phone adds them all to your calendar, with reminders <b>3 days</b> and <b>1 day</b> before.</p>`}
- ${pre&&pre.length?`<div class="btnrow"><button class="btn hint" id="dPre">➕ Add Dr. Dan’s dates: first day, drop deadlines, breaks (${pre.length})</button></div>`:''}
- <div class="field"><label for="dT">What is it?</label><select id="dPick" class="sel" aria-label="Pick a common date"><option value="">Pick a common one… (or type below)</option>${DATE_CHIPS.map(c=>`<option>${esc(c)}</option>`).join('')}</select><input id="dT" style="margin-top:6px" placeholder="e.g., Skill Check #1" aria-label="What is it?"></div>
+function datesRender(){const L=datesList(),pre=TERM_DATES[state.course],inP=state.mode==='path',hasPre=!!(pre&&pre.length),allIn=hasPre&&pre.every(([t,d])=>L.some(e=>e.t===t&&e.d===d));
+ $('huntBody').innerHTML=`${state.mode==='path'?'':`<p class="tip" style="margin-top:10px">Copy each important date from your syllabus or Canvas, then tap <b>Download</b>. Your phone adds them all to your calendar, with reminders <b>3 days</b> and <b>1 day</b> before.</p>`}
+ ${hasPre?(inP&&allIn?`<div class="fb good" style="margin-top:10px">✅ Dr. Dan’s ${pre.length} dates are in your list.</div>`:`<div class="btnrow"><button class="btn ${inP?'check':'hint'}" id="dPre">➕ Add Dr. Dan’s dates: first day, drop deadlines, breaks (${pre.length})</button></div>`):''}
+ ${inP?`<details class="fold" id="dMore" ${datesOpen||!hasPre?'open':''}><summary>➕ Add my own date (next Skill Check, Exam 1)</summary>`:''}<div class="field"><label for="dT">What is it?</label><select id="dPick" class="sel" aria-label="Pick a common date"><option value="">Pick a common one… (or type below)</option>${DATE_CHIPS.map(c=>`<option>${esc(c)}</option>`).join('')}</select><input id="dT" style="margin-top:6px" placeholder="e.g., Skill Check #1" aria-label="What is it?"></div>
  <div class="two"><div class="field"><label for="dD">Date</label><input id="dD" type="date"></div><div class="field"><label for="dH">Time (optional)</label><input id="dH" type="time"></div></div>
  <div class="field"><label class="cbrow"><input type="checkbox" id="dRep">Repeats every week (like homework due dates)</label><div id="dUntilWrap" class="hidden" style="margin-top:6px"><label for="dU">Until</label><input id="dU" type="date"></div></div>
- <div class="btnrow"><button class="btn check" id="dAdd">➕ Add date</button></div><div id="dMsg" aria-live="polite"></div>
+ <div class="btnrow"><button class="btn ${inP?'dark':'check'}" id="dAdd">➕ Add date</button></div><div id="dMsg" aria-live="polite"></div>${inP?'</details>':''}
  <h3 style="margin:16px 0 6px">My CHEM ${state.course} dates (${L.length})</h3>
  <div class="pcards">${L.length?L.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(e=>`<div class="pcard" style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(e.t)}<br><span class="tip">${fmtD(e)}</span></span><button class="btn ghost" data-del="${e.id}" aria-label="Remove ${esc(e.t)}" style="min-height:40px;padding:6px 12px;font-size:14px">✕</button></div>`).join(''):'<p class="tip">No dates yet.</p>'}</div>
- <div class="btnrow"><button class="btn dark" id="dDl" ${L.length?'':'disabled'}>⬇️ Download to my calendar</button></div>
+ <div class="btnrow"><button class="btn ${inP&&L.length&&(allIn||!hasPre)?'check':'dark'}" id="dDl" ${L.length?'':'disabled'}>⬇️ Download to my calendar</button></div>
  <p class="tip">On iPhone, tap <b>Add All</b> after it opens. On Android, open the file with Google Calendar.</p>${inFrame()?`<p class="tip">In Canvas and nothing happens? <a href="${esc(location.href)}" target="_blank" rel="noopener"><b>Open this page in a new tab</b></a>${pre&&pre.length?', tap “Add Dr. Dan’s dates”,':', add your dates again'} and download there. (Dates you typed here stay in Canvas.)</p>`:''}`;
  $('dPick').onchange=e=>{if(e.target.value){const t=$('dT');t.value=e.target.value;t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(x){}}};
+ if($('dMore'))$('dMore').addEventListener('toggle',()=>{datesOpen=$('dMore').open?1:0});
  $('dRep').onchange=()=>$('dUntilWrap').classList.toggle('hidden',!$('dRep').checked);
  if($('dPre'))$('dPre').onclick=()=>{pre.forEach(([t,d,h])=>{if(!L.some(e=>e.t===t&&e.d===d))L.push({id:Math.random().toString(36).slice(2,9),t,d,h:h||''})});saveJ();datesRender()};
  $('dAdd').onclick=()=>{const t=$('dT').value.trim(),d=$('dD').value,h=$('dH').value,rep=$('dRep').checked,u=$('dU').value;
