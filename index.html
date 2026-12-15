@@ -41,6 +41,13 @@ details.howto>summary::-webkit-details-marker{display:none}
 details.howto>summary:after{content:"Tap to open ▾";font-size:13px;color:#fff;background:#4a6fc4;padding:5px 12px;border-radius:999px}
 details.howto[open]>summary:after{content:"Hide ▴";background:none;color:#4a6fc4}
 details.howto ul{margin:0 18px 14px;padding-left:22px;line-height:1.6}
+/* quiet first screen: while First 15 Minutes is open and not finished, only the path shows */
+body.quiet .howto,body.quiet #modes,body.quiet .subtitle,body.quiet #heroBadge,body.quiet.q0 #coursePick{display:none}
+body.quiet .hero{padding:10px 18px}body.quiet .hero h1{margin:0;font-size:28px}body.quiet .logo{width:52px;flex:0 0 52px}
+body.quiet .howto-row{justify-content:space-between;align-items:center;margin:4px 2px}body.quiet .howto-row #tourSlot .ddtour-btn{min-height:44px;padding-top:6px;padding-bottom:6px}
+body.quiet .hero h1::after{content:"🚀 First 15 Minutes";display:block;margin-top:2px;font-size:15px;font-weight:800;letter-spacing:0;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+body.quiet .toprow{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the title moves up beside the logo; still read by screen readers */
+#showAll{display:none;min-height:44px;font-size:15.5px}body.quiet #showAll{display:inline-flex;align-items:center}
 .howto-row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.howto-row>details.howto{flex:1;min-width:0;margin:0}.howto-row #tourSlot .ddtour-btn{min-height:56px;margin-top:0}
 .modes{margin:6px 0}.mgroup{margin:8px 0}.mg{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#4a5a66;margin:10px 2px 6px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -203,6 +210,7 @@ details.alltools>summary::-webkit-details-marker{display:none}details.alltools>s
 .pstep .pn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e8edf2;font-weight:900;font-size:15px}
 .pstep.on{border-color:#263840;box-shadow:0 0 0 2px #26384033}.pstep.on .pn{background:#263840;color:#fff}.pstep.done .pn{background:#4fa36a;color:#fff}
 @media(max-width:420px){.pstep .pl{font-size:11px}}
+@media(max-width:360px){body.quiet .pstep:not(.on) .pl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}   /* smallest phones: only the current step shows its name (the rest stay readable to screen readers) */
 </style></head><body>
 <a class="skip" href="#practice">Skip to the activity</a>
 <div class="toast" id="toast" role="status"></div>
@@ -222,7 +230,7 @@ details.alltools>summary::-webkit-details-marker{display:none}details.alltools>s
 </header>
 <div class="howto-row"><details class="howto"><summary>📘 How to use this</summary><ul>
  <li><b>Start with 🚀 First 15 Minutes.</b> Five short steps. If you stop, it opens where you left off.</li><li>For the Canvas code, finish the full <b>🔎 Syllabus Hunt</b> (under All tools).</li>
-  <li>Come back after each test for <b>📝 After the Exam</b>.</li></ul></details><span id="tourSlot"></span></div>
+  <li>Come back after each test for <b>📝 After the Exam</b>.</li></ul></details><button type="button" class="linkbtn" id="showAll">🧰 See all tools</button><span id="tourSlot"></span></div>
 <nav class="modes" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
 <main class="card" id="practice" tabindex="-1">
@@ -569,7 +577,9 @@ function stats(){[['nCorrect',state.correct],['nStreak',state.streak]].forEach((
 function track(topic,ok,sec){try{if(window.ddTrack)window.ddTrack({game:GAME_ID,course:state.course,mode:MODES.find(m=>m.id===state.mode).title,topic,correct:!!ok,slip:ok?'':'other',sec:sec||0})}catch(e){}}
 function quizHit(ok){if(ok){state.correct++;state.streak++;J.correct++;J.best=Math.max(J.best,state.streak)}else state.streak=0;stats()}
 const modeBtn=m=>`<button type="button" class="mode ${m.id==='path'?'pathmode':''} ${m.id===state.mode?'on':''}" aria-pressed="${m.id===state.mode}" aria-describedby="md_${m.id}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic" aria-hidden="true">${m.icon}</span><b>${m.title}</b><small id="md_${m.id}">${m.short}</small></button>`;
-function buildModes(){const P=J.path||{},closed=state.mode==='path'&&!P.finished,wasOpen=$('allTools')&&$('allTools').open;
+function quiet(){const P=J.path||{},q=state.mode==='path'&&!P.finished&&!ui.full;document.body.classList.toggle('quiet',q);document.body.classList.toggle('q0',q&&!(P.step>0))}
+function showAll(){if(!document.body.classList.contains('quiet'))return false;ui.full=1;saveUI();quiet();return true}
+function buildModes(){quiet();const P=J.path||{},closed=state.mode==='path'&&!P.finished,wasOpen=$('allTools')&&$('allTools').open;
  $('modes').innerHTML=modeBtn(MODES.find(m=>m.id==='path'))+`<details class="alltools" id="allTools" ${closed&&!wasOpen?'':'open'}><summary>🧰 All tools <span class="tip">(${MODES.length-1})</span></summary>`+Object.entries(MODE_GROUPS).map(([g,t])=>`<div class="mgroup"><h2 class="mg">${t}</h2><div class="mgrid">${MODES.filter(m=>m.g==g).map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}" aria-pressed="${m.id===state.mode}" aria-describedby="md_${m.id}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic" aria-hidden="true">${m.icon}</span><b>${m.title}</b><small id="md_${m.id}">${m.short}</small></button>`).join('')}</div></div>`).join('')+'</details>';
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{state.mode=b.dataset.m;state.correct=state.streak=0;stats();ui.mode=state.mode;saveUI();buildModes();render(true)})}
 function buildCourses(){if(URL_COURSE){$('coursePick').innerHTML='';$('coursePick').classList.add('hidden');return}
@@ -773,7 +783,7 @@ const STUDY_DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],STUDY_TOD=['Early m
 function pathData(){J.path=J.path||{step:0,done:{},ci:(J.checkin&&J.checkin.sent)?99:0};J.path.done=J.path.done||{};return J.path}
 function pathGo(n){const P=pathData();P.step=n;saveJ();pathRender();showTop($('practice'))}
 function pathNext(id){const P=pathData();P.done[id]=1;pathGo(PATH.findIndex(x=>x.id===id)+1)}
-function pathRender(){const P=pathData();if(P.step>=PATH.length)return pathFinish();const st=PATH[P.step];
+function pathRender(){const P=pathData();if(P.step>=PATH.length)return pathFinish();quiet();const st=PATH[P.step];
  $('stage').innerHTML=`<nav class="pathbar" aria-label="Steps">${PATH.map((x,k)=>`<button type="button" class="pstep ${k===P.step?'on':''} ${P.done[x.id]?'done':''}" data-k="${k}" ${k===P.step?'aria-current="step"':''}><span class="pn" aria-hidden="true">${P.done[x.id]?'✓':k+1}</span><span class="pl">${x.t}</span></button>`).join('')}</nav>
  <p class="tip" style="margin:8px 0 0">Step ${P.step+1} of ${PATH.length} · about ${st.min} min · your place is saved</p>
  <h3 class="wizq" id="pathH" tabindex="-1">${st.icon} ${st.t}</h3><div id="pathBody"></div>
@@ -816,7 +826,7 @@ function pathRules(){const c=state.course;
  $('pathBody').innerHTML=`<div id="huntBody"></div>`;
  if(!HUNT[c]||!HUNT_CORE[c]){huntFree();if(HUNT_FREE.every(([k])=>((J.huntFree||{})[c]||{})[k]&&J.huntFree[c][k].trim().length>=3))pathMark('rules');
   $('huntBody').addEventListener('input',()=>{if(HUNT_FREE.every(([k])=>(J.huntFree[c][k]||'').trim().length>=3))pathMark('rules')});return}
- const fin=()=>{pathMark('rules');const left=HUNT[c].length-huntState().done.length;
+ const fin=()=>{pathMark('rules');if(!J.checks.syl){J.checks.syl=1;saveJ()}const left=HUNT[c].length-huntState().done.length;
   $('huntBody').innerHTML=`<div class="fb good">✅ You know the 8 rules that cost students the most points.</div>${left?`<p class="tip">The full 🔎 Syllabus Hunt (under All tools) has ${left} more question${left===1?'':'s'} and your Canvas completion code.</p>`:`<p class="tip">You finished the whole Syllabus Hunt. Your Canvas code is in 🔎 Syllabus Hunt.</p>`}`};
  huntQ({done:fin})}
 /* step 4: one story picked from the check-in */
@@ -849,9 +859,9 @@ function pathPlan(){const P=J.plan;
  $('pPrint').onclick=()=>window.print();
  $('pCopy').onclick=()=>{const t=$('planCard').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied! Paste it into Notes.'),()=>toast('Select the plan text and copy it.'))};
  upd()}
-function pathFinish(){const P=pathData(),first=!P.finished;P.finished=1;saveJ();if(first){addXP(25,false);window.ddParty&&ddParty.big();confetti();buildModes()}
- const n=PATH.filter(x=>P.done[x.id]).length;
- $('stage').innerHTML=`<div class="scene" style="margin-top:12px"><h3>🎉 You’re set for Week 1</h3><p style="margin:0">${n===PATH.length?'All five steps done.':`${n} of ${PATH.length} steps done. Tap a step below to finish the rest any time.`}</p></div>
+function pathFinish(){const P=pathData(),first=!P.finished,n=PATH.filter(x=>P.done[x.id]).length,left=PATH.filter(x=>!P.done[x.id]);P.finished=1;saveJ();if(first)buildModes();
+ if(n===PATH.length&&!P.party){P.party=1;saveJ();addXP(25,false);window.ddParty&&ddParty.big();confetti()}
+ $('stage').innerHTML=`<div class="scene" style="margin-top:12px">${left.length?`<h3>👍 ${n} of ${PATH.length} steps done</h3><p style="margin:0 0 10px">${left.length===1?'One step':left.length+' steps'} left: ${left.map(x=>x.t).join(', ')}. Each one is short.</p><button class="btn check" id="pResume">Next: ${left[0].icon} ${left[0].t} →</button>`:`<h3>🎉 You’re set for Week 1</h3><p style="margin:0">All five steps done.</p>`}</div>
  <nav class="pathbar" aria-label="Steps">${PATH.map((x,k)=>`<button type="button" class="pstep ${P.done[x.id]?'done':''}" data-k="${k}"><span class="pn" aria-hidden="true">${P.done[x.id]?'✓':k+1}</span><span class="pl">${x.t}</span></button>`).join('')}</nav>
  <h3 style="margin:16px 0 6px">Come back when…</h3>
  <div class="pcards">
@@ -860,7 +870,7 @@ function pathFinish(){const P=pathData(),first=!P.finished;P.finished=1;saveJ();
   <div class="pcard">✉️ <b>Life happens:</b> write Dr. Dan a clear message before class. <button class="linkbtn" data-go="msg">Message Builder →</button></div>
   <div class="pcard">🗓️ <b>Your week feels too full:</b> check that it all fits in 168 hours. <button class="linkbtn" data-go="week">My Real Week →</button></div>
  </div>`;
- $('stage').querySelectorAll('.pstep').forEach(b=>b.onclick=()=>pathGo(+b.dataset.k));
+ $('stage').querySelectorAll('.pstep').forEach(b=>b.onclick=()=>pathGo(+b.dataset.k));if($('pResume'))$('pResume').onclick=()=>pathGo(PATH.indexOf(left[0]));
  $('stage').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goMode(b.dataset.go))}
 
 /* =============== 👋 START HERE: anonymous class check-in ===============
@@ -914,7 +924,7 @@ function focusOut(id){showTop($(id))}
 function ciStories(a){const s=[];const add=id=>{if(!s.includes(id))s.push(id)};
  if(/Kids|Both/.test(a.care||''))add('marisol');if(/^(21|31)/.test(a.work||'')||a.first==='Yes')add('andre');if(/4–10|Over 10/.test(a.last||''))add('tomas');
  if(a.device==='Phone only'||a.ride==='Bus'||(a.lang&&a.lang!=='English')||a.care==='Other family')add('linh');if(a.last==='This past year')add('jay');
- ['marisol','jay','andre'].forEach(add);return s.slice(0,2)}
+ ['marisol','andre','jay'].forEach(add);return s.slice(0,2)}
 function ciTips(a){const t=[];
  if(/^(21|31)/.test(a.work||''))t.push(['🗓️','You work a lot of hours. Check that your week really fits in <b>My Real Week</b> before the add/drop deadline.','week']);
  if(/Kids|Other family|Both/.test(a.care||''))t.push(['📨','Life will happen. Save Dr. Dan’s contact info now and practice in the <b>Message Builder</b>: message <i>before</i> class, not after.','msg']);
@@ -1274,7 +1284,12 @@ function audit(){const bad=[];STORIES.forEach(s=>{if(s.scenes.length!==5)bad.pus
  if(memModel([],'test').at[7]>=.05)bad.push('mem challenge 1 answer wrong');
  return bad.length?bad:'OK'}
 buildModes();buildCourses();renderJ();vids();render();
-if(window.ddTour)ddTour.init({id:GAME_ID,button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp});
+$('showAll').onclick=()=>{showAll();const d=$('allTools');if(d)d.open=true;showTop($('modes'))};
+$('tourSlot').addEventListener('click',()=>{showAll()},true);   /* the tour points at the menu, so show it first */
+if(window.ddTour)ddTour.init({id:GAME_ID,button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>false});   /* no pop-up on first load: the first thing a new student sees is question 1 */
+/* Week 1 checklist items that tick themselves */
+$('refPanel').addEventListener('toggle',()=>{if($('refPanel').open&&!J.checks.help){J.checks.help=1;saveJ()}});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="itsdrdan.github.io/"]');if(a&&!/collegeplaybook/.test(a.href)&&!J.checks.game){J.checks.game=1;saveJ()}});
 /* 📺 Present to class (?present or Shift+P): sends What Would You Do? to the Final Boss Class Game */
 function cgpMake(n){return shuf(WWYD).slice(0,n).map(q=>{const w=Object.keys(q.w);return {t:'College Playbook',q:q.q,c:[q.a,...w],x:['',...w.map(o=>q.w[o])],h:q.hint,w:q.why}})}
 addEventListener('DOMContentLoaded',()=>{if(window.CGPresent)CGPresent.init({src:GAME_NAME,icon:GAME_ICON,get course(){return state.course},make:cgpMake,hostIn:'#stage'})});
