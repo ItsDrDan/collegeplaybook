@@ -18,7 +18,7 @@ Modes: 1 Â· Get set up (Start Here, Syllabus Hunt + My Dates, Message Builder) Â
 
 Class snapshot (anonymous check-in totals, most-missed syllabus rules): https://itsdrdan.github.io/collegeplaybook/report.html (add `?inst=drdan` to see only your classes).
 
-Syllabus Hunt completion codes (for a Canvas quiz): `SLEUTH-1A`, `SLEUTH-3A`, `SLEUTH-3B`. Policy questions come from the Fall 2026 syllabi: check them each term (HUNT in index.html). Fill TERM_DATES in index.html with each term's dates: students then add them all with one tap (step 2 of First 15 Minutes). Link from Canvas with `?course=1A`, `?course=3A` or `?course=3B`.
+Syllabus Hunt completion codes (for a Canvas quiz): `SLEUTH-1A`, `SLEUTH-3A`, `SLEUTH-3B`. CHEM 3A policy questions match the Spring 2027 syllabus (2026-12-22); CHEM 1A is still Fall 2026: check them each term (HUNT in index.html). Fill TERM_DATES in index.html with each term's college dates only (due dates live in Canvas): students then add them all with one tap (step 2 of First 15 Minutes). Link from Canvas with `?course=1A`, `?course=3A` or `?course=3B`.
 Teachers: add `?present` (or press Shift+P) to send What Would You Do? questions to the Final Boss Class Game.
 
 Progress and plans are saved only in the student's browser (localStorage). Not a study game: `"display": false` keeps it off the Study Hub and the FCC-Chem/tools catalog.
