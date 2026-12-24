@@ -51,6 +51,10 @@ body.quiet #refPanel,body.quiet #journey,body.quiet #videoPanel,body.quiet .ddfb
 .fold{margin-top:12px;border:2px solid #d5dde5;border-radius:14px;padding:0 12px;background:#fff}.fold>summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}.fold[open]{padding-bottom:10px}
 .pcards.fin .linkbtn{display:block;min-height:44px;padding:8px 0 0;text-align:left}
 #showAll{display:none;min-height:44px;font-size:15.5px}body.quiet #showAll{display:inline-flex;align-items:center}
+.more{margin-top:16px;border-top:2px dashed #cfdde0;padding-top:14px}.more h3{margin:0 0 6px;font-size:20px}.more>p{margin:0 0 10px}
+.moregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:14px 0}
+.moretile{font:inherit;text-align:left;background:#fff;color:#263840;border:2px solid #cfdde0;border-radius:14px;padding:12px 14px;min-height:64px;cursor:pointer}.moretile:hover{border-color:#263840}.moretile:focus-visible{outline:3px solid #1f6fb2;outline-offset:2px}
+.moretile b,.moretile>span{display:block}.moretile>span{font-size:15px;margin-top:3px}.moretile .ok{font-size:13px;color:#1f6b45;white-space:nowrap}
 .howto-row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.howto-row>details.howto{flex:1;min-width:0;margin:0}.howto-row #tourSlot .ddtour-btn{min-height:56px;margin-top:0}
 .modes{margin:6px 0}.mgroup{margin:8px 0}.mg{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#4a5a66;margin:10px 2px 6px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -232,7 +236,7 @@ details.alltools>summary::-webkit-details-marker{display:none}details.alltools>s
  <circle cx="72" cy="26" r="10" fill="#fff6d8" stroke="#f0b93a" stroke-width="2.5"/><path d="M72 20v6l4 3" fill="none" stroke="#c98a10" stroke-width="2.5" stroke-linecap="round"/></svg></div>
 </header>
 <div class="howto-row"><details class="howto"><summary>📘 How to use this</summary><ul>
- <li><b>Start with 🚀 First 15 Minutes.</b> Five short steps. If you stop, it opens where you left off.</li><li>For the Canvas code, finish the full <b>🔎 Syllabus Hunt</b> (under All tools).</li>
+ <li><b>Start with 🚀 First 15 Minutes.</b> Five short steps. If you stop, it opens where you left off.</li><li>For the Canvas code, finish the full <b>🔎 Syllabus Hunt</b> (under All tools). Then try the study tools it suggests.</li>
   <li>Come back after each test for <b>📝 After the Exam</b>.</li></ul></details><button type="button" class="linkbtn" id="showAll">🧰 See all tools</button><span id="tourSlot"></span></div>
 <nav class="modes" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
@@ -1011,14 +1015,29 @@ function huntRender(){$('stage').innerHTML=`<div class="memtop"><span class="seg
 function huntState(){J.hunt=J.hunt||{};return J.hunt[state.course]=J.hunt[state.course]||{done:[]}}
 function huntCode(){const h=huntState();h.finished=1;if(!J.checks.syl){J.checks.syl=1}
  return `<div class="card-earned" id="hfDone" style="font-size:18px;display:block">🎉 <b>Syllabus Sleuth!</b> Your completion code: <span style="font-size:24px;letter-spacing:.04em;background:#fff;border:2px solid #263840;border-radius:10px;padding:2px 10px;display:inline-block;margin:6px 0">${HUNT_CODES[state.course]||'SLEUTH'}</span><br><span class="tip">Type this code into the Syllabus Hunt quiz on Canvas.</span></div>
- ${state.mode==='path'?'':`<div class="fb mid" style="margin-top:10px">📅 <b>Next:</b> put your due dates from Canvas in your phone. <button class="linkbtn" id="toDates">Open My Dates →</button></div>`}`}
+ ${state.mode==='path'?'':huntMore()}`}
+/* After the code: invite students to use the study tools too. [mode, icon, title, why, really used it?] 'dates' = the My Dates tab here. */
+const EXPLORE=[
+ ['week','🗓️','My Real Week','See if work, family and class really fit in your week.',j=>!!j.week],
+ ['study','✏️','Study Chemistry','Watch a problem, try one with help, then do one on your own.',j=>!!(j.sc&&j.sc.solo)],
+ ['mem','🧪','Memory Lab','See why 25 minutes a day beats one all-nighter.',j=>Object.keys(j.mem||{}).length>0],
+ ['story','📖','Real-Life Stories','Make the tough calls for a student with a busy life.',j=>Object.keys(j.stories||{}).length>0],
+ ['msg','✉️','Message Builder','Practice asking your instructor for help.',j=>!!j.msgSent],
+ ['dates','📅','My Dates','Put your class dates in your phone with reminders.',j=>!!j.checks.cal]];
+function huntMore(){const used=EXPLORE.filter(x=>x[4](J)).length,nx=EXPLORE.find(x=>!x[4](J));
+ return `<section class="more" aria-labelledby="moreT"><h3 id="moreT">🎒 You have your code. Now set yourself up for a great semester!</h3>
+ <p>College is easier when you have a plan for your time and a good way to study. These tools can help with both, and most take just a few minutes. They’re not for points. They’re for you.</p>
+ ${nx?`<div class="btnrow"><button type="button" class="btn check" data-more="${nx[0]}">${used?'Next up':'Start with'}: ${nx[1]} ${nx[2]} →</button></div>`:'<div class="fb good">🌟 <b>You tried them all!</b> Come back any time you need a reset.</div>'}
+ <div class="moregrid">${EXPLORE.map(x=>{const d=x[4](J);return `<button type="button" class="moretile" data-more="${x[0]}"><b>${x[1]} ${x[2]}${d?' <span class="ok">✅ Tried it</span>':''}</b><span>${x[3]}</span></button>`}).join('')}</div>
+ <p class="tip">Pick one today and save the rest for later. After your first Skill Check, come back for <button type="button" class="linkbtn" data-more="wrap">📝 After the Exam</button> to see what to study next.</p></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-more]');if(!b)return;const m=b.dataset.more;if(m==='dates'){huntTab='dates';huntRender();showTop($('practice'))}else goMode(m)});
 /* huntQ(core): core = the path's 8 rules only. A question missed on the first try comes back at the end. */
 function huntQ(core){const L=HUNT[state.course],h=huntState(),idx=core&&HUNT_CORE[state.course]?HUNT_CORE[state.course]:L.map((q,i)=>i);h.again=h.again||[];
  const left=idx.filter(i=>!h.done.includes(i)).sort((a,b)=>(h.again.includes(a)-h.again.includes(b))),nDone=idx.filter(i=>h.done.includes(i)).length;
  const head=`<p class="tip" style="margin-top:10px">Open ${state.course==='3A'?'<a href="https://itsdrdan.github.io/syllabus/chem3a/?final" target="_blank" rel="noopener"><b>your CHEM 3A syllabus</b></a>':`<b>your CHEM ${state.course} syllabus</b> (Canvas or Simple Syllabus)`} and find each answer. Every question says where to look. A question you miss comes back at the end.${core?'':` <button class="linkbtn" id="huntFreeBtn">Use the fill-in version instead</button>`}</p>
  <div class="dots">${idx.map(i=>`<i class="${h.done.includes(i)?'past':i===left[0]?'on':''}"></i>`).join('')}<span style="margin-left:6px">${nDone} of ${idx.length}</span></div>`;
  if(!left.length&&core){if(core.done)core.done();return}
- if(!left.length){$('huntBody').innerHTML=head+huntCode();saveJ();$('toDates').onclick=()=>{huntTab='dates';huntRender()};$('huntFreeBtn').onclick=()=>{J.huntFreeMode={...(J.huntFreeMode||{}),[state.course]:1};saveJ();huntRender()};return}
+ if(!left.length){$('huntBody').innerHTML=head+huntCode();saveJ();$('huntFreeBtn').onclick=()=>{J.huntFreeMode={...(J.huntFreeMode||{}),[state.course]:1};saveJ();huntRender()};return}
  const i=left[0],q=L[i],opts=shuf([q.a,...Object.keys(q.w)]),t0=Date.now();let missed=false,done=false;
  $('huntBody').innerHTML=head+`<p class="prompt">${q.q}</p><div class="options">${opts.map((o,n)=>`<button type="button" class="opt" data-k="${esc(o)}"><span class="L">${n+1}</span>${esc(o)}</button>`).join('')}</div>
  <div class="btnrow"><button class="btn hint" id="hHint">💡 Where to look</button></div><div class="hintbox" id="hHintBox"></div><div id="hOut" aria-live="polite"></div>`;
@@ -1038,9 +1057,8 @@ function huntFree(){const F=(J.huntFree=J.huntFree||{}),c=state.course;F[c]=F[c]
  ${HUNT_FREE.map(([k,l])=>`<div class="field"><label for="hf_${k}">${l}</label><input id="hf_${k}" data-k="${k}" value="${esc(F[c][k]||'')}" placeholder="Find it in the syllabus…"></div>`).join('')}
  <div id="hfOut" aria-live="polite">${all?huntCode():`<p class="tip">Fill in all ${HUNT_FREE.length} to get your completion code.</p>`}</div>`;
  if($('huntQBtn'))$('huntQBtn').onclick=()=>{J.huntFreeMode[c]=0;saveJ();huntRender()};
- if($('toDates'))$('toDates').onclick=()=>{huntTab='dates';huntRender()};
  $('huntBody').querySelectorAll('input[data-k]').forEach(inp=>inp.oninput=()=>{F[c][inp.dataset.k]=inp.value;if(inp.dataset.k==='oh'){J.plan.oh=inp.value}saveJ();
-  const ok=HUNT_FREE.every(([k])=>(F[c][k]||'').trim().length>=3);if(ok&&!$('hfDone')){$('hfOut').innerHTML=huntCode();saveJ();addXP(30,false);(window.ddParty&&ddParty.big(),confetti());if($('toDates'))$('toDates').onclick=()=>{huntTab='dates';huntRender()}}})}
+  const ok=HUNT_FREE.every(([k])=>(F[c][k]||'').trim().length>=3);if(ok&&!$('hfDone')){$('hfOut').innerHTML=huntCode();saveJ();addXP(30,false);(window.ddParty&&ddParty.big(),confetti())}})}
 
 /* ---- 📅 My Dates: students copy dates from the syllabus, then download one calendar file (.ics) with reminders.
    ✏️ Put the college's dates here each term and students get an "Add the college dates" button.

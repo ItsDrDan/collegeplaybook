@@ -4,7 +4,9 @@ An interactive first-week page for Dr. Dan's students (ItsDrDan, Fresno City Col
 
 Live: https://itsdrdan.github.io/collegeplaybook/
 
-**Current version:** v4 (2026-12-08): 🚀 First 15 Minutes guided path (check-in, dates, 8 rules that cost points, one story, plan card) with the other modes under All tools; `?course=` in the link; After the Exam kept per test; story place saved; Syllabus Hunt misses come back; Canvas scrolling through ddView.
+**Current version:** v4.4 (2026-12-24): after the Syllabus Hunt code, a "set yourself up for a great semester" section suggests the study tools (`EXPLORE`, `huntMore` in index.html), one next step first, with a check on each tool once it is really used.
+
+v4 (2026-12-08): 🚀 First 15 Minutes guided path (check-in, dates, 8 rules that cost points, one story, plan card) with the other modes under All tools; `?course=` in the link; After the Exam kept per test; story place saved; Syllabus Hunt misses come back; Canvas scrolling through ddView.
 
 v4.3 (2026-12-15): shorter steps in First 15 Minutes. My plan asks one question at a time (days, time of day, grade, when life happens), then shows the plan card. Dates is two actions (Add Dr. Dan’s dates, Download); the add-my-own-date form is folded under a link. On the quiet screen the Campus Toolkit, College Journey, video and rating panels are hidden until "See all tools". The last step says "Skip and finish" when it is not done, and the links on the finish screen are thumb size.
 
